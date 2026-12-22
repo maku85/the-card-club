@@ -3,9 +3,11 @@ export type Deck =
   | 'Napoletane'
   | 'Bresciane'
   | 'Genovesi'
+  | 'Milanesi'
   | 'Spagnole'
   | 'Romagnole'
   | 'Siciliane'
+  | 'Piacentine'
   | 'Francesi'
   | 'Tedeschi'
   | 'Speciali';

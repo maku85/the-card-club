@@ -1,4 +1,6 @@
-export const DECK_TO_TAB: Record<string, string> = {
+import type { Deck } from '@/types';
+
+export const DECK_TO_TAB: Record<Deck, 'Latini' | 'Francesi' | 'Tedeschi' | 'Speciali'> = {
   Napoletane: 'Latini',
   Romagnole: 'Latini',
   Siciliane: 'Latini',
@@ -7,6 +9,7 @@ export const DECK_TO_TAB: Record<string, string> = {
   Piacentine: 'Latini',
   Francesi: 'Francesi',
   Genovesi: 'Francesi',
+  Milanesi: 'Francesi',
   Tedeschi: 'Tedeschi',
   Speciali: 'Speciali',
 };
