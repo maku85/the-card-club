@@ -1,4 +1,5 @@
 .score-table-scroll {
+  position: relative;
   max-width: 100%;
   overflow-x: auto;
   overscroll-behavior-inline: contain;
@@ -23,6 +24,21 @@
   top: 0;
   z-index: 1;
   background: var(--paper);
+}
+
+.score-table-scroll td:first-child,
+.score-table-scroll th:first-child {
+  position: sticky;
+  left: 0;
+  background: var(--paper);
+}
+
+.score-table-scroll td:first-child {
+  z-index: 2;
+}
+
+.score-table-scroll th:first-child {
+  z-index: 3;
 }
 
 .score-table-scroll td:first-child,
@@ -63,9 +79,16 @@
 }
 
 .score-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 4;
   display: flex;
   justify-content: space-between;
+  gap: 8px;
   margin-top: 32px;
+  padding: 12px 0;
+  border-top: 1px solid var(--rule);
+  background: var(--paper);
 }
 
 .score-submit {
@@ -108,6 +131,10 @@
 .score-table-wide th,
 .score-table-wide td {
   min-width: 90px;
+}
+
+.score-table td {
+  white-space: nowrap;
 }
 
 .score-history-actions {
@@ -183,4 +210,83 @@
 
 .score-total-winner {
   color: var(--red);
+}
+
+@media (max-width: 480px) {
+  .score-table-scroll {
+    max-height: 58vh;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+
+  @supports (max-height: 1svh) {
+    .score-table-scroll {
+      max-height: min(58svh, 420px);
+    }
+  }
+
+  .score-table-scroll td:first-child,
+  .score-table-scroll th:first-child,
+  .score-name-header {
+    width: 76px;
+    min-width: 76px;
+    max-width: 76px;
+  }
+
+  .score-table-scroll th:not(:first-child),
+  .score-table-scroll td:not(:first-child) {
+    min-width: 88px;
+  }
+
+  .score-name-input {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .score-round-label {
+    font-size: 10px;
+    letter-spacing: 0.03em;
+    overflow-wrap: anywhere;
+  }
+
+  .score-actions {
+    margin-inline: -4px;
+    padding-block: 10px;
+  }
+
+  .score-actions .chip {
+    flex: 1 1 0;
+    padding-inline: 8px;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 360px) {
+  .score-table-scroll td:first-child,
+  .score-table-scroll th:first-child,
+  .score-name-header {
+    width: 68px;
+    min-width: 68px;
+    max-width: 68px;
+  }
+
+  .score-table-scroll th:not(:first-child),
+  .score-table-scroll td:not(:first-child) {
+    min-width: 82px;
+  }
+}
+
+@media (max-width: 480px) and (max-height: 520px) {
+  .score-table-scroll {
+    max-height: 38vh;
+  }
+
+  @supports (max-height: 1dvh) {
+    .score-table-scroll {
+      max-height: min(38dvh, 240px);
+    }
+  }
 }
