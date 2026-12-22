@@ -5,7 +5,7 @@ import type React from 'react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { DECK_TO_TAB } from '@/lib/decks';
 import { complexityDots, fmtDuration } from '@/lib/format';
-import { emptyRow, loadScoreboard, saveScoreboard } from '@/lib/scoreboard';
+import { emptyRow, getScoreboardOutcome, loadScoreboard, saveScoreboard } from '@/lib/scoreboard';
 import type { Game, GlossaryEntry, MazziData } from '@/types';
 import { BastoniIcon, CoppeIcon, DenariIcon, SpadeIcon } from './SuitIcon';
 
@@ -449,14 +449,7 @@ export function ScoreboardModal({ open, onClose, game }: ScoreboardModalProps) {
     return t;
   }, [scores, numPlayers]);
 
-  const winnerIndex = useMemo(() => {
-    if (!winTarget) return -1;
-    let best = -1;
-    totals.forEach((t, i) => {
-      if (t >= winTarget && (best === -1 || t > totals[best])) best = i;
-    });
-    return best;
-  }, [totals, winTarget]);
+  const outcome = getScoreboardOutcome(totals, winTarget);
 
   const playerLabel = (i: number) => playerNames[i]?.trim() || `G${i + 1}`;
 
@@ -515,11 +508,16 @@ export function ScoreboardModal({ open, onClose, game }: ScoreboardModalProps) {
       </header>
 
       <section className="sheet-body">
-        {winnerIndex !== -1 && (
-          <div className="score-winner-banner">
-            🎉 {playerLabel(winnerIndex)} ha vinto con {totals[winnerIndex]} punti!
-          </div>
-        )}
+        <div role="status">
+          {outcome.kind === 'tie' && (
+            <div className="score-result-banner">Parità, giocate un’altra mano</div>
+          )}
+          {outcome.kind === 'winner' && (
+            <div className="score-result-banner">
+              🎉 {playerLabel(outcome.index)} ha vinto con {totals[outcome.index]} punti!
+            </div>
+          )}
+        </div>
 
         <table style={{ width: '100%', textAlign: 'center', tableLayout: 'fixed' }}>
           <thead>
@@ -611,7 +609,9 @@ export function ScoreboardModal({ open, onClose, game }: ScoreboardModalProps) {
                 <td
                   key={i}
                   style={{ paddingTop: '16px', borderTop: '2px solid var(--ink)' }}
-                  className={i === winnerIndex ? 'score-total-winner' : ''}
+                  className={
+                    outcome.kind === 'winner' && i === outcome.index ? 'score-total-winner' : ''
+                  }
                 >
                   {t}
                 </td>

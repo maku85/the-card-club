@@ -8,6 +8,20 @@ export interface ScoreboardState {
 
 export const emptyRow = (): string[] => Array(4).fill('');
 
+type ScoreboardOutcome =
+  { kind: 'in-progress' } | { kind: 'tie' } | { kind: 'winner'; index: number };
+
+export function getScoreboardOutcome(totals: number[], winTarget?: number): ScoreboardOutcome {
+  if (!winTarget) return { kind: 'in-progress' };
+
+  const highest = Math.max(...totals);
+  if (highest < winTarget) return { kind: 'in-progress' };
+
+  const index = totals.indexOf(highest);
+  if (totals.lastIndexOf(highest) !== index) return { kind: 'tie' };
+  return { kind: 'winner', index };
+}
+
 const isRow = (v: unknown): v is string[] =>
   Array.isArray(v) && v.length === 4 && v.every((x) => typeof x === 'string');
 

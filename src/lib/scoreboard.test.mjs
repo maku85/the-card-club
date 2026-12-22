@@ -1,6 +1,28 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { emptyRow, parseScoreboard } from './scoreboard.ts';
+import { emptyRow, getScoreboardOutcome, parseScoreboard } from './scoreboard.ts';
+
+test('a tie for the lead at or above the target requires another round', () => {
+  for (const totals of [
+    [11, 11],
+    [12, 12],
+    [4, 12, 12, 11],
+  ]) {
+    assert.deepEqual(getScoreboardOutcome(totals, 11), { kind: 'tie' });
+  }
+});
+
+test('the unique highest score at or above the target wins in any column', () => {
+  assert.deepEqual(getScoreboardOutcome([11, 10], 11), { kind: 'winner', index: 0 });
+  assert.deepEqual(getScoreboardOutcome([13, 12], 11), { kind: 'winner', index: 0 });
+  assert.deepEqual(getScoreboardOutcome([12, 13], 11), { kind: 'winner', index: 1 });
+  assert.deepEqual(getScoreboardOutcome([11, 11, 12], 11), { kind: 'winner', index: 2 });
+});
+
+test('no result is announced below the target or when there is no target', () => {
+  assert.deepEqual(getScoreboardOutcome([10, 10], 11), { kind: 'in-progress' });
+  assert.deepEqual(getScoreboardOutcome([12, 11]), { kind: 'in-progress' });
+});
 
 test('a saved game survives the round trip', () => {
   const state = {
