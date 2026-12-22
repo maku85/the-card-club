@@ -8,6 +8,10 @@ export interface ScoreboardState {
 
 export const emptyRow = (size: number): string[] => Array(size).fill('');
 
+export function hasActiveScoreboardDraft(rows: string[][], numPlayers: number): boolean {
+  return rows.some((row) => row.slice(0, numPlayers).some((value) => value !== ''));
+}
+
 const genericPlayerCounts = [2, 3, 4];
 
 export function getScoreboardPlayerCounts(range?: [number, number]): number[] {

@@ -5,6 +5,7 @@ import {
   getLegacyTeamGroups,
   getScoreboardOutcome,
   getScoreboardPlayerCounts,
+  hasActiveScoreboardDraft,
   loadLegacyTeamScoreboard,
   loadScoreboard,
   migrateTeamScoreboard,
@@ -167,6 +168,14 @@ test('a five-player game restores every name, score and draft cell', (t) => {
   };
   saveScoreboard('briscola-chiamata', state);
   assert.deepEqual(loadScoreboard('briscola-chiamata', ['scope'], [5]), { state, archived: null });
+});
+
+test('only active columns make a draft count as a round, including an explicit zero', () => {
+  const hiddenScore = ['', '', '', '7'];
+  assert.equal(hasActiveScoreboardDraft([hiddenScore], 4), true);
+  assert.equal(hasActiveScoreboardDraft([hiddenScore], 2), false);
+  assert.equal(hasActiveScoreboardDraft([emptyRow(2), hiddenScore], 2), false);
+  assert.equal(hasActiveScoreboardDraft([hiddenScore, ['', '0']], 2), true);
 });
 
 test('v1 scores migrate when compatible and remain readable when the count is unsupported', (t) => {

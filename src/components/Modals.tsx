@@ -10,6 +10,7 @@ import {
   getLegacyTeamGroups,
   getScoreboardOutcome,
   getScoreboardPlayerCounts,
+  hasActiveScoreboardDraft,
   loadLegacyTeamScoreboard,
   loadScoreboard,
   migrateTeamScoreboard,
@@ -607,8 +608,9 @@ function Scoreboard({
 
   const changePlayerCount = (count: number) => {
     if (count === numPlayers) return;
-    const hasDraft = [currentRound, ...Object.values(currentCategoryRound)].some((row) =>
-      row.some((value) => value !== ''),
+    const hasDraft = hasActiveScoreboardDraft(
+      [currentRound, ...Object.values(currentCategoryRound)],
+      numPlayers,
     );
     if (
       (scores.length > 0 || hasDraft) &&
@@ -623,6 +625,11 @@ function Scoreboard({
   };
 
   const addRound = () => {
+    const draftRows = categories
+      ? categories.map(({ key }) => currentCategoryRound[key])
+      : [currentRound];
+    if (!hasActiveScoreboardDraft(draftRows, numPlayers)) return;
+
     let newRound: number[];
     if (categories) {
       newRound = Array.from({ length: numPlayers }).map((_, i) =>
@@ -631,14 +638,9 @@ function Scoreboard({
           0,
         ),
       );
-      const allEmpty = categories.every((cat) =>
-        currentCategoryRound[cat.key].slice(0, numPlayers).every((v) => v === ''),
-      );
-      if (allEmpty) return;
       setCurrentCategoryRound(emptyCategoryRound(numPlayers));
     } else {
       newRound = currentRound.slice(0, numPlayers).map((s) => parseInt(s, 10) || 0);
-      if (newRound.every((s) => s === 0) && currentRound.every((s) => s === '')) return;
       setCurrentRound(emptyRow(numPlayers));
     }
     setScores([...scores, newRound]);
