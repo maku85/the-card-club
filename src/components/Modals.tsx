@@ -1010,13 +1010,12 @@ function Scoreboard({
           <table
             aria-label="Punti della partita"
             className={`score-table ${numPlayers > 4 ? 'score-table-wide' : ''}`}
-            style={{ width: '100%', textAlign: 'center', tableLayout: 'fixed' }}
           >
             <thead>
               <tr>
-                <th style={{ width: '90px' }} />
+                <th className="score-name-header" />
                 {Array.from({ length: numPlayers }).map((_, i) => (
-                  <th key={i} style={{ textAlign: 'center' }}>
+                  <th key={i}>
                     <input
                       type="text"
                       className="score-name-input"
@@ -1140,16 +1139,17 @@ function Scoreboard({
                 </tr>
               )}
 
-              <tr style={{ fontWeight: '600', fontSize: '1.25em' }}>
+              <tr className="score-total-row">
                 <th scope="row" className="score-round-label">
                   Totale
                 </th>
                 {totals.map((t, i) => (
                   <td
                     key={i}
-                    style={{ paddingTop: '16px', borderTop: '2px solid var(--ink)' }}
                     className={
-                      outcome.kind === 'winner' && i === outcome.index ? 'score-total-winner' : ''
+                      outcome.kind === 'winner' && i === outcome.index
+                        ? 'score-total-cell score-total-winner'
+                        : 'score-total-cell'
                     }
                   >
                     {t}
@@ -1160,7 +1160,7 @@ function Scoreboard({
           </table>
         </div>
 
-        <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '32px' }}>
+        <div className="score-actions">
           <button
             type="button"
             className="chip"
@@ -1171,9 +1171,8 @@ function Scoreboard({
           </button>
           <button
             type="button"
-            className="chip"
+            className="chip score-submit"
             disabled={saveFailed}
-            style={{ background: 'var(--ink)', color: 'var(--bg)', borderColor: 'var(--ink)' }}
             onClick={submitRound}
           >
             {editing ? 'Salva modifica' : `+ Aggiungi ${categories ? 'Mano' : 'Turno'}`}

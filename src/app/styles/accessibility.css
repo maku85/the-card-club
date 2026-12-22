@@ -1,0 +1,79 @@
+/* Touch screens: 44px minimum targets */
+@media (pointer: coarse) {
+  .chip,
+  .sheet-print,
+  .mazzi-tab,
+  .combo-game,
+  .score-name-input,
+  .score-cell-input {
+    min-height: 44px;
+  }
+
+  .chip,
+  .search-clear,
+  .sheet-close,
+  .card-fav {
+    min-width: 44px;
+  }
+
+  .score-cell-input {
+    width: 100%;
+  }
+
+  .card-fav {
+    top: 1px;
+    right: 1px;
+  }
+
+  /* an explicit min-width lets flex items shrink below their text */
+  .chip {
+    flex-shrink: 0;
+  }
+
+  /* taller hit area, same visible size */
+  .logo,
+  button.logo {
+    padding-block: 8px;
+    margin-block: -8px;
+  }
+
+  .combo-input input[type="range"] {
+    height: 44px;
+    padding-block: 21px;
+    background-clip: content-box;
+  }
+
+  .search-clear,
+  .sheet-close,
+  .card-fav {
+    height: 44px;
+  }
+
+  a.chip,
+  a.sheet-print {
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .card:hover,
+  .card:focus-within,
+  .card-deckback:hover,
+  .mazzi-cover-container:hover .mazzi-cover-img {
+    transform: none !important;
+  }
+
+  .mini-card {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

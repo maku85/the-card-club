@@ -2,6 +2,11 @@ import type { Metadata } from 'next';
 import { Cormorant_Garamond } from 'next/font/google';
 import Script from 'next/script';
 import './globals.css';
+import './styles/catalog.css';
+import './styles/game-table.css';
+import './styles/modals.css';
+import './styles/scoreboard.css';
+import './styles/accessibility.css';
 import { SITE_URL } from '@/lib/site';
 
 const cormorant = Cormorant_Garamond({

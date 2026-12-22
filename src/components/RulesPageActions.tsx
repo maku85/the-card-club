@@ -49,9 +49,7 @@ export function RulesPageActions({ game }: RulesPageActionsProps) {
   const showScoreboardButton = game.category !== 'Solitario';
 
   const printSheet = () => {
-    document.body.classList.add('print-rules');
     window.print();
-    setTimeout(() => document.body.classList.remove('print-rules'), 500);
   };
 
   const shareSheet = async () => {
