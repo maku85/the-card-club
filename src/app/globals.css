@@ -1352,7 +1352,7 @@ a {
 }
 
 /* tables */
-.sheet-body .markdown-body table {
+.sheet-body.markdown-body table {
   display: block;
   overflow-x: auto;
   width: 100%;
@@ -2297,6 +2297,10 @@ a {
 }
 
 /* ── stampa ────────────────────────────────────────── */
+.print-results {
+  display: none;
+}
+
 @media print {
   /* Nascondi tutto il superfluo */
   .topbar,
@@ -2318,6 +2322,65 @@ a {
   html {
     background: white !important;
     color: black !important;
+  }
+
+  @page {
+    size: A4;
+    margin: 14mm 12mm;
+  }
+
+  .app {
+    display: block !important;
+    min-height: 0 !important;
+  }
+
+  .print-results {
+    display: block !important;
+    padding: 0 !important;
+    color: black !important;
+  }
+
+  .print-results h2 {
+    margin: 0 0 12pt;
+    font-family: var(--display-font);
+    font-size: 19pt;
+    color: black;
+  }
+
+  .print-results ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 16pt;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .print-results li {
+    padding: 7pt 0;
+    border-bottom: 0.5pt solid #bbb;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-results h3 {
+    margin: 0 0 3pt;
+    font-family: var(--display-font);
+    font-size: 12pt;
+    color: black;
+  }
+
+  .print-results p {
+    margin: 2pt 0 0;
+    font-size: 8.5pt;
+    line-height: 1.35;
+    color: #222;
+  }
+
+  .print-results .print-result-meta {
+    font-family: var(--mono-font);
+    font-size: 7.5pt;
+    color: #555;
   }
 
   /* Rendi la modale un elemento statico che occupa tutta la pagina */
@@ -2355,6 +2418,46 @@ a {
   .sheet-body {
     overflow: visible !important;
     height: auto !important;
+  }
+
+  .rules-page {
+    display: block !important;
+    padding: 0 !important;
+  }
+
+  .sheet-page {
+    max-width: none !important;
+  }
+
+  .sheet-body h2,
+  .sheet-body h3 {
+    break-after: avoid-page;
+    page-break-after: avoid;
+  }
+
+  .sheet-body p,
+  .sheet-body li,
+  .sheet-body blockquote,
+  .sheet-preparation {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .sheet-body table {
+    display: table;
+    overflow: visible;
+    width: 100%;
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+
+  .sheet-body thead {
+    display: table-header-group;
+  }
+
+  .sheet-body tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   /* Forza i colori scuri per la stampa */

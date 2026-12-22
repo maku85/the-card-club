@@ -7,7 +7,7 @@ import { Combinatore, GlossarioModal, MazziModal, ScoreboardModal } from '@/comp
 import { useFavorites } from '@/hooks/useFavorites';
 import { rememberCatalogPosition, restoreCatalogPosition } from '@/lib/catalog-navigation';
 import { DECK_TO_TAB } from '@/lib/decks';
-import { complexityDots } from '@/lib/format';
+import { complexityDots, fmtDuration, fmtPlayersLabel } from '@/lib/format';
 import { supportsPlayerCount } from '@/lib/players';
 import { normalizeSearchText } from '@/lib/search';
 import type { Complexity, Game, GameCategory, GlossaryEntry, MazziData } from '@/types';
@@ -565,6 +565,21 @@ export function GameCatalog({ games, glossary, mazzi }: GameCatalogProps) {
               )}
             </div>
           )}
+        </section>
+        <section className="print-results" aria-label="Risultati filtrati">
+          <h2>Giochi trovati · {filtered.length}</h2>
+          <ul>
+            {filtered.map((game) => (
+              <li key={game.id}>
+                <h3>{game.name}</h3>
+                <p className="print-result-meta">
+                  {game.category} · {game.deck} · {fmtPlayersLabel(game.players)} ·{' '}
+                  {fmtDuration(game.minutes)}
+                </p>
+                <p>{game.tagline}</p>
+              </li>
+            ))}
+          </ul>
         </section>
       </main>
 
