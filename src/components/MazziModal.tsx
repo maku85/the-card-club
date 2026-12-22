@@ -1,7 +1,13 @@
 import Image from 'next/image';
 import type React from 'react';
 import { useState } from 'react';
-import { DECK_TO_TAB } from '@/lib/decks.mjs';
+import {
+  DECK_FAMILIES,
+  DECK_FAMILY_IDS,
+  DECK_HISTORY,
+  DECK_TO_FAMILY,
+  deckCoverPath,
+} from '@/lib/decks.mjs';
 import { fmtDuration, fmtPlayersLabel } from '@/lib/format';
 import { normalizeSearchText } from '@/lib/search';
 import type { Game, MazziData } from '@/types';
@@ -28,6 +34,11 @@ const ITALIAN_SUIT_COMPS: Record<string, React.ComponentType<{ size?: number }>>
   spade: SpadeIcon,
 };
 
+const MAZZI_TABS = [
+  ...DECK_FAMILY_IDS.map((id) => ({ id, label: DECK_FAMILIES[id].label })),
+  DECK_HISTORY,
+];
+
 function renderFormattedText(text: string): React.ReactNode {
   const parts = text.split(/(\*\*.*?\*\*)/g);
   return parts.map((part, index) => {
@@ -47,9 +58,10 @@ interface MazziModalProps {
 }
 
 export function MazziModal({ open, onClose, onPickGame, games, mazzi }: MazziModalProps) {
-  const [tab, setTab] = useState('Latini');
+  const [tab, setTab] = useState<keyof MazziData>(MAZZI_TABS[0].id);
   const m = mazzi[tab];
-  const linkedGames = games.filter((g) => DECK_TO_TAB[g.deck] === tab);
+  const linkedGames =
+    tab === DECK_HISTORY.id ? [] : games.filter((game) => DECK_TO_FAMILY[game.deck] === tab);
   const classicGamesByName = new Map<string, Game>();
   for (const game of linkedGames) {
     for (const name of [game.name, ...(game.aliases ?? [])]) {
@@ -64,15 +76,15 @@ export function MazziModal({ open, onClose, onPickGame, games, mazzi }: MazziMod
         <h2 className="sheet-title">{m.title}</h2>
         <p className="sheet-tagline">{m.blurb}</p>
         <div className="mazzi-tabs">
-          {Object.keys(mazzi).map((k) => (
+          {MAZZI_TABS.map(({ id, label }) => (
             <button
               type="button"
-              key={k}
-              aria-pressed={k === tab}
-              className={`mazzi-tab ${k === tab ? 'is-active' : ''}`}
-              onClick={() => setTab(k)}
+              key={id}
+              aria-pressed={id === tab}
+              className={`mazzi-tab ${id === tab ? 'is-active' : ''}`}
+              onClick={() => setTab(id)}
             >
-              {k}
+              {label}
             </button>
           ))}
         </div>
@@ -96,7 +108,7 @@ export function MazziModal({ open, onClose, onPickGame, games, mazzi }: MazziMod
         {/* Immagine di copertina premium */}
         <div className="mazzi-cover-container">
           <Image
-            src={`/images/decks/${tab.toLowerCase()}.webp`}
+            src={deckCoverPath(tab)}
             alt={`${m.title} Cover`}
             fill
             sizes="(max-width: 768px) 100vw, 800px"

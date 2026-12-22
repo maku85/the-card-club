@@ -34,7 +34,7 @@ export function getGlossary(): GlossaryEntry[] {
 }
 
 export function getMazzi(): MazziData {
-  return mazziData as MazziData;
+  return mazziData;
 }
 
 export async function getGameRules(id: string): Promise<GameRules | null> {

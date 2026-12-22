@@ -8,16 +8,27 @@ import { GlossarioModal } from '@/components/GlossarioModal';
 import { MazziModal } from '@/components/MazziModal';
 import { ScoreboardModal } from '@/components/ScoreboardModal';
 import { useFavorites } from '@/hooks/useFavorites';
+import {
+  CATEGORIES,
+  type CatalogFilters,
+  COMPLEXITY,
+  catalogHref,
+  DURATION_BUCKETS,
+  emptyFilters,
+  PLAYER_BUCKETS,
+  readFilters,
+} from '@/lib/catalog-filters';
 import { rememberCatalogPosition, restoreCatalogPosition } from '@/lib/catalog-navigation';
-import { DECK_TO_TAB } from '@/lib/decks.mjs';
-import { complexityDots, fmtDuration, fmtPlayersLabel } from '@/lib/format';
+import { DECK_FAMILIES, DECK_FAMILY_IDS, DECK_TO_FAMILY, isDeckFamily } from '@/lib/decks.mjs';
+import { fmtDuration, fmtPlayersLabel } from '@/lib/format';
 import { supportsPlayerCount } from '@/lib/players';
 import { normalizeSearchText } from '@/lib/search';
-import type { Complexity, Game, GameCategory, GlossaryEntry, MazziData } from '@/types';
+import type { Game, GameCategory, GlossaryEntry, MazziData } from '@/types';
 
-const DECKS = ['Latini', 'Francesi', 'Tedeschi', 'Speciali'] as const;
-
-const CATEGORIES: GameCategory[] = ['Pesca', 'Prese', 'Rummy', 'Banco', 'Solitario', 'Party'];
+const DECK_OPTIONS = DECK_FAMILY_IDS.map((id) => ({
+  label: DECK_FAMILIES[id].label,
+  value: id,
+}));
 
 type MobileNavIconName = 'glossary' | 'decks' | 'combinator' | 'scoreboard' | 'pick';
 
@@ -71,72 +82,6 @@ function MobileNavIcon({ name }: { name: MobileNavIconName }) {
       )}
     </svg>
   );
-}
-
-const PLAYER_BUCKETS = [
-  { label: 'Solitario', value: '1', min: 1 },
-  { label: '2', value: '2', min: 2 },
-  { label: '3', value: '3', min: 3 },
-  { label: '4', value: '4', min: 4 },
-  { label: '5+', value: '5-plus', min: 5, max: Infinity, srLabel: '5 o più giocatori' },
-];
-const DURATION_BUCKETS = [
-  { label: 'Fino a 15 min', value: 'up-to-15', test: (m: number) => m <= 15 },
-  { label: '16–30 min', value: '16-30', test: (m: number) => m > 15 && m <= 30 },
-  { label: '31–60 min', value: '31-60', test: (m: number) => m > 30 && m <= 60 },
-  { label: 'Oltre 60 min', value: 'over-60', test: (m: number) => m > 60 },
-];
-const COMPLEXITY: { label: string; value: Complexity; srLabel: string }[] = [1, 2, 3].map((c) => ({
-  label: complexityDots(c),
-  value: c as Complexity,
-  srLabel: `${c} su 3`,
-}));
-
-interface CatalogFilters {
-  query: string;
-  decks: string[];
-  playerBucket: string | null;
-  durationBucket: string | null;
-  complexity: number | null;
-  category: GameCategory | null;
-}
-
-const emptyFilters: CatalogFilters = {
-  query: '',
-  decks: [],
-  playerBucket: null,
-  durationBucket: null,
-  complexity: null,
-  category: null,
-};
-
-function readFilters(params: URLSearchParams): CatalogFilters {
-  const decks = params.getAll('mazzo');
-  return {
-    query: params.get('q') ?? '',
-    decks: DECKS.filter((deck) => decks.includes(deck)),
-    playerBucket:
-      PLAYER_BUCKETS.find(({ value }) => value === params.get('giocatori'))?.value ?? null,
-    durationBucket:
-      DURATION_BUCKETS.find(({ value }) => value === params.get('durata'))?.value ?? null,
-    complexity:
-      COMPLEXITY.find(({ value }) => String(value) === params.get('difficolta'))?.value ?? null,
-    category: CATEGORIES.find((category) => category === params.get('tipo')) ?? null,
-  };
-}
-
-function catalogHref(filters: CatalogFilters): string {
-  const params = new URLSearchParams();
-  if (normalizeSearchText(filters.query)) params.set('q', filters.query);
-  for (const deck of DECKS) {
-    if (filters.decks.includes(deck)) params.append('mazzo', deck);
-  }
-  if (filters.playerBucket) params.set('giocatori', filters.playerBucket);
-  if (filters.durationBucket) params.set('durata', filters.durationBucket);
-  if (filters.complexity !== null) params.set('difficolta', String(filters.complexity));
-  if (filters.category) params.set('tipo', filters.category);
-  const query = params.toString();
-  return query ? `/?${query}` : '/';
 }
 
 interface GameCatalogProps {
@@ -204,11 +149,16 @@ export function GameCatalog({ games, glossary, mazzi }: GameCatalogProps) {
 
   const searchIndex = useMemo(
     () =>
-      games.map((game) => ({
-        game,
-        names: [game.name, ...(game.aliases ?? [])].map(normalizeSearchText),
-        terms: [game.tagline, game.deck, DECK_TO_TAB[game.deck] ?? ''].map(normalizeSearchText),
-      })),
+      games.map((game) => {
+        const family = DECK_TO_FAMILY[game.deck];
+        return {
+          game,
+          names: [game.name, ...(game.aliases ?? [])].map(normalizeSearchText),
+          terms: [game.tagline, game.deck, family, DECK_FAMILIES[family].label].map(
+            normalizeSearchText,
+          ),
+        };
+      }),
     [games],
   );
   const normalizedQuery = normalizeSearchText(query);
@@ -220,7 +170,7 @@ export function GameCatalog({ games, glossary, mazzi }: GameCatalogProps) {
         !terms.some((term) => term.includes(normalizedQuery))
       )
         return false;
-      if (decks.length && !decks.includes(DECK_TO_TAB[g.deck] || g.deck)) return false;
+      if (decks.length && !decks.includes(DECK_TO_FAMILY[g.deck])) return false;
       if (playerBucket) {
         const pb = PLAYER_BUCKETS.find((b) => b.value === playerBucket);
         if (!pb || !supportsPlayerCount(g, pb.min, pb.max)) return false;
@@ -273,7 +223,7 @@ export function GameCatalog({ games, glossary, mazzi }: GameCatalogProps) {
 
   const activeFilters = [
     ...(normalizedQuery ? [{ label: `Ricerca: ${query}`, key: 'query' }] : []),
-    ...decks.map((deck) => ({ label: `Mazzo: ${deck}`, key: `deck:${deck}` })),
+    ...decks.map((deck) => ({ label: `Mazzo: ${DECK_FAMILIES[deck].label}`, key: `deck:${deck}` })),
     ...(playerBucket
       ? [
           {
@@ -471,9 +421,9 @@ export function GameCatalog({ games, glossary, mazzi }: GameCatalogProps) {
           <ChipGroup
             label="Mazzo"
             multi
-            options={DECKS.map((d) => ({ label: d, value: d }))}
+            options={DECK_OPTIONS}
             value={decks}
-            onChange={(decks) => updateFilters({ decks })}
+            onChange={(decks) => updateFilters({ decks: decks.filter(isDeckFamily) })}
           />
           <ChipGroup
             label="Giocatori"

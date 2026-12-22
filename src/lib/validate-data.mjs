@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import matter from 'gray-matter';
-import { DECK_TO_TAB } from './decks.mjs';
+import { DECK_TO_FAMILY, deckCoverPath } from './decks.mjs';
 
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const categories = ['Pesca', 'Prese', 'Rummy', 'Banco', 'Solitario', 'Party', 'Accuse', 'Scarto'];
@@ -184,18 +184,18 @@ export function validateData(root = new URL('../../', import.meta.url)) {
 
     if (
       check(
-        isText(game.deck) && Object.hasOwn(DECK_TO_TAB, game.deck),
+        isText(game.deck) && Object.hasOwn(DECK_TO_FAMILY, game.deck),
         'deck',
-        `mazzo «${game.deck}» senza famiglia in DECK_TO_TAB`,
+        `mazzo «${game.deck}» senza famiglia in DECK_FAMILIES`,
       )
     ) {
-      const family = DECK_TO_TAB[game.deck];
+      const family = DECK_TO_FAMILY[game.deck];
       check(
         isRecord(mazzi) && Object.hasOwn(mazzi, family) && isRecord(mazzi[family]),
         'deck',
         `famiglia «${family}» senza scheda in mazzi.json`,
       );
-      const cover = `public/images/decks/${family.toLowerCase()}.webp`;
+      const cover = `public${deckCoverPath(family)}`;
       check(
         statSync(new URL(cover, root), { throwIfNoEntry: false })?.isFile(),
         'deck',

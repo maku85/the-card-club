@@ -1,16 +1,8 @@
+import type { DECK_HISTORY, Deck, DeckFamily } from '@/lib/decks.mjs';
+
+export type { Deck, DeckFamily } from '@/lib/decks.mjs';
+
 export type ItalianSuit = 'coppe' | 'denari' | 'bastoni' | 'spade';
-export type Deck =
-  | 'Napoletane'
-  | 'Bresciane'
-  | 'Genovesi'
-  | 'Milanesi'
-  | 'Spagnole'
-  | 'Romagnole'
-  | 'Siciliane'
-  | 'Piacentine'
-  | 'Francesi'
-  | 'Tedeschi'
-  | 'Speciali';
 export type Complexity = 1 | 2 | 3;
 export type GameCategory =
   | 'Pesca'
@@ -89,7 +81,7 @@ export interface MazzoEntry {
   trivia?: string;
 }
 
-export type MazziData = Record<string, MazzoEntry>;
+export type MazziData = Record<DeckFamily | typeof DECK_HISTORY.id, MazzoEntry>;
 
 export interface GameRules {
   id: string;

@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import type React from 'react';
-import { DECK_TO_TAB } from '@/lib/decks.mjs';
+import { DECK_TO_FAMILY } from '@/lib/decks.mjs';
 import { complexityDots, fmtDuration, fmtPlayers } from '@/lib/format';
 import type { CardFace, Game } from '@/types';
 
@@ -114,7 +114,7 @@ export function GameCard({ game, isFav, onToggleFav, onOpen }: GameCardProps) {
       className={`card ${isFav ? 'is-fav' : ''}`}
       data-category={game.category}
       data-deck={game.deck}
-      data-deck-family={DECK_TO_TAB[game.deck]}
+      data-deck-family={DECK_TO_FAMILY[game.deck]}
     >
       <Link
         id={`catalog-card-${game.id}`}
@@ -284,7 +284,7 @@ export function ChipGroup(props: ChipGroupProps) {
         {options.map((opt) => (
           <button
             type="button"
-            key={opt.label}
+            key={opt.value ?? opt.label}
             aria-pressed={isActive(opt.value ?? opt.label)}
             className={`chip ${isActive(opt.value ?? opt.label) ? 'is-active' : ''}`}
             onClick={() => toggle(opt.value ?? opt.label)}
