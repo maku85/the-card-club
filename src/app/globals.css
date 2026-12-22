@@ -315,6 +315,44 @@ a {
   display: none;
 }
 
+@media (min-width: 601px) and (max-width: 900px) {
+  .topnav {
+    gap: clamp(8px, 1.2vw, 14px);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+
+  .filters-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 14px var(--side-pad);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--mono-font);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-soft);
+    background: transparent;
+  }
+
+  .filters-toggle[aria-expanded="true"] {
+    color: var(--ink);
+  }
+
+  .filters {
+    display: none;
+    padding: 18px var(--side-pad);
+    gap: 18px 24px;
+  }
+
+  .filters.is-open {
+    display: flex;
+  }
+}
+
 .active-filter-summary {
   display: flex;
   flex-wrap: wrap;
@@ -1342,6 +1380,31 @@ a {
 
   .card-name {
     font-size: clamp(18px, 5vw, 22px);
+  }
+}
+
+@media (min-width: 721px) and (max-height: 820px) {
+  .hero {
+    padding-top: clamp(24px, 5vh, 40px);
+    padding-bottom: 20px;
+  }
+
+  .hero-title {
+    font-size: clamp(54px, 7vw, 96px);
+  }
+
+  .search {
+    margin-top: 24px;
+  }
+
+  .filters {
+    padding-top: 16px;
+    padding-bottom: 16px;
+    gap: 18px 28px;
+  }
+
+  .deck-grid {
+    padding-top: 24px;
   }
 }
 
