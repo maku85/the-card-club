@@ -15,13 +15,13 @@ import {
   validateScoreRound,
 } from './scoreboard.ts';
 
-function mockStorage(t, cache) {
+function mockStorage(t, cache, setItem = (key, value) => cache.set(key, value)) {
   const original = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
   Object.defineProperty(globalThis, 'localStorage', {
     configurable: true,
     value: {
       getItem: (key) => cache.get(key) ?? null,
-      setItem: (key, value) => cache.set(key, value),
+      setItem,
     },
   });
   t.after(() => {
@@ -29,6 +29,35 @@ function mockStorage(t, cache) {
     else delete globalThis.localStorage;
   });
 }
+
+test('a failed write preserves the previous save and the latest turn can be retried', (t) => {
+  const key = 'carte.scoreboard.v2.generic';
+  const previous = {
+    numPlayers: 2,
+    playerNames: ['Ada', 'Bo'],
+    scores: [[2, 3]],
+    currentRound: ['', ''],
+    currentCategoryRound: {},
+  };
+  const latest = { ...previous, scores: [...previous.scores, [5, 1]] };
+  const cache = new Map([[key, JSON.stringify(previous)]]);
+  let writeError = new DOMException('Storage full', 'QuotaExceededError');
+  mockStorage(t, cache, (storageKey, value) => {
+    if (writeError) throw writeError;
+    cache.set(storageKey, value);
+  });
+
+  assert.equal(saveScoreboard(undefined, latest), 'quota-exceeded');
+  assert.deepEqual(loadScoreboard(undefined, [], [2]).state, previous);
+
+  writeError = new DOMException('Storage blocked', 'SecurityError');
+  assert.equal(saveScoreboard(undefined, latest), 'unavailable');
+  assert.deepEqual(loadScoreboard(undefined, [], [2]).state, previous);
+
+  writeError = null;
+  assert.equal(saveScoreboard(undefined, latest), 'saved');
+  assert.deepEqual(loadScoreboard(undefined, [], [2]).state, latest);
+});
 
 test('a team scoreboard opens with two columns and keeps the configured target', () => {
   for (const [game, target] of [

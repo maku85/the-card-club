@@ -633,31 +633,36 @@ function Scoreboard({
     categories: RoundCategories | null;
   } | null>(null);
   const [showErrors, setShowErrors] = useState(false);
+  const [saveStatus, setSaveStatus] = useState<ReturnType<typeof saveScoreboard> | 'recovered'>(
+    'saved',
+  );
   const nextRoundId = useRef(initial.scores.length);
   const editorHeading = useRef<HTMLHeadingElement>(null);
   const editButton = useRef<HTMLButtonElement>(null);
   const editingIndex = editing?.index;
   const scores = useMemo(() => rounds.map((round) => round.points), [rounds]);
 
-  useEffect(() => {
-    saveScoreboard(game?.id, {
+  const snapshot = useMemo<ScoreboardState>(
+    () => ({
       numPlayers,
       playerNames,
       scores,
       roundCategories: categories ? rounds.map((round) => round.categories) : undefined,
       currentRound,
       currentCategoryRound,
-    });
-  }, [
-    game?.id,
-    categories,
-    numPlayers,
-    playerNames,
-    scores,
-    rounds,
-    currentRound,
-    currentCategoryRound,
-  ]);
+    }),
+    [categories, numPlayers, playerNames, scores, rounds, currentRound, currentCategoryRound],
+  );
+
+  useEffect(() => {
+    setSaveStatus(saveScoreboard(game?.id, snapshot));
+  }, [game?.id, snapshot]);
+
+  const retrySave = () => {
+    const status = saveScoreboard(game?.id, snapshot);
+    setSaveStatus(status === 'saved' ? 'recovered' : status);
+  };
+  const saveFailed = saveStatus === 'quota-exceeded' || saveStatus === 'unavailable';
 
   useEffect(() => {
     if (editingIndex !== undefined) editorHeading.current?.focus();
@@ -802,6 +807,27 @@ function Scoreboard({
       </header>
 
       <section className="sheet-body">
+        <div className={saveFailed || saveStatus === 'recovered' ? 'score-save-status' : undefined}>
+          <div role="alert">
+            {saveFailed && (
+              <>
+                <strong>Partita solo in memoria</strong>
+                <p>
+                  {saveStatus === 'quota-exceeded'
+                    ? 'Lo spazio di archiviazione del browser è esaurito.'
+                    : 'Il browser non ha potuto salvare la partita.'}{' '}
+                  Le modifiche recenti si perdono se chiudi il segnapunti.
+                </p>
+              </>
+            )}
+          </div>
+          {saveFailed && (
+            <button type="button" className="chip" onClick={retrySave}>
+              Riprova a salvare
+            </button>
+          )}
+          <div role="status">{saveStatus === 'recovered' && 'Partita salvata'}</div>
+        </div>
         {archived && <ArchivedScoreboard state={archived} categories={categories} />}
         <div role="status">
           {outcome.kind === 'tie' && (

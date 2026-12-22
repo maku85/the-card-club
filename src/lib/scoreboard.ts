@@ -278,8 +278,16 @@ export function migrateTeamScoreboard(
   };
 }
 
-export function saveScoreboard(gameId: string | undefined, state: ScoreboardState) {
+export function saveScoreboard(
+  gameId: string | undefined,
+  state: ScoreboardState,
+): 'saved' | 'quota-exceeded' | 'unavailable' {
   try {
     localStorage.setItem(storageKey(gameId, 2), JSON.stringify(state));
-  } catch {}
+    return 'saved';
+  } catch (error) {
+    return error instanceof DOMException && error.name === 'QuotaExceededError'
+      ? 'quota-exceeded'
+      : 'unavailable';
+  }
 }
