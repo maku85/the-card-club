@@ -41,6 +41,7 @@ export interface GameScoring {
 export interface Game {
   id: string;
   name: string;
+  aliases?: string[];
   deck: Deck;
   italianSuit: ItalianSuit | null;
   suit: string;

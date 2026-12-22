@@ -8,6 +8,7 @@ import { useFavorites } from '@/hooks/useFavorites';
 import { DECK_TO_TAB } from '@/lib/decks';
 import { complexityDots } from '@/lib/format';
 import { supportsPlayerCount } from '@/lib/players';
+import { normalizeSearchText } from '@/lib/search';
 import type { Complexity, Game, GameCategory, GlossaryEntry, MazziData } from '@/types';
 
 const DECKS = ['Latini', 'Francesi', 'Tedeschi', 'Speciali'] as const;
@@ -70,19 +71,24 @@ export function GameCatalog({ games, glossary, mazzi }: GameCatalogProps) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const searchIndex = useMemo(
+    () =>
+      games.map((game) => ({
+        game,
+        names: [game.name, ...(game.aliases ?? [])].map(normalizeSearchText),
+        terms: [game.tagline, game.deck, DECK_TO_TAB[game.deck] ?? ''].map(normalizeSearchText),
+      })),
+    [games],
+  );
+  const normalizedQuery = normalizeSearchText(query);
   const filtered = useMemo(() => {
-    return games.filter((g) => {
-      if (query) {
-        const q = query.toLowerCase();
-        const parentDeck = (DECK_TO_TAB[g.deck] || '').toLowerCase();
-        if (
-          !g.name.toLowerCase().includes(q) &&
-          !g.tagline.toLowerCase().includes(q) &&
-          !g.deck.toLowerCase().includes(q) &&
-          !parentDeck.includes(q)
-        )
-          return false;
-      }
+    const matches = searchIndex.filter(({ game: g, names, terms }) => {
+      if (
+        normalizedQuery &&
+        !names.some((name) => name.includes(normalizedQuery)) &&
+        !terms.some((term) => term.includes(normalizedQuery))
+      )
+        return false;
       if (decks.length && !decks.includes(DECK_TO_TAB[g.deck] || g.deck)) return false;
       if (playerBucket) {
         const pb = PLAYER_BUCKETS.find((b) => b.label === playerBucket);
@@ -97,7 +103,24 @@ export function GameCatalog({ games, glossary, mazzi }: GameCatalogProps) {
       if (favOnly && !fav.has(g.id)) return false;
       return true;
     });
-  }, [games, query, decks, playerBucket, durationBucket, complexity, category, favOnly, fav.has]);
+    if (normalizedQuery) {
+      matches.sort(
+        (a, b) =>
+          Number(b.names.includes(normalizedQuery)) - Number(a.names.includes(normalizedQuery)),
+      );
+    }
+    return matches.map(({ game }) => game);
+  }, [
+    searchIndex,
+    normalizedQuery,
+    decks,
+    playerBucket,
+    durationBucket,
+    complexity,
+    category,
+    favOnly,
+    fav.has,
+  ]);
 
   const anyFilter =
     decks.length ||
@@ -105,7 +128,7 @@ export function GameCatalog({ games, glossary, mazzi }: GameCatalogProps) {
     durationBucket ||
     complexity != null ||
     category ||
-    query ||
+    normalizedQuery ||
     favOnly;
 
   const clearFilters = () => {

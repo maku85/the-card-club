@@ -22,6 +22,7 @@
   {
     "id": "asso-piglia-tutto",
     "name": "Asso Piglia Tutto",
+    "aliases": ["Scopa d'Assi"],
     "deck": "Napoletane",
     "italianSuit": "denari",
     "suit": "🂡",
@@ -104,6 +105,7 @@
   {
     "id": "beccaccino",
     "name": "Beccaccino",
+    "aliases": ["Maraffone", "Marafone", "Maraffa", "Marafon"],
     "deck": "Romagnole",
     "italianSuit": null,
     "suit": "🪶",
@@ -287,6 +289,7 @@
   {
     "id": "briscola-scoperta",
     "name": "Briscola Scoperta",
+    "aliases": ["Briscola a Carte Scoperte"],
     "deck": "Napoletane",
     "italianSuit": null,
     "suit": "👁️",
@@ -448,6 +451,7 @@
   {
     "id": "ciapano",
     "name": "Ciapanò",
+    "aliases": ["Traversone", "Rovescino", "Tressette a perdere"],
     "deck": "Milanesi",
     "italianSuit": null,
     "suit": "🚫",
@@ -773,6 +777,7 @@
   {
     "id": "spizzichino",
     "name": "Spizzichino",
+    "aliases": ["Spizzico", "Tressette in Due a Pizzichino"],
     "deck": "Napoletane",
     "italianSuit": null,
     "suit": "⚜️",
@@ -847,6 +852,7 @@
   {
     "id": "zecchinetta",
     "name": "Zecchinetta",
+    "aliases": ["Ziginette"],
     "deck": "Siciliane",
     "italianSuit": null,
     "suit": "💰",
