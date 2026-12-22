@@ -6,7 +6,15 @@ export interface ScoreboardState {
   currentCategoryRound: Record<string, string[]>;
 }
 
-export const emptyRow = (): string[] => Array(4).fill('');
+export const emptyRow = (size: number): string[] => Array(size).fill('');
+
+const genericPlayerCounts = [2, 3, 4];
+
+export function getScoreboardPlayerCounts(range?: [number, number]): number[] {
+  if (!range) return genericPlayerCounts;
+  const [min, max] = range;
+  return Array.from({ length: max - min + 1 }, (_, index) => min + index);
+}
 
 type ScoreboardOutcome =
   { kind: 'in-progress' } | { kind: 'tie' } | { kind: 'winner'; index: number };
@@ -22,25 +30,24 @@ export function getScoreboardOutcome(totals: number[], winTarget?: number): Scor
   return { kind: 'winner', index };
 }
 
-const isRow = (v: unknown): v is string[] =>
-  Array.isArray(v) && v.length === 4 && v.every((x) => typeof x === 'string');
+export function resizeTextRow(row: unknown, size: number): string[] {
+  return Array.from({ length: size }, (_, index) =>
+    Array.isArray(row) && typeof row[index] === 'string' ? row[index] : '',
+  );
+}
 
 /** Rebuilds a saved game; anything malformed (or from an older category set) falls back to empty. */
 export function parseScoreboard(
   raw: string | null,
   categoryKeys: string[],
-  defaultPlayers: number,
-  teamMode = false,
+  playerCounts: number[],
 ): ScoreboardState {
   let saved: Partial<ScoreboardState> = {};
   try {
     saved = JSON.parse(raw ?? '{}') ?? {};
   } catch {}
 
-  const numPlayers =
-    !teamMode && [2, 3, 4].includes(saved.numPlayers as number)
-      ? (saved.numPlayers as number)
-      : defaultPlayers;
+  const numPlayers = playerCounts.find((count) => count === saved.numPlayers) ?? playerCounts[0];
   const validScores =
     Array.isArray(saved.scores) &&
     saved.scores.every(
@@ -49,56 +56,60 @@ export function parseScoreboard(
 
   return {
     numPlayers,
-    playerNames: isRow(saved.playerNames) ? saved.playerNames : emptyRow(),
+    playerNames: resizeTextRow(saved.playerNames, numPlayers),
     scores: validScores ? (saved.scores as number[][]) : [],
-    currentRound: isRow(saved.currentRound) ? saved.currentRound : emptyRow(),
+    currentRound: resizeTextRow(saved.currentRound, numPlayers),
     currentCategoryRound: Object.fromEntries(
       categoryKeys.map((key) => {
-        const row = saved.currentCategoryRound?.[key];
-        return [key, isRow(row) ? row : emptyRow()];
+        return [key, resizeTextRow(saved.currentCategoryRound?.[key], numPlayers)];
       }),
     ),
   };
 }
 
 // One saved game per rules page, plus one for the generic scoreboard on the home page.
-const storageKey = (gameId?: string, teamMode = false) =>
-  `carte.scoreboard.v${teamMode ? 2 : 1}.${gameId ?? 'generic'}`;
+const storageKey = (gameId: string | undefined, version: 1 | 2) =>
+  `carte.scoreboard.v${version}.${gameId ?? 'generic'}`;
 
-function readScoreboard(gameId: string | undefined, teamMode = false): string | null {
+function readScoreboard(gameId: string | undefined, version: 1 | 2): string | null {
   try {
-    return localStorage.getItem(storageKey(gameId, teamMode));
+    return localStorage.getItem(storageKey(gameId, version));
   } catch {
     return null;
   }
 }
 
-export function loadScoreboard(
+function loadLegacyScoreboard(
   gameId: string | undefined,
   categoryKeys: string[],
-  defaultPlayers: number,
-  teamMode = false,
-): ScoreboardState {
-  return parseScoreboard(readScoreboard(gameId, teamMode), categoryKeys, defaultPlayers, teamMode);
-}
-
-export function loadLegacyTeamScoreboard(
-  gameId: string,
-  categoryKeys: string[],
-  defaultPlayers: number,
 ): ScoreboardState | null {
-  if (readScoreboard(gameId, true) !== null) return null;
-
-  const legacy = loadScoreboard(gameId, categoryKeys, defaultPlayers);
+  const legacy = parseScoreboard(readScoreboard(gameId, 1), categoryKeys, genericPlayerCounts);
   const rows = [
     legacy.playerNames,
     legacy.currentRound,
     ...Object.values(legacy.currentCategoryRound),
   ];
-  const hasDraftOrNames = rows.some((row) =>
-    row.slice(0, legacy.numPlayers).some((value) => value.trim() !== ''),
-  );
+  const hasDraftOrNames = rows.some((row) => row.some((value) => value.trim() !== ''));
   return legacy.scores.length > 0 || hasDraftOrNames ? legacy : null;
+}
+
+export function loadLegacyTeamScoreboard(gameId: string, categoryKeys: string[]) {
+  return readScoreboard(gameId, 2) === null ? loadLegacyScoreboard(gameId, categoryKeys) : null;
+}
+
+export function loadScoreboard(
+  gameId: string | undefined,
+  categoryKeys: string[],
+  playerCounts: number[],
+  teamMode = false,
+): { state: ScoreboardState; archived: ScoreboardState | null } {
+  const raw = readScoreboard(gameId, 2);
+  const legacy = teamMode ? null : loadLegacyScoreboard(gameId, categoryKeys);
+  const compatible = legacy && playerCounts.includes(legacy.numPlayers);
+  return {
+    state: raw === null && compatible ? legacy : parseScoreboard(raw, categoryKeys, playerCounts),
+    archived: compatible ? null : legacy,
+  };
 }
 
 export function getLegacyTeamGroups(numPlayers: number, partner: number) {
@@ -114,7 +125,7 @@ export function migrateTeamScoreboard(
   groups: number[][],
 ): ScoreboardState {
   const mergeDraft = (row: string[]) => {
-    const merged = emptyRow();
+    const merged = emptyRow(groups.length);
     groups.forEach((group, index) => {
       const entries = group.map((player) => row[player]).filter((value) => value !== '');
       if (entries.length === 1) merged[index] = entries[0];
@@ -124,7 +135,7 @@ export function migrateTeamScoreboard(
     });
     return merged;
   };
-  const playerNames = emptyRow();
+  const playerNames = emptyRow(groups.length);
   groups.forEach((group, index) => {
     playerNames[index] = group
       .map(
@@ -145,12 +156,8 @@ export function migrateTeamScoreboard(
   };
 }
 
-export function saveScoreboard(
-  gameId: string | undefined,
-  state: ScoreboardState,
-  teamMode = false,
-) {
+export function saveScoreboard(gameId: string | undefined, state: ScoreboardState) {
   try {
-    localStorage.setItem(storageKey(gameId, teamMode), JSON.stringify(state));
+    localStorage.setItem(storageKey(gameId, 2), JSON.stringify(state));
   } catch {}
 }

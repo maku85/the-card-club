@@ -9,13 +9,15 @@ import {
   emptyRow,
   getLegacyTeamGroups,
   getScoreboardOutcome,
+  getScoreboardPlayerCounts,
   loadLegacyTeamScoreboard,
   loadScoreboard,
   migrateTeamScoreboard,
+  resizeTextRow,
   type ScoreboardState,
   saveScoreboard,
 } from '@/lib/scoreboard';
-import type { Game, GlossaryEntry, MazziData } from '@/types';
+import type { Game, GlossaryEntry, MazziData, ScoreCategory } from '@/types';
 import { BastoniIcon, CoppeIcon, DenariIcon, SpadeIcon } from './SuitIcon';
 
 const ITALIAN_SUIT_LABELS: Record<string, string> = {
@@ -428,7 +430,6 @@ export function ScoreboardModal({ open, onClose, game }: ScoreboardModalProps) {
       ? loadLegacyTeamScoreboard(
           game.id,
           game.scoring.categories?.map((category) => category.key) ?? [],
-          game.players[0],
         )
       : null,
   );
@@ -500,6 +501,59 @@ export function ScoreboardModal({ open, onClose, game }: ScoreboardModalProps) {
   return <Scoreboard open={open} onClose={onClose} game={game} migrated={migrated} />;
 }
 
+function ArchivedScoreboard({
+  state,
+  categories,
+}: {
+  state: ScoreboardState;
+  categories?: ScoreCategory[];
+}) {
+  const drafts = [
+    { label: 'Turno', values: state.currentRound },
+    ...(categories ?? []).map(({ key, label }) => ({
+      label,
+      values: state.currentCategoryRound[key],
+    })),
+  ].filter(({ values }) => values.some((value) => value !== ''));
+
+  return (
+    <details>
+      <summary>Partita precedente · {state.numPlayers} giocatori</summary>
+      <p>Il numero di giocatori di questa partita salvata non è previsto dalle regole attuali.</p>
+      <table aria-label="Punti della partita precedente">
+        <thead>
+          <tr>
+            <th scope="col">Turno</th>
+            {state.playerNames.map((name, index) => (
+              <th key={index} scope="col">
+                {name.trim() || `G${index + 1}`}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {state.scores.map((round, index) => (
+            <tr key={index}>
+              <th scope="row">{index + 1}</th>
+              {round.map((score, column) => (
+                <td key={column}>{score}</td>
+              ))}
+            </tr>
+          ))}
+          {drafts.map(({ label, values }) => (
+            <tr key={label}>
+              <th scope="row">Bozza · {label}</th>
+              {values.map((value, column) => (
+                <td key={column}>{value}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </details>
+  );
+}
+
 function Scoreboard({
   open,
   onClose,
@@ -509,33 +563,30 @@ function Scoreboard({
   const categories = game?.scoring?.categories;
   const winTarget = game?.scoring?.winTarget;
   const teamMode = game?.scoring?.unit === 'team';
+  const playerCounts = teamMode
+    ? [2]
+    : (game?.scoring?.playerCounts ?? getScoreboardPlayerCounts(game?.players));
 
-  const fixedPlayerCount =
-    game && game.players[0] === game.players[1] ? Math.min(4, Math.max(2, game.players[0])) : null;
   // Only mounted after a click, so reading localStorage here cannot cause a hydration mismatch.
-  const [saved] = useState(
-    () =>
-      migrated ??
-      loadScoreboard(
-        game?.id,
-        categories?.map((c) => c.key) ?? [],
-        teamMode ? 2 : (fixedPlayerCount ?? 2),
-        teamMode,
-      ),
+  const [{ state: saved, archived }] = useState(() =>
+    loadScoreboard(game?.id, categories?.map((c) => c.key) ?? [], playerCounts, teamMode),
   );
-  const [numPlayers, setNumPlayers] = useState(saved.numPlayers);
-  const [playerNames, setPlayerNames] = useState(saved.playerNames);
-  const [scores, setScores] = useState(saved.scores);
-  const [currentRound, setCurrentRound] = useState(saved.currentRound);
-  const [currentCategoryRound, setCurrentCategoryRound] = useState(saved.currentCategoryRound);
+  const initial = migrated ?? saved;
+  const [numPlayers, setNumPlayers] = useState(initial.numPlayers);
+  const [playerNames, setPlayerNames] = useState(initial.playerNames);
+  const [scores, setScores] = useState(initial.scores);
+  const [currentRound, setCurrentRound] = useState(initial.currentRound);
+  const [currentCategoryRound, setCurrentCategoryRound] = useState(initial.currentCategoryRound);
 
   useEffect(() => {
-    saveScoreboard(
-      game?.id,
-      { numPlayers, playerNames, scores, currentRound, currentCategoryRound },
-      teamMode,
-    );
-  }, [game?.id, numPlayers, playerNames, scores, currentRound, currentCategoryRound, teamMode]);
+    saveScoreboard(game?.id, {
+      numPlayers,
+      playerNames,
+      scores,
+      currentRound,
+      currentCategoryRound,
+    });
+  }, [game?.id, numPlayers, playerNames, scores, currentRound, currentCategoryRound]);
 
   const totals = useMemo(() => {
     const t = Array(numPlayers).fill(0);
@@ -551,6 +602,25 @@ function Scoreboard({
 
   const defaultLabel = (i: number) => (teamMode ? `Squadra ${i + 1}` : `G${i + 1}`);
   const playerLabel = (i: number) => playerNames[i]?.trim() || defaultLabel(i);
+  const emptyCategoryRound = (size: number) =>
+    Object.fromEntries((categories ?? []).map(({ key }) => [key, emptyRow(size)]));
+
+  const changePlayerCount = (count: number) => {
+    if (count === numPlayers) return;
+    const hasDraft = [currentRound, ...Object.values(currentCategoryRound)].some((row) =>
+      row.some((value) => value !== ''),
+    );
+    if (
+      (scores.length > 0 || hasDraft) &&
+      !window.confirm('Cambiare il numero di giocatori azzererà i punti e la bozza. Continuare?')
+    )
+      return;
+    setNumPlayers(count);
+    setPlayerNames(resizeTextRow(playerNames, count));
+    setScores([]);
+    setCurrentRound(emptyRow(count));
+    setCurrentCategoryRound(emptyCategoryRound(count));
+  };
 
   const addRound = () => {
     let newRound: number[];
@@ -565,11 +635,11 @@ function Scoreboard({
         currentCategoryRound[cat.key].slice(0, numPlayers).every((v) => v === ''),
       );
       if (allEmpty) return;
-      setCurrentCategoryRound(Object.fromEntries(categories.map((c) => [c.key, emptyRow()])));
+      setCurrentCategoryRound(emptyCategoryRound(numPlayers));
     } else {
       newRound = currentRound.slice(0, numPlayers).map((s) => parseInt(s, 10) || 0);
       if (newRound.every((s) => s === 0) && currentRound.every((s) => s === '')) return;
-      setCurrentRound(emptyRow());
+      setCurrentRound(emptyRow(numPlayers));
     }
     setScores([...scores, newRound]);
   };
@@ -579,29 +649,25 @@ function Scoreboard({
   };
 
   return (
-    <Modal open={open} onClose={onClose} size="md" label="Segnapunti">
+    <Modal open={open} onClose={onClose} size={numPlayers > 4 ? 'lg' : 'md'} label="Segnapunti">
       <header className="sheet-head">
         <div className="sheet-deck">{game ? game.name : 'Strumenti'}</div>
         <h2 className="sheet-title">Segnapunti</h2>
         {teamMode ? (
-          <p className="sheet-tagline">4 giocatori in 2 coppie · Traguardo {winTarget} punti</p>
+          <p className="sheet-tagline">
+            {game?.players[0]} giocatori in 2 coppie · Traguardo {winTarget} punti
+          </p>
+        ) : playerCounts.length === 1 ? (
+          <p className="sheet-tagline">{numPlayers} giocatori</p>
         ) : (
           <div className="mazzi-tabs">
-            {[2, 3, 4].map((n) => (
+            {playerCounts.map((n) => (
               <button
                 key={n}
                 type="button"
                 aria-pressed={numPlayers === n}
                 className={`mazzi-tab ${numPlayers === n ? 'is-active' : ''}`}
-                onClick={() => {
-                  if (
-                    scores.length > 0 &&
-                    !window.confirm('Cambiare giocatori azzererà i punti. Continuare?')
-                  )
-                    return;
-                  setNumPlayers(n);
-                  setScores([]);
-                }}
+                onClick={() => changePlayerCount(n)}
               >
                 {n} Giocatori
               </button>
@@ -611,6 +677,7 @@ function Scoreboard({
       </header>
 
       <section className="sheet-body">
+        {archived && <ArchivedScoreboard state={archived} categories={categories} />}
         <div role="status">
           {outcome.kind === 'tie' && (
             <div className="score-result-banner">Parità, giocate un’altra mano</div>
@@ -622,7 +689,11 @@ function Scoreboard({
           )}
         </div>
 
-        <table style={{ width: '100%', textAlign: 'center', tableLayout: 'fixed' }}>
+        <table
+          aria-label="Punti della partita"
+          className={numPlayers > 4 ? 'score-table-wide' : undefined}
+          style={{ width: '100%', textAlign: 'center', tableLayout: 'fixed' }}
+        >
           <thead>
             <tr>
               {categories && <th style={{ width: '90px' }} />}
@@ -668,7 +739,7 @@ function Scoreboard({
                         onChange={(e) => {
                           const next = {
                             ...currentCategoryRound,
-                            [cat.key]: [...(currentCategoryRound[cat.key] ?? emptyRow())],
+                            [cat.key]: [...currentCategoryRound[cat.key]],
                           };
                           next[cat.key][i] = e.target.value;
                           setCurrentCategoryRound(next);

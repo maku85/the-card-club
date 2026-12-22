@@ -2263,6 +2263,11 @@ a {
   color: var(--ink);
 }
 
+.score-table-wide th,
+.score-table-wide td {
+  min-width: 90px;
+}
+
 .score-round-label {
   font-family: var(--mono-font);
   font-size: 12px;

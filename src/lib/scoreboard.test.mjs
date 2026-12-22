@@ -4,6 +4,7 @@ import {
   emptyRow,
   getLegacyTeamGroups,
   getScoreboardOutcome,
+  getScoreboardPlayerCounts,
   loadLegacyTeamScoreboard,
   loadScoreboard,
   migrateTeamScoreboard,
@@ -11,12 +12,27 @@ import {
   saveScoreboard,
 } from './scoreboard.ts';
 
+function mockStorage(t, cache) {
+  const original = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  Object.defineProperty(globalThis, 'localStorage', {
+    configurable: true,
+    value: {
+      getItem: (key) => cache.get(key) ?? null,
+      setItem: (key, value) => cache.set(key, value),
+    },
+  });
+  t.after(() => {
+    if (original) Object.defineProperty(globalThis, 'localStorage', original);
+    else delete globalThis.localStorage;
+  });
+}
+
 test('a team scoreboard opens with two columns and keeps the configured target', () => {
   for (const [game, target] of [
     ['scopone', 11],
     ['tressette', 21],
   ]) {
-    assert.equal(loadScoreboard(game, [], 2, true).numPlayers, 2);
+    assert.equal(loadScoreboard(game, [], [2], true).state.numPlayers, 2);
     assert.deepEqual(getScoreboardOutcome([target - 1, target - 1], target), {
       kind: 'in-progress',
     });
@@ -41,46 +57,35 @@ test('team conversion sums the chosen columns and preserves the original save', 
   const v1 = 'carte.scoreboard.v1.scopone';
   const raw = JSON.stringify(legacy);
   const cache = new Map([[v1, raw]]);
-  const original = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
-  Object.defineProperty(globalThis, 'localStorage', {
-    configurable: true,
-    value: {
-      getItem: (key) => cache.get(key) ?? null,
-      setItem: (key, value) => cache.set(key, value),
-    },
-  });
-  t.after(() => {
-    if (original) Object.defineProperty(globalThis, 'localStorage', original);
-    else delete globalThis.localStorage;
-  });
+  mockStorage(t, cache);
 
-  const pending = loadLegacyTeamScoreboard('scopone', ['scope'], 4);
+  const pending = loadLegacyTeamScoreboard('scopone', ['scope']);
   assert.deepEqual(pending, legacy);
   assert.equal(cache.size, 1);
-  assert.deepEqual(loadLegacyTeamScoreboard('scopone', ['scope'], 4), legacy);
+  assert.deepEqual(loadLegacyTeamScoreboard('scopone', ['scope']), legacy);
 
   const converted = migrateTeamScoreboard(pending, getLegacyTeamGroups(4, 2));
   assert.deepEqual(converted, {
     numPlayers: 2,
-    playerNames: ['Ada / Cy', 'Bo / Di', '', ''],
+    playerNames: ['Ada / Cy', 'Bo / Di'],
     scores: [
       [4, 6],
       [6, 4],
     ],
-    currentRound: ['3', '', '', ''],
-    currentCategoryRound: { scope: ['0', '2', '', ''] },
+    currentRound: ['3', ''],
+    currentCategoryRound: { scope: ['0', '2'] },
   });
-  saveScoreboard('scopone', converted, true);
+  saveScoreboard('scopone', converted);
   assert.equal(cache.get(v1), raw);
-  assert.equal(loadLegacyTeamScoreboard('scopone', ['scope'], 4), null);
-  assert.deepEqual(loadScoreboard('scopone', ['scope'], 2, true), converted);
+  assert.equal(loadLegacyTeamScoreboard('scopone', ['scope']), null);
+  assert.deepEqual(loadScoreboard('scopone', ['scope'], [2], true).state, converted);
 });
 
 test('old two-column scores convert directly and three columns can be grouped', () => {
-  const old = parseScoreboard('{"numPlayers":2,"scores":[[10,12]]}', [], 4);
+  const old = parseScoreboard('{"numPlayers":2,"scores":[[10,12]]}', [], [2, 3, 4]);
   const converted = migrateTeamScoreboard(old, getLegacyTeamGroups(2, 1));
   assert.deepEqual(converted.scores, [[10, 12]]);
-  assert.deepEqual(converted.playerNames, emptyRow());
+  assert.deepEqual(converted.playerNames, emptyRow(2));
   assert.deepEqual(getLegacyTeamGroups(3, 2), [[0, 2], [1]]);
 });
 
@@ -109,35 +114,84 @@ test('no result is announced below the target or when there is no target', () =>
 test('a saved game survives the round trip', () => {
   const state = {
     numPlayers: 3,
-    playerNames: ['Ada', 'Bo', 'Cy', ''],
+    playerNames: ['Ada', 'Bo', 'Cy'],
     scores: [
       [1, -2, 3],
       [0, 5, 1],
     ],
-    currentRound: ['4', '', '', ''],
-    currentCategoryRound: { carte: ['1', '', '', ''] },
+    currentRound: ['4', '', ''],
+    currentCategoryRound: { carte: ['1', '', ''] },
   };
-  assert.deepEqual(parseScoreboard(JSON.stringify(state), ['carte'], 2), state);
+  assert.deepEqual(parseScoreboard(JSON.stringify(state), ['carte'], [2, 3, 4]), state);
 });
 
 test('missing or corrupt data falls back to an empty game', () => {
   const empty = {
     numPlayers: 4,
-    playerNames: emptyRow(),
+    playerNames: emptyRow(4),
     scores: [],
-    currentRound: emptyRow(),
-    currentCategoryRound: { carte: emptyRow() },
+    currentRound: emptyRow(4),
+    currentCategoryRound: { carte: emptyRow(4) },
   };
   for (const raw of [null, '', 'null', '{', '[]', '"x"', '{"scores":[[1]],"numPlayers":9}']) {
-    assert.deepEqual(parseScoreboard(raw, ['carte'], 4), empty, String(raw));
+    assert.deepEqual(parseScoreboard(raw, ['carte'], [4]), empty, String(raw));
   }
 });
 
 test('rows that do not match the player count are dropped', () => {
-  assert.deepEqual(parseScoreboard('{"numPlayers":2,"scores":[[1,2,3]]}', [], 2).scores, []);
+  assert.deepEqual(parseScoreboard('{"numPlayers":2,"scores":[[1,2,3]]}', [], [2]).scores, []);
 });
 
 test('categories added after the game was saved get an empty row', () => {
   const raw = JSON.stringify({ currentCategoryRound: { old: ['1', '', '', ''] } });
-  assert.deepEqual(parseScoreboard(raw, ['carte'], 2).currentCategoryRound, { carte: emptyRow() });
+  assert.deepEqual(parseScoreboard(raw, ['carte'], [2, 3, 4]).currentCategoryRound, {
+    carte: emptyRow(2),
+  });
+});
+
+test('fixed and variable games only offer supported player counts', () => {
+  assert.deepEqual(getScoreboardPlayerCounts([5, 5]), [5]);
+  assert.deepEqual(getScoreboardPlayerCounts([4, 6]), [4, 5, 6]);
+  assert.deepEqual(getScoreboardPlayerCounts([2, 10]), [2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  assert.deepEqual(getScoreboardPlayerCounts(), [2, 3, 4]);
+});
+
+test('a five-player game restores every name, score and draft cell', (t) => {
+  mockStorage(t, new Map());
+  const state = {
+    numPlayers: 5,
+    playerNames: ['Ada', 'Bo', 'Cy', 'Di', 'Eva'],
+    scores: [[1, 2, 3, 4, 5]],
+    currentRound: ['', '', '', '', '7'],
+    currentCategoryRound: { scope: ['', '', '', '', '1'] },
+  };
+  saveScoreboard('briscola-chiamata', state);
+  assert.deepEqual(loadScoreboard('briscola-chiamata', ['scope'], [5]), { state, archived: null });
+});
+
+test('v1 scores migrate when compatible and remain readable when the count is unsupported', (t) => {
+  const raw = JSON.stringify({
+    numPlayers: 3,
+    playerNames: ['Ada', 'Bo', 'Cy', ''],
+    scores: [[1, 2, 3]],
+    currentRound: ['', '4', '', ''],
+  });
+  const oldKey = 'carte.scoreboard.v1.briscola-chiamata';
+  const cache = new Map([
+    [oldKey, raw],
+    ['carte.scoreboard.v1.generic', raw],
+  ]);
+  mockStorage(t, cache);
+  const old = loadScoreboard(undefined, [], [2, 3, 4]);
+  assert.deepEqual(old.state.playerNames, ['Ada', 'Bo', 'Cy']);
+  assert.deepEqual(old.state.scores, [[1, 2, 3]]);
+  assert.equal(old.archived, null);
+
+  const loaded = loadScoreboard('briscola-chiamata', [], [5]);
+  assert.equal(loaded.state.numPlayers, 5);
+  assert.deepEqual(loaded.state.scores, []);
+  assert.deepEqual(loaded.archived, old.state);
+  saveScoreboard('briscola-chiamata', loaded.state);
+  assert.equal(cache.get(oldKey), raw);
+  assert.deepEqual(loadScoreboard('briscola-chiamata', [], [5]).archived, old.state);
 });

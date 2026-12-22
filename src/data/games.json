@@ -235,6 +235,7 @@
     "category": "Prese",
     "partnerships": false,
     "related": ["briscola-chiamata", "tressette", "bestia", "marianna"],
+    "scoring": { "playerCounts": [2, 3, 4, 6] },
     "tableSetup": {
       "hand": 3,
       "table": 0,

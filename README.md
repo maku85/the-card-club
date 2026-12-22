@@ -59,8 +59,8 @@ In `pnpm dev` il service worker è disattivato: per provarlo in locale usa `pnpm
 Non c'è un backend. Tutto resta nel `localStorage` dell'utente:
 
 - `carte.favorites.v1`: preferiti
-- `carte.scoreboard.v1.<id>`: partita in corso per gioco (`generic` per il segnapunti della home)
-- `carte.scoreboard.v2.<id>`: partita a squadre di Scopone o Tressette. La conversione chiede di confermare le squadre e conserva il salvataggio precedente nella chiave v1.
+- `carte.scoreboard.v2.<id>`: partita in corso per gioco (`generic` per il segnapunti della home)
+- `carte.scoreboard.v1.<id>`: salvataggio precedente, conservato dopo il passaggio a v2. Scopone e Tressette chiedono di confermare le coppie. Le partite individuali con un numero di giocatori fuori dalle regole attuali si possono consultare sotto «Partita precedente».
 
 ## Deploy
 
