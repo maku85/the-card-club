@@ -37,6 +37,7 @@ type MatchAction =
   | { type: 'rename-player'; index: number; value: string }
   | { type: 'draft-points'; index: number; value: string }
   | { type: 'draft-category'; key: string; index: number; value: string }
+  | { type: 'replace-category-draft'; key: string; values: string[] }
   | { type: 'add-round'; round: ScoredRound }
   | { type: 'edit-round'; index: number; round: ScoredRound }
   | { type: 'remove-round'; index: number }
@@ -106,6 +107,11 @@ export function reduceScoreboardMatch(
             action.value,
           ),
         },
+      };
+    case 'replace-category-draft':
+      return {
+        ...match,
+        currentCategoryRound: { ...match.currentCategoryRound, [action.key]: action.values },
       };
     case 'add-round':
       return {

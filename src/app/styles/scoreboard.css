@@ -195,6 +195,62 @@
   color: var(--ink-soft);
 }
 
+.primiera-calculator {
+  margin-bottom: 16px;
+}
+
+.primiera-calculator details {
+  padding: 10px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}
+
+.primiera-calculator summary {
+  padding-block: 4px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.primiera-calculator p {
+  margin-block: 8px;
+}
+
+.primiera-players {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: 8px;
+}
+
+.primiera-players fieldset {
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+}
+
+.primiera-players label {
+  display: grid;
+  gap: 2px;
+  margin-bottom: 6px;
+}
+
+.primiera-players select {
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  padding-inline: 5px;
+  font-size: 16px;
+}
+
+.primiera-total {
+  font-family: var(--mono-font);
+}
+
+.primiera-calculator button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .score-result-banner {
   text-align: center;
   font-family: var(--mono-font);

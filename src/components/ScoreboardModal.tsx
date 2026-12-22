@@ -20,6 +20,7 @@ import {
 } from '@/lib/scoreboard';
 import type { Game, ScoreCategory } from '@/types';
 import { Modal } from './Modal';
+import { PrimieraCalculator } from './PrimieraCalculator';
 
 interface ScoreboardModalProps {
   open: boolean;
@@ -226,6 +227,7 @@ function Scoreboard({
     categories: RoundCategories | null;
   } | null>(null);
   const [showErrors, setShowErrors] = useState(false);
+  const [primieraReset, setPrimieraReset] = useState(0);
   const [saveStatus, setSaveStatus] = useState<ReturnType<typeof saveScoreboard> | 'recovered'>(
     'saved',
   );
@@ -278,6 +280,7 @@ function Scoreboard({
 
   const defaultLabel = (i: number) => (teamMode ? `Squadra ${i + 1}` : `G${i + 1}`);
   const playerLabel = (i: number) => playerNames[i]?.trim() || defaultLabel(i);
+  const primieraVariant = game?.id === 'scopa' || game?.id === 'scopone' ? game.id : null;
   const changePlayerCount = (count: number) => {
     if (count === numPlayers) return;
     const hasDraft = hasActiveScoreboardDraft(
@@ -306,6 +309,14 @@ function Scoreboard({
     if (editing)
       setEditing({ ...editing, points: updateScoreboardCell(pointValues, index, value) });
     else dispatch({ type: 'draft-points', index, value });
+  };
+
+  const applyPrimiera = (values: string[]) => {
+    if (editing?.categories) {
+      setEditing({ ...editing, categories: { ...editing.categories, primiera: values } });
+    } else {
+      dispatch({ type: 'replace-category-draft', key: 'primiera', values });
+    }
   };
 
   const endEdit = () => {
@@ -347,6 +358,7 @@ function Scoreboard({
     if (window.confirm('Nuova partita? Azzererai punti e bozze. I nomi restano salvati.')) {
       dispatch({ type: 'reset' });
       setShowErrors(false);
+      setPrimieraReset((version) => version + 1);
     }
   };
 
@@ -420,6 +432,14 @@ function Scoreboard({
             <p className="score-cell-error">Inserisci almeno un punteggio, anche zero.</p>
           )}
         </div>
+        {primieraVariant && formCategories?.some(({ key }) => key === 'primiera') && (
+          <PrimieraCalculator
+            key={`${numPlayers}:${match.nextRoundId}:${editingIndex ?? 'bozza'}:${primieraReset}`}
+            variant={primieraVariant}
+            names={Array.from({ length: numPlayers }, (_, index) => playerLabel(index))}
+            onApply={applyPrimiera}
+          />
+        )}
         <section
           className={
             numPlayers > 2 ? 'score-table-scroll' : 'score-table-scroll score-table-compact'

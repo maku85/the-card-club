@@ -52,7 +52,7 @@ Al termine di ciascuna smazzata, le coppie contano i punti accumulati:
     2.  **I Denari**: 1 punto alla coppia che ha preso più carte di Denari (almeno 6). In caso di pareggio (5 a 5), il punto non viene assegnato.
     3.  **Il Settebello**: 1 punto a chi ha catturato il Sette di Denari.
     4.  **La Primiera**: 1 punto alla coppia che ottiene la Primiera più alta.
-        - *Nota sulla Primiera*: Si calcola trovando la carta con il valore di Primiera più alto per ciascuno dei 4 semi. I valori della Primiera sono: Sette = 21, Sei = 18, Asso = 16, Cinque = 15, Quattro = 14, Tre = 13, Due = 12, Figure (Fante/Cavallo/Re) = 10 ciascuna. Una Primiera formata da 4 semi batte sempre una formata da soli 3 semi, a prescindere dai punti.
+        - *Nota sulla Primiera*: Si somma la carta migliore di ciascun seme. I valori sono: Sette = 21, Sei = 18, Asso = 16, Cinque = 15, Quattro = 14, Tre = 13, Due = 12, Figure (Fante/Cavallo/Re) = 10 ciascuna. Una primiera con tutti e quattro i semi batte una primiera incompleta. Se entrambe le coppie hanno esattamente tre semi, si confrontano le somme su tre. In caso di parità, o se nessuna coppia può partecipare al confronto, il punto non si assegna. Il calcolatore del segnapunti segue questa [convenzione dello Scopone](https://www.pagat.com/it/fishing/scopone.html).
 
 La partita viene vinta dalla coppia che per prima raggiunge o supera gli **11 punti** (o 21 punti in partite più lunghe o con varianti come la *Napola*). In caso di parità oltre la soglia, si giocano ulteriori smazzate fino a determinare un vincitore netto.
 
