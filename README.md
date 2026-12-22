@@ -43,8 +43,38 @@ Questa versione di Next.js ha cambiamenti incompatibili con le precedenti: prima
 ## Aggiungere un gioco
 
 1. Aggiungi una voce a `src/data/games.json`. I campi sono descritti dal tipo `Game` in `src/types/index.ts`.
-2. Crea `src/data/rules/<id>.md` con lo stesso `id`. La fonte di riferimento è [pagat.com](https://www.pagat.com).
+2. Crea `src/data/rules/<id>.md` con lo stesso `id` e il frontmatter richiesto:
+
+   ```yaml
+   id: nome-stabile
+   title: Nome del gioco
+   variant: Variante precisa descritta, con numero di giocatori
+   reviewed: YYYY-MM-DD
+   setup: Mazzo, distribuzione e disposizione iniziale
+   object: Condizione per vincere
+   variants: Varianti coperte dalla scheda, se presenti
+   ```
+
+   `setup`, `object` e `variants` sono facoltativi per la pagina; `id`, `title`, `variant` e `reviewed` sono richiesti per una nuova scheda editoriale. Usa la data ISO dell’ultima verifica delle regole.
 3. Se vuoi, aggiungi `scoring` alla voce: `categories` crea una riga del segnapunti per ogni categoria, `winTarget` indica i punti per vincere.
+
+### Ordine delle sezioni
+
+Organizza il corpo della scheda in questo ordine, adattandolo al gioco:
+
+1. **Carte e valori** — mazzo, ranghi e valori usati nel gioco.
+2. **Preparazione** — distribuzione e disposizione iniziale; indica come risolvere una distribuzione da rifare.
+3. **Primo turno** — chi inizia e cosa può fare per primo.
+4. **Svolgimento** — azioni legali, catture o prese, obblighi e passaggi tra turni.
+5. **Fine della mano** — come si raccolgono le carte residue e quando il conteggio non assegna bonus.
+6. **Punteggio** — ogni categoria, i pareggi per categoria e le eventuali eccezioni.
+7. **Fine partita** — soglia di vittoria e spareggio se più persone o squadre la raggiungono insieme.
+8. **Varianti** — solo le varianti effettivamente spiegate; separale dalla versione principale.
+9. **Fonti e revisione** — collegamenti diretti alle sezioni consultate e data `reviewed` del frontmatter.
+
+Se il gioco non usa punti o spareggi, dichiaralo nella sezione pertinente. Le regole devono spiegare una partita completa senza rimandare a un’altra scheda per preparazione, primo turno o conteggio.
+
+Spider Solitaire e Scopa sono le schede di riferimento per questo modello: dichiarano la variante, citano sezioni specifiche delle fonti e riportano l’ultima data di verifica.
 
 Pagina, sitemap e disponibilità offline si generano al build.
 

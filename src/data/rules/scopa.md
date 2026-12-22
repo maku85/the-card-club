@@ -1,6 +1,8 @@
 ---
 id: scopa
 title: Scopa
+variant: Scopa tradizionale individuale per 2 o 3 giocatori
+reviewed: "2026-12-22"
 setup: Variante individuale per 2 o 3 giocatori. Mazzo da 40 carte (semi latini o francesi), tre carte a testa e quattro scoperte sul tavolo. Si gioca in senso antiorario.
 object: Arrivare per primi a 11 punti cumulativi su più mani.
 variants: Asso pigliatutto, Scopa d'assi, Scopa di quindici.
@@ -39,6 +41,10 @@ Se sul tavolo appaiono tre o quattro re, si rimescolano tutte le carte e si ridi
 
 Quando i giocatori esauriscono le carte in mano, il mazziere ne distribuisce altre tre a ciascuno — senza aggiungere carte al tavolo. Si continua così fino a esaurire il mazzo (40 carte in tutto).
 
+## Primo turno
+
+Inizia il giocatore che non ha fatto il mazzo; in tre, il primo è quello alla destra del mazziere. Si prosegue in senso antiorario.
+
 ## Svolgimento
 
 A turno, ogni giocatore cala una carta dalla propria mano. Tre casi possibili:
@@ -49,9 +55,9 @@ A turno, ogni giocatore cala una carta dalla propria mano. Tre casi possibili:
 
 Se sono possibili sia la cattura singola sia quella multipla, **è obbligatorio prendere la singola**.
 
-Le carte catturate si mettono coperte davanti a sé, in un proprio mazzetto.
+Le carte prese, compresa quella calata, si mettono coperte davanti a sé, in un proprio mazzetto.
 
-## Scopa
+## Fine della mano e scopa
 
 Quando una giocata svuota completamente il tavolo, si segna una **scopa**: si appoggia la carta giocata girata di traverso sul proprio mazzetto, come promemoria.
 
@@ -73,7 +79,7 @@ A fine mano si contano cinque categorie. In caso di parità in una categoria, **
 
 ### Primiera
 
-Si calcola prendendo la carta di valore più alto in ciascuno dei quattro semi, secondo questa tabella di punteggio:
+Si calcola prendendo la carta di valore più alto in ciascuno dei quattro semi, secondo questa tabella di punteggio. Se la primiera più alta è pari, nessuno prende il punto:
 
 | Carta | Valore primiera |
 |---|---|
@@ -90,7 +96,7 @@ Chi non ha carte in un seme è automaticamente escluso dalla primiera. Chi total
 
 ## Fine partita
 
-Si giocano più mani finché un giocatore o una squadra raggiunge **11 punti** (in alcune versioni 21). Se entrambi superano la soglia nella stessa mano, vince chi ha più punti; in caso di parità, si continua.
+Si giocano più mani finché un giocatore raggiunge o supera **11 punti**. Se entrambi superano la soglia nella stessa mano, vince chi ha il totale più alto; se il totale è pari, si gioca un’altra mano. Le soglie diverse, per esempio 21, vanno concordate prima della partita.
 
 ## Varianti principali
 
@@ -99,3 +105,7 @@ Si giocano più mani finché un giocatore o una squadra raggiunge **11 punti** (
 **Scopa d'assi** — L'asso cattura tutte le carte sul tavolo, ma la presa non conta come scopa.
 
 **Scopa di quindici** — Oltre alle catture normali, una carta può catturare un gruppo di carte se la loro somma più il valore della carta calata è uguale a 15.
+
+## Fonti e revisione
+
+Ultima verifica: **2026-12-22**. La scheda segue le sezioni [Deal](https://www.pagat.com/fishing/scopa.html#deal), [Play](https://www.pagat.com/fishing/scopa.html#play), [Scoring](https://www.pagat.com/fishing/scopa.html#scoring) ed [End of the game](https://www.pagat.com/fishing/scopa.html#end-of-the-game) di Pagat. Le varianti nominate sono trattate nelle sezioni Asso Pigliatutto, Scopa d’Assi e Scopa di Quindici della stessa [scheda Pagat](https://www.pagat.com/fishing/scopa.html).
