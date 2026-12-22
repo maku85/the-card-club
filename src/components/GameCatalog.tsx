@@ -16,6 +16,60 @@ const DECKS = ['Latini', 'Francesi', 'Tedeschi', 'Speciali'] as const;
 
 const CATEGORIES: GameCategory[] = ['Pesca', 'Prese', 'Rummy', 'Banco', 'Solitario', 'Party'];
 
+type MobileNavIconName = 'glossary' | 'decks' | 'combinator' | 'scoreboard' | 'pick';
+
+function MobileNavIcon({ name }: { name: MobileNavIconName }) {
+  return (
+    <svg
+      className="mobile-nav-icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {name === 'glossary' && (
+        <>
+          <path d="M12 6.5C9.5 4.5 6.5 4.5 3 5.5v13c3.5-1 6.5-1 9 1 2.5-2 5.5-2 9-1v-13c-3.5-1-6.5-1-9 1Z" />
+          <path d="M12 6.5v13M6 9h3M15 9h3" />
+        </>
+      )}
+      {name === 'decks' && (
+        <>
+          <rect x="5" y="3" width="13" height="17" rx="2" />
+          <path d="M8 6h7M8 9h5M8 17h4M8 20h9a2 2 0 0 0 2-2V6" />
+        </>
+      )}
+      {name === 'combinator' && (
+        <>
+          <path d="M4 6h16M4 12h16M4 18h16" />
+          <circle cx="9" cy="6" r="2" fill="var(--bg)" />
+          <circle cx="15" cy="12" r="2" fill="var(--bg)" />
+          <circle cx="10" cy="18" r="2" fill="var(--bg)" />
+        </>
+      )}
+      {name === 'scoreboard' && (
+        <>
+          <rect x="4" y="3" width="16" height="18" rx="2" />
+          <path d="M8 8h8M8 12h3M8 16h3M14 12l1 1 2-2M14 16l1 1 2-2" />
+        </>
+      )}
+      {name === 'pick' && (
+        <>
+          <rect x="3" y="3" width="18" height="18" rx="3" />
+          <circle cx="8" cy="8" r="1" fill="currentColor" />
+          <circle cx="16" cy="8" r="1" fill="currentColor" />
+          <circle cx="12" cy="12" r="1" fill="currentColor" />
+          <circle cx="8" cy="16" r="1" fill="currentColor" />
+          <circle cx="16" cy="16" r="1" fill="currentColor" />
+        </>
+      )}
+    </svg>
+  );
+}
+
 const PLAYER_BUCKETS = [
   { label: 'Solitario', value: '1', min: 1 },
   { label: '2', value: '2', min: 2 },
@@ -307,28 +361,20 @@ export function GameCatalog({ games, glossary, mazzi }: GameCatalogProps) {
 
       <nav className="mobile-nav">
         <button type="button" onClick={() => setShowGlossario(true)}>
-          <span className="mobile-nav-icon" aria-hidden="true">
-            📖
-          </span>
+          <MobileNavIcon name="glossary" />
           <span>Glossario</span>
         </button>
         <button type="button" onClick={() => setShowMazzi(true)}>
-          <span className="mobile-nav-icon" aria-hidden="true">
-            🃏
-          </span>
+          <MobileNavIcon name="decks" />
           <span>Mazzi</span>
         </button>
         <button type="button" onClick={() => setShowCombinatore(true)}>
-          <span className="mobile-nav-icon" aria-hidden="true">
-            ⚙️
-          </span>
-          <span>Mixer</span>
+          <MobileNavIcon name="combinator" />
+          <span>Combinatore</span>
         </button>
         <button type="button" onClick={() => setShowScoreboard(true)}>
-          <span className="mobile-nav-icon" aria-hidden="true">
-            📝
-          </span>
-          <span>Punti</span>
+          <MobileNavIcon name="scoreboard" />
+          <span>Segnapunti</span>
         </button>
         <button
           type="button"
@@ -337,9 +383,7 @@ export function GameCatalog({ games, glossary, mazzi }: GameCatalogProps) {
           disabled={filtered.length === 0}
           aria-label="Pesca tra i risultati"
         >
-          <span className="mobile-nav-icon" aria-hidden="true">
-            🎲
-          </span>
+          <MobileNavIcon name="pick" />
           <span>Pesca</span>
         </button>
       </nav>
@@ -350,7 +394,18 @@ export function GameCatalog({ games, glossary, mazzi }: GameCatalogProps) {
         </h1>
 
         <div className="search">
-          <span className="search-icon">⌕</span>
+          <svg
+            className="search-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+            aria-hidden="true"
+          >
+            <circle cx="10.8" cy="10.8" r="6.8" />
+            <path d="m16 16 4.5 4.5" />
+          </svg>
           <input
             type="text"
             placeholder="Cerca un gioco o un mazzo…"
