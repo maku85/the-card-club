@@ -1,6 +1,7 @@
-import type { Deck } from '@/types';
+// @ts-check
 
-export const DECK_TO_TAB: Record<Deck, 'Latini' | 'Francesi' | 'Tedeschi' | 'Speciali'> = {
+/** @type {Record<import('@/types').Deck, 'Latini' | 'Francesi' | 'Tedeschi' | 'Speciali'>} */
+export const DECK_TO_TAB = {
   Napoletane: 'Latini',
   Romagnole: 'Latini',
   Siciliane: 'Latini',

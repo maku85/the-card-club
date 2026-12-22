@@ -4,13 +4,12 @@ import { notFound } from 'next/navigation';
 import { TavoloVirtuale } from '@/components/GameComponents';
 import { CatalogLink, RulesPageActions } from '@/components/RulesPageActions';
 import { getGameRules, getGames } from '@/lib/data';
-import { DECK_TO_TAB } from '@/lib/decks';
+import { DECK_TO_TAB } from '@/lib/decks.mjs';
 import { complexityDots, fmtDuration, fmtPlayers } from '@/lib/format';
 import { SITE_URL } from '@/lib/site';
 import type { Deck } from '@/types';
 
-const deckImage = (deck: Deck) =>
-  `/images/decks/${(DECK_TO_TAB[deck] ?? 'Latini').toLowerCase()}.webp`;
+const deckImage = (deck: Deck) => `/images/decks/${DECK_TO_TAB[deck].toLowerCase()}.webp`;
 
 interface PageProps {
   params: Promise<{ id: string }>;

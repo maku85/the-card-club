@@ -6,7 +6,7 @@ import { ChipGroup, DeckBackCard, GameCard } from '@/components/GameComponents';
 import { Combinatore, GlossarioModal, MazziModal, ScoreboardModal } from '@/components/Modals';
 import { useFavorites } from '@/hooks/useFavorites';
 import { rememberCatalogPosition, restoreCatalogPosition } from '@/lib/catalog-navigation';
-import { DECK_TO_TAB } from '@/lib/decks';
+import { DECK_TO_TAB } from '@/lib/decks.mjs';
 import { complexityDots, fmtDuration, fmtPlayersLabel } from '@/lib/format';
 import { supportsPlayerCount } from '@/lib/players';
 import { normalizeSearchText } from '@/lib/search';

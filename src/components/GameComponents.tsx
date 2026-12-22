@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import type React from 'react';
-import { DECK_TO_TAB } from '@/lib/decks';
+import { DECK_TO_TAB } from '@/lib/decks.mjs';
 import { complexityDots, fmtDuration, fmtPlayers } from '@/lib/format';
 import type { CardFace, Game } from '@/types';
 

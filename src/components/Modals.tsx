@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import type React from 'react';
 import { Fragment, useEffect, useId, useMemo, useRef, useState } from 'react';
-import { DECK_TO_TAB } from '@/lib/decks';
+import { DECK_TO_TAB } from '@/lib/decks.mjs';
 import { complexityDots, fmtDuration, fmtPlayerCount, fmtPlayersLabel } from '@/lib/format';
 import { supportsPlayerCount } from '@/lib/players';
 import {

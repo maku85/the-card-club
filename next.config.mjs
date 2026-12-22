@@ -1,8 +1,8 @@
 /** @type {import('next').NextConfig} */
-import { readFileSync } from 'node:fs';
 import withPWAInit from '@ducanh2912/next-pwa';
+import { validateData } from './src/lib/validate-data.mjs';
 
-const games = JSON.parse(readFileSync(new URL('./src/data/games.json', import.meta.url), 'utf8'));
+const games = validateData();
 // HTML references hashed chunks, so every build must refresh every cached page.
 const revision = String(Date.now());
 

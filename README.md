@@ -20,6 +20,7 @@ pnpm install
 pnpm dev       # http://localhost:3000, senza service worker
 pnpm build     # export statico in out/
 pnpm start     # serve out/ in locale (dopo pnpm build)
+pnpm validate:data # controlla catalogo, regolamenti e copertine
 pnpm test      # test con node:test
 pnpm lint      # Biome; pnpm lint:fix per correggere
 ```
@@ -76,7 +77,7 @@ Se il gioco non usa punti o spareggi, dichiaralo nella sezione pertinente. Le re
 
 Spider Solitaire e Scopa sono le schede di riferimento per questo modello: dichiarano la variante, citano sezioni specifiche delle fonti e riportano l’ultima data di verifica.
 
-Pagina, sitemap e disponibilità offline si generano al build.
+Pagina, sitemap e disponibilità offline si generano al build, dopo aver validato i dati del catalogo. Il controllo segnala il nome del gioco e il campo da correggere.
 
 ## Offline
 

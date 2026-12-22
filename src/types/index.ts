@@ -12,7 +12,15 @@ export type Deck =
   | 'Tedeschi'
   | 'Speciali';
 export type Complexity = 1 | 2 | 3;
-export type GameCategory = 'Pesca' | 'Prese' | 'Rummy' | 'Banco' | 'Solitario' | 'Party';
+export type GameCategory =
+  | 'Pesca'
+  | 'Prese'
+  | 'Rummy'
+  | 'Banco'
+  | 'Solitario'
+  | 'Party'
+  | 'Accuse'
+  | 'Scarto';
 
 export type CardFace = 'up' | 'down';
 
