@@ -7,6 +7,7 @@ import './styles/game-table.css';
 import './styles/modals.css';
 import './styles/scoreboard.css';
 import './styles/accessibility.css';
+import './styles/offline.css';
 import { SITE_URL } from '@/lib/site';
 
 const cormorant = Cormorant_Garamond({

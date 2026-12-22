@@ -1,0 +1,79 @@
+.offline-page {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 32px 20px;
+  text-align: center;
+}
+
+.offline-suit {
+  font-size: 4rem;
+  line-height: 1;
+}
+
+.offline-page h1 {
+  font-family: var(--display-font);
+  font-size: 1.8rem;
+  font-weight: 500;
+}
+
+.offline-message {
+  max-width: 440px;
+  color: var(--ink-soft);
+}
+
+.offline-cache-status {
+  min-height: 24px;
+  font-family: var(--mono-font);
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.offline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.offline-button {
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-family: var(--mono-font);
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.offline-button:hover:not(:disabled) {
+  border-color: var(--ink-soft);
+}
+
+.offline-button:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+
+.offline-button-primary {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+
+.offline-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .offline-actions {
+    width: 100%;
+    max-width: 320px;
+    flex-direction: column;
+  }
+}
