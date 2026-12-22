@@ -24,10 +24,10 @@ const PLAYER_BUCKETS = [
   { label: '5+', value: '5-plus', min: 5, max: Infinity, srLabel: '5 o più giocatori' },
 ];
 const DURATION_BUCKETS = [
-  { label: "< 15'", value: 'up-to-15', test: (m: number) => m <= 15 },
-  { label: "15-30'", value: '16-30', test: (m: number) => m > 15 && m <= 30 },
-  { label: "30-60'", value: '31-60', test: (m: number) => m > 30 && m <= 60 },
-  { label: "> 60'", value: 'over-60', test: (m: number) => m > 60 },
+  { label: 'Fino a 15 min', value: 'up-to-15', test: (m: number) => m <= 15 },
+  { label: '16–30 min', value: '16-30', test: (m: number) => m > 15 && m <= 30 },
+  { label: '31–60 min', value: '31-60', test: (m: number) => m > 30 && m <= 60 },
+  { label: 'Oltre 60 min', value: 'over-60', test: (m: number) => m > 60 },
 ];
 const COMPLEXITY: { label: string; value: Complexity; srLabel: string }[] = [1, 2, 3].map((c) => ({
   label: complexityDots(c),
