@@ -1177,6 +1177,45 @@ a {
   color: var(--ink);
 }
 
+.rules-index {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0 0 30px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.rules-index-label {
+  flex: 0 0 auto;
+  padding-top: 6px;
+  font-family: var(--mono-font);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.rules-index ul {
+  display: flex;
+  gap: 7px;
+  min-width: 0;
+  margin: 0;
+  padding: 0 0 4px;
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: thin;
+}
+
+.rules-index .chip {
+  display: block;
+}
+
+.sheet-body h2,
+.sheet-body h3 {
+  scroll-margin-top: 96px;
+}
+
 /* vertical rhythm — remark generates flat headings, not <section> wrappers */
 .sheet-body > * + * {
   margin-top: 14px;

@@ -12,6 +12,19 @@ import type { Game, GameRules, GlossaryEntry, MazziData } from '@/types';
 
 const rulesDirectory = path.join(process.cwd(), 'src/data/rules');
 
+function slugifyHeading(value: string): string {
+  return value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/&amp;/g, ' e ')
+    .replace(/&quot;|&#39;|&apos;/g, '')
+    .replace(/<[^>]*>/g, '')
+    .replace(/[^a-z0-9\s-]/g, '')
+    .trim()
+    .replace(/[\s-]+/g, '-');
+}
+
 export function getGames(): Game[] {
   return gamesData as Game[];
 }
@@ -35,11 +48,34 @@ export async function getGameRules(id: string): Promise<GameRules | null> {
   const { data, content } = matter(fileContents);
 
   const processedContent = await remark().use(gfm).use(html).process(content);
-  const contentHtml = processedContent.toString();
+  const usedIds = new Set<string>();
+  const headings: GameRules['headings'] = [];
+  const contentHtml = processedContent
+    .toString()
+    .replace(/<h([23])>([\s\S]*?)<\/h\1>/g, (_, rawLevel: string, titleHtml: string) => {
+      const title = titleHtml
+        .replace(/<[^>]*>/g, '')
+        .replace(/&amp;/g, '&')
+        .trim();
+      const baseId = slugifyHeading(titleHtml) || 'sezione';
+      let id = baseId;
+      let duplicate = 2;
+
+      while (usedIds.has(id)) {
+        id = `${baseId}-${duplicate}`;
+        duplicate += 1;
+      }
+
+      usedIds.add(id);
+      const level = Number(rawLevel) as 2 | 3;
+      headings.push({ id, title, level });
+      return `<h${rawLevel} id="${id}">${titleHtml}</h${rawLevel}>`;
+    });
 
   return {
     id,
     ...data,
     contentHtml,
+    headings,
   };
 }

@@ -154,6 +154,23 @@ export default async function RulesPage({ params }: PageProps) {
             </section>
           )}
 
+          {rules && rules.headings.filter((heading) => heading.level === 2).length > 0 && (
+            <nav className="rules-index" aria-label="Indice delle regole">
+              <span className="rules-index-label">Vai a</span>
+              <ul>
+                {rules.headings
+                  .filter((heading) => heading.level === 2)
+                  .map((heading) => (
+                    <li key={heading.id}>
+                      <a className="chip" href={`#${heading.id}`}>
+                        {heading.title}
+                      </a>
+                    </li>
+                  ))}
+              </ul>
+            </nav>
+          )}
+
           {rules ? (
             <div
               className="sheet-body markdown-body"

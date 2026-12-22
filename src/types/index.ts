@@ -79,5 +79,6 @@ export type MazziData = Record<string, MazzoEntry>;
 export interface GameRules {
   id: string;
   contentHtml: string;
+  headings: { id: string; title: string; level: 2 | 3 }[];
   [key: string]: unknown;
 }
