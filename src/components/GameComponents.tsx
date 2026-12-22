@@ -181,7 +181,12 @@ export function GameCard({ game, isFav, onToggleFav, onOpen }: GameCardProps) {
 
 export function DeckBackCard({ onPick }: { onPick: () => void }) {
   return (
-    <button type="button" className="card card-deckback" onClick={onPick} aria-label="Pesca a caso">
+    <button
+      type="button"
+      className="card card-deckback"
+      onClick={onPick}
+      aria-label="Pesca tra i risultati"
+    >
       <div className="deckback-ornament">
         <div className="deckback-grid">
           {Array.from({ length: 7 * 5 }).map((_, i) => (

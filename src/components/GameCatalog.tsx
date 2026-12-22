@@ -300,7 +300,7 @@ export function GameCatalog({ games, glossary, mazzi }: GameCatalogProps) {
             className="topnav-cta"
             disabled={filtered.length === 0}
           >
-            Pesca a caso
+            Pesca tra i risultati
           </button>
         </nav>
       </header>
@@ -335,6 +335,7 @@ export function GameCatalog({ games, glossary, mazzi }: GameCatalogProps) {
           onClick={pickRandom}
           className="mobile-nav-cta"
           disabled={filtered.length === 0}
+          aria-label="Pesca tra i risultati"
         >
           <span className="mobile-nav-icon" aria-hidden="true">
             🎲

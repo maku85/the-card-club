@@ -1887,6 +1887,16 @@ a {
   margin-bottom: 28px;
 }
 
+.combo-guidance {
+  margin: 12px auto 28px;
+  max-width: 480px;
+  font-family: var(--mono-font);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
 .combo-row {
   display: grid;
   grid-template-columns: 140px 1fr;

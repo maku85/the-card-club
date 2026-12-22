@@ -342,7 +342,14 @@ export function Combinatore({ open, onClose, onPickGame, games }: CombinatorePro
       <header className="sheet-head">
         <div className="sheet-deck">Indicami una mano</div>
         <h2 className="sheet-title">Combinatore</h2>
-        <p className="sheet-tagline">Tre parametri, una proposta. Scegliamo insieme.</p>
+        <p className="sheet-tagline">
+          Tre parametri, una proposta. Scegliamo insieme. I filtri del catalogo non si applicano
+          qui.
+        </p>
+        <p className="combo-guidance">
+          Partiamo da 4 giocatori, 60 minuti e difficoltà massima 2. La difficoltà selezionata è un
+          limite massimo.
+        </p>
       </header>
 
       <section className="combo-controls">
