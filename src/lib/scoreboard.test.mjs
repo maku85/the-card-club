@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import games from '../data/games.json' with { type: 'json' };
 import {
   createScoreboardMatch,
   emptyRow,
@@ -123,12 +124,18 @@ test('a failed write preserves the previous save and the latest turn can be retr
   assert.deepEqual(loadScoreboard(undefined, [], [2]).state, latest);
 });
 
-test('a team scoreboard opens with two columns and keeps the configured target', () => {
-  for (const [game, target] of [
+test('team game metadata matches the configured player range and target', () => {
+  for (const [id, expectedTarget] of [
     ['scopone', 11],
     ['tressette', 21],
   ]) {
-    assert.equal(loadScoreboard(game, [], [2], true).state.numPlayers, 2);
+    const game = games.find((game) => game.id === id);
+    assert.deepEqual(game.players, [4, 4]);
+    assert.equal(game.partnerships, true);
+    assert.equal(game.scoring.unit, 'team');
+    const target = game.scoring.winTarget;
+    assert.equal(target, expectedTarget);
+    assert.equal(loadScoreboard(id, [], [2], true).state.numPlayers, 2);
     assert.deepEqual(getScoreboardOutcome([target - 1, target - 1], target), {
       kind: 'in-progress',
     });
@@ -299,6 +306,9 @@ test('fixed and variable games only offer supported player counts', () => {
 
 test('a five-player game restores every name, score and draft cell', (t) => {
   mockStorage(t, new Map());
+  const game = games.find(({ id }) => id === 'briscola-chiamata');
+  const playerCounts = getScoreboardPlayerCounts(game.players);
+  assert.deepEqual(playerCounts, [5]);
   const state = {
     numPlayers: 5,
     playerNames: ['Ada', 'Bo', 'Cy', 'Di', 'Eva'],
@@ -306,8 +316,8 @@ test('a five-player game restores every name, score and draft cell', (t) => {
     currentRound: ['', '', '', '', '7'],
     currentCategoryRound: { scope: ['', '', '', '', '1'] },
   };
-  saveScoreboard('briscola-chiamata', state);
-  assert.deepEqual(loadScoreboard('briscola-chiamata', ['scope'], [5]), { state, archived: null });
+  saveScoreboard(game.id, state);
+  assert.deepEqual(loadScoreboard(game.id, ['scope'], playerCounts), { state, archived: null });
 });
 
 test('only active columns make a draft count as a round, including an explicit zero', () => {

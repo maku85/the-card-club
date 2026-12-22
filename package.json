@@ -6,9 +6,10 @@
   "scripts": {
     "dev": "next dev --webpack",
     "build": "next build --webpack",
-    "start": "pnpm dlx serve@14 out",
+    "start": "serve out",
     "validate:data": "node scripts/validate-data.mjs",
     "test": "node --test \"src/**/*.test.mjs\"",
+    "test:browser": "playwright test",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
     "format": "biome format --write ."
@@ -25,9 +26,11 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.4.14",
+    "@playwright/test": "1.62.1",
     "@types/node": "^25.6.2",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "serve": "14.2.6",
     "typescript": "^6.0.3"
   }
 }

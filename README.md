@@ -25,6 +25,8 @@ pnpm test      # test con node:test
 pnpm lint      # Biome; pnpm lint:fix per correggere
 ```
 
+Per verificare l’export in Chromium, esegui `pnpm exec playwright install chromium`, `pnpm build` e `pnpm test:browser`. GitHub Actions esegue lint, test unitari, build e test in Chromium su ogni pull request.
+
 `dev` e `build` usano webpack (`--webpack`) perché `@ducanh2912/next-pwa` non supporta Turbopack.
 
 Questa versione di Next.js ha cambiamenti incompatibili con le precedenti: prima di scrivere codice leggi [AGENTS.md](AGENTS.md).
