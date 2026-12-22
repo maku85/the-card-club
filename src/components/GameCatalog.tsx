@@ -1,10 +1,11 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ChipGroup, DeckBackCard, GameCard } from '@/components/GameComponents';
 import { Combinatore, GlossarioModal, MazziModal, ScoreboardModal } from '@/components/Modals';
 import { useFavorites } from '@/hooks/useFavorites';
+import { rememberCatalogPosition, restoreCatalogPosition } from '@/lib/catalog-navigation';
 import { DECK_TO_TAB } from '@/lib/decks';
 import { complexityDots } from '@/lib/format';
 import { supportsPlayerCount } from '@/lib/players';
@@ -15,29 +16,71 @@ const DECKS = ['Latini', 'Francesi', 'Tedeschi', 'Speciali'] as const;
 
 const CATEGORIES: GameCategory[] = ['Pesca', 'Prese', 'Rummy', 'Banco', 'Solitario', 'Party'];
 
-interface Bucket<T> {
-  label: string;
-  test: (v: T) => boolean;
-}
-
 const PLAYER_BUCKETS = [
-  { label: 'Solitario', min: 1 },
-  { label: '2', min: 2 },
-  { label: '3', min: 3 },
-  { label: '4', min: 4 },
-  { label: '5+', min: 5, max: Infinity, srLabel: '5 o più giocatori' },
+  { label: 'Solitario', value: '1', min: 1 },
+  { label: '2', value: '2', min: 2 },
+  { label: '3', value: '3', min: 3 },
+  { label: '4', value: '4', min: 4 },
+  { label: '5+', value: '5-plus', min: 5, max: Infinity, srLabel: '5 o più giocatori' },
 ];
-const DURATION_BUCKETS: Bucket<number>[] = [
-  { label: "< 15'", test: (m) => m <= 15 },
-  { label: "15-30'", test: (m) => m > 15 && m <= 30 },
-  { label: "30-60'", test: (m) => m > 30 && m <= 60 },
-  { label: "> 60'", test: (m) => m > 60 },
+const DURATION_BUCKETS = [
+  { label: "< 15'", value: 'up-to-15', test: (m: number) => m <= 15 },
+  { label: "15-30'", value: '16-30', test: (m: number) => m > 15 && m <= 30 },
+  { label: "30-60'", value: '31-60', test: (m: number) => m > 30 && m <= 60 },
+  { label: "> 60'", value: 'over-60', test: (m: number) => m > 60 },
 ];
 const COMPLEXITY: { label: string; value: Complexity; srLabel: string }[] = [1, 2, 3].map((c) => ({
   label: complexityDots(c),
   value: c as Complexity,
   srLabel: `${c} su 3`,
 }));
+
+interface CatalogFilters {
+  query: string;
+  decks: string[];
+  playerBucket: string | null;
+  durationBucket: string | null;
+  complexity: number | null;
+  category: GameCategory | null;
+}
+
+const emptyFilters: CatalogFilters = {
+  query: '',
+  decks: [],
+  playerBucket: null,
+  durationBucket: null,
+  complexity: null,
+  category: null,
+};
+
+function readFilters(params: URLSearchParams): CatalogFilters {
+  const decks = params.getAll('mazzo');
+  return {
+    query: params.get('q') ?? '',
+    decks: DECKS.filter((deck) => decks.includes(deck)),
+    playerBucket:
+      PLAYER_BUCKETS.find(({ value }) => value === params.get('giocatori'))?.value ?? null,
+    durationBucket:
+      DURATION_BUCKETS.find(({ value }) => value === params.get('durata'))?.value ?? null,
+    complexity:
+      COMPLEXITY.find(({ value }) => String(value) === params.get('difficolta'))?.value ?? null,
+    category: CATEGORIES.find((category) => category === params.get('tipo')) ?? null,
+  };
+}
+
+function catalogHref(filters: CatalogFilters): string {
+  const params = new URLSearchParams();
+  if (normalizeSearchText(filters.query)) params.set('q', filters.query);
+  for (const deck of DECKS) {
+    if (filters.decks.includes(deck)) params.append('mazzo', deck);
+  }
+  if (filters.playerBucket) params.set('giocatori', filters.playerBucket);
+  if (filters.durationBucket) params.set('durata', filters.durationBucket);
+  if (filters.complexity !== null) params.set('difficolta', String(filters.complexity));
+  if (filters.category) params.set('tipo', filters.category);
+  const query = params.toString();
+  return query ? `/?${query}` : '/';
+}
 
 interface GameCatalogProps {
   games: Game[];
@@ -49,21 +92,49 @@ export function GameCatalog({ games, glossary, mazzi }: GameCatalogProps) {
   const fav = useFavorites(games);
   const router = useRouter();
 
-  const [query, setQuery] = useState('');
-  const [decks, setDecks] = useState<string[]>([]);
-  const [playerBucket, setPlayerBucket] = useState<string | null>(null);
-  const [durationBucket, setDurationBucket] = useState<string | null>(null);
-  const [complexity, setComplexity] = useState<number | null>(null);
-  const [category, setCategory] = useState<GameCategory | null>(null);
+  const [filters, setFilters] = useState(emptyFilters);
+  const { query, decks, playerBucket, durationBucket, complexity, category } = filters;
   const [favOnly, setFavOnly] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [position, setPosition] = useState<ReturnType<typeof restoreCatalogPosition>>(null);
 
   const [showGlossario, setShowGlossario] = useState(false);
   const [showMazzi, setShowMazzi] = useState(false);
   const [showCombinatore, setShowCombinatore] = useState(false);
   const [showScoreboard, setShowScoreboard] = useState(false);
 
-  const handleOpenGame = (game: Game) => {
+  useEffect(() => {
+    const restored = restoreCatalogPosition();
+    setFilters(readFilters(new URLSearchParams(window.location.search)));
+    if (restored) {
+      setFavOnly(restored.favoritesOnly === true);
+      setFiltersOpen(restored.filtersOpen === true);
+      setPosition(restored);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!position || !fav.ready) return;
+    const frame = requestAnimationFrame(() => {
+      window.scrollTo({ top: position.scrollY, behavior: 'instant' });
+      if (typeof position.cardId === 'string') {
+        const card = document.getElementById(`catalog-card-${position.cardId}`);
+        card?.focus({ preventScroll: true });
+      }
+      setPosition(null);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [fav.ready, position]);
+
+  const updateFilters = (patch: Partial<CatalogFilters>) => {
+    const next = { ...filters, ...patch };
+    setFilters(next);
+    const href = catalogHref(next);
+    if (href !== `/${window.location.search}`) window.history.replaceState(null, '', href);
+  };
+
+  const handleOpenGame = (game: Game, favoritesOnly = favOnly) => {
+    rememberCatalogPosition(game.id, { favoritesOnly, filtersOpen });
     router.push(`/regole/${game.id}`);
   };
 
@@ -91,11 +162,11 @@ export function GameCatalog({ games, glossary, mazzi }: GameCatalogProps) {
         return false;
       if (decks.length && !decks.includes(DECK_TO_TAB[g.deck] || g.deck)) return false;
       if (playerBucket) {
-        const pb = PLAYER_BUCKETS.find((b) => b.label === playerBucket);
+        const pb = PLAYER_BUCKETS.find((b) => b.value === playerBucket);
         if (!pb || !supportsPlayerCount(g, pb.min, pb.max)) return false;
       }
       if (durationBucket) {
-        const db = DURATION_BUCKETS.find((b) => b.label === durationBucket);
+        const db = DURATION_BUCKETS.find((b) => b.value === durationBucket);
         if (!db?.test(g.minutes)) return false;
       }
       if (complexity != null && g.complexity !== complexity) return false;
@@ -132,12 +203,7 @@ export function GameCatalog({ games, glossary, mazzi }: GameCatalogProps) {
     favOnly;
 
   const clearFilters = () => {
-    setQuery('');
-    setDecks([]);
-    setPlayerBucket(null);
-    setDurationBucket(null);
-    setComplexity(null);
-    setCategory(null);
+    updateFilters(emptyFilters);
     setFavOnly(false);
   };
 
@@ -151,7 +217,7 @@ export function GameCatalog({ games, glossary, mazzi }: GameCatalogProps) {
     if (games.length === 0) return;
     clearFilters();
     const pick = games[Math.floor(Math.random() * games.length)];
-    handleOpenGame(pick);
+    handleOpenGame(pick, false);
   };
 
   return (
@@ -237,13 +303,13 @@ export function GameCatalog({ games, glossary, mazzi }: GameCatalogProps) {
             placeholder="Cerca un gioco o un mazzo…"
             aria-label="Cerca un gioco"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => updateFilters({ query: e.target.value })}
           />
           {query && (
             <button
               type="button"
               className="search-clear"
-              onClick={() => setQuery('')}
+              onClick={() => updateFilters({ query: '' })}
               aria-label="Cancella ricerca"
             >
               ×
@@ -272,31 +338,31 @@ export function GameCatalog({ games, glossary, mazzi }: GameCatalogProps) {
           multi
           options={DECKS.map((d) => ({ label: d, value: d }))}
           value={decks}
-          onChange={setDecks}
+          onChange={(decks) => updateFilters({ decks })}
         />
         <ChipGroup
           label="Giocatori"
           options={PLAYER_BUCKETS}
           value={playerBucket}
-          onChange={(v) => setPlayerBucket(v as string | null)}
+          onChange={(v) => updateFilters({ playerBucket: v as string | null })}
         />
         <ChipGroup
           label="Durata"
-          options={DURATION_BUCKETS.map((b) => ({ label: b.label }))}
+          options={DURATION_BUCKETS}
           value={durationBucket}
-          onChange={(v) => setDurationBucket(v as string | null)}
+          onChange={(v) => updateFilters({ durationBucket: v as string | null })}
         />
         <ChipGroup
           label="Difficoltà"
           options={COMPLEXITY}
           value={complexity}
-          onChange={(v) => setComplexity(v as number | null)}
+          onChange={(v) => updateFilters({ complexity: v as number | null })}
         />
         <ChipGroup
           label="Tipo"
           options={CATEGORIES.map((c) => ({ label: c }))}
           value={category}
-          onChange={(v) => setCategory(v as GameCategory | null)}
+          onChange={(v) => updateFilters({ category: v as GameCategory | null })}
         />
 
         <div className="filter-status">
@@ -323,7 +389,14 @@ export function GameCatalog({ games, glossary, mazzi }: GameCatalogProps) {
         {filtered.length > 0 && <DeckBackCard onPick={pickRandom} />}
         {filtered.map((g) => (
           <div key={g.id} data-id={g.id} className="card-wrap">
-            <GameCard game={g} isFav={fav.has(g.id)} onToggleFav={fav.toggle} />
+            <GameCard
+              game={g}
+              isFav={fav.has(g.id)}
+              onToggleFav={fav.toggle}
+              onOpen={() =>
+                rememberCatalogPosition(g.id, { favoritesOnly: favOnly, filtersOpen, cardId: g.id })
+              }
+            />
           </div>
         ))}
         {filtered.length === 0 && (

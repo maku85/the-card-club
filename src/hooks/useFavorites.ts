@@ -5,6 +5,7 @@ const FAV_KEY = 'carte.favorites.v1';
 
 export interface UseFavoritesReturn {
   favs: string[];
+  ready: boolean;
   toggle: (id: string) => void;
   has: (id: string) => boolean;
 }
@@ -49,5 +50,5 @@ export function useFavorites(games: readonly Pick<Game, 'id'>[]): UseFavoritesRe
   );
   const has = useCallback((id: string) => favs.includes(id), [favs]);
 
-  return { favs, toggle, has };
+  return { favs, ready: stored !== null, toggle, has };
 }

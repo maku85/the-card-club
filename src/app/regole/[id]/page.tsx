@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { TavoloVirtuale } from '@/components/GameComponents';
-import { RulesPageActions } from '@/components/RulesPageActions';
+import { CatalogLink, RulesPageActions } from '@/components/RulesPageActions';
 import { getGameRules, getGames } from '@/lib/data';
 import { DECK_TO_TAB } from '@/lib/decks';
 import { complexityDots, fmtDuration, fmtPlayers } from '@/lib/format';
@@ -89,19 +89,19 @@ export default async function RulesPage({ params }: PageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <header className="topbar">
-        <Link href="/" className="logo">
+        <CatalogLink gameId={game.id} className="logo">
           <span className="logo-mark">♠</span>
           <span className="logo-name">
             The <span className="logo-dot">Card</span> Club
           </span>
-        </Link>
+        </CatalogLink>
       </header>
 
       <main className="rules-page">
         <div className="rules-page-toolbar">
-          <Link href="/" className="sheet-print" aria-label="Torna al catalogo">
+          <CatalogLink gameId={game.id} className="sheet-print">
             ← Catalogo
-          </Link>
+          </CatalogLink>
           <RulesPageActions game={game} />
         </div>
 

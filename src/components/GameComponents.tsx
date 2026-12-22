@@ -80,9 +80,10 @@ interface GameCardProps {
   game: Game;
   isFav: boolean;
   onToggleFav: (id: string) => void;
+  onOpen?: () => void;
 }
 
-export function GameCard({ game, isFav, onToggleFav }: GameCardProps) {
+export function GameCard({ game, isFav, onToggleFav, onOpen }: GameCardProps) {
   return (
     <article
       className={`card ${isFav ? 'is-fav' : ''}`}
@@ -90,7 +91,9 @@ export function GameCard({ game, isFav, onToggleFav }: GameCardProps) {
       data-deck={game.deck}
     >
       <Link
+        id={`catalog-card-${game.id}`}
         href={`/regole/${game.id}`}
+        onNavigate={onOpen}
         className="card-link"
         aria-label={`Regole di ${game.name}`}
       />

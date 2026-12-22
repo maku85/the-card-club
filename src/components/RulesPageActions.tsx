@@ -1,11 +1,46 @@
 'use client';
 
-import { useState } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { type ReactNode, useEffect, useState } from 'react';
 import { ScoreboardModal } from '@/components/Modals';
+import { getCatalogReturnHref } from '@/lib/catalog-navigation';
 import type { Game } from '@/types';
 
 interface RulesPageActionsProps {
   game: Game;
+}
+
+export function CatalogLink({
+  gameId,
+  className,
+  children,
+}: {
+  gameId: string;
+  className: string;
+  children: ReactNode;
+}) {
+  const router = useRouter();
+  const [returnHref, setReturnHref] = useState<string | null>(null);
+
+  useEffect(() => {
+    setReturnHref(getCatalogReturnHref(gameId));
+  }, [gameId]);
+
+  return (
+    <Link
+      href={returnHref ?? '/'}
+      className={className}
+      aria-label="Torna al catalogo"
+      onNavigate={(event) => {
+        if (getCatalogReturnHref(gameId) === null) return;
+        event.preventDefault();
+        router.back();
+      }}
+    >
+      {children}
+    </Link>
+  );
 }
 
 export function RulesPageActions({ game }: RulesPageActionsProps) {
