@@ -118,8 +118,15 @@ export function GameCatalog({ games, glossary, mazzi }: GameCatalogProps) {
   };
 
   const pickRandom = () => {
-    const pool = filtered.length ? filtered : games;
-    const pick = pool[Math.floor(Math.random() * pool.length)];
+    if (filtered.length === 0) return;
+    const pick = filtered[Math.floor(Math.random() * filtered.length)];
+    handleOpenGame(pick);
+  };
+
+  const clearFiltersAndPick = () => {
+    if (games.length === 0) return;
+    clearFilters();
+    const pick = games[Math.floor(Math.random() * games.length)];
     handleOpenGame(pick);
   };
 
@@ -145,7 +152,12 @@ export function GameCatalog({ games, glossary, mazzi }: GameCatalogProps) {
           <button type="button" onClick={() => setShowScoreboard(true)}>
             Segnapunti
           </button>
-          <button type="button" onClick={pickRandom} className="topnav-cta">
+          <button
+            type="button"
+            onClick={pickRandom}
+            className="topnav-cta"
+            disabled={filtered.length === 0}
+          >
             Pesca a caso
           </button>
         </nav>
@@ -176,7 +188,12 @@ export function GameCatalog({ games, glossary, mazzi }: GameCatalogProps) {
           </span>
           <span>Punti</span>
         </button>
-        <button type="button" onClick={pickRandom} className="mobile-nav-cta">
+        <button
+          type="button"
+          onClick={pickRandom}
+          className="mobile-nav-cta"
+          disabled={filtered.length === 0}
+        >
           <span className="mobile-nav-icon" aria-hidden="true">
             🎲
           </span>
@@ -279,7 +296,7 @@ export function GameCatalog({ games, glossary, mazzi }: GameCatalogProps) {
       </section>
 
       <section className="deck-grid">
-        <DeckBackCard onPick={pickRandom} />
+        {filtered.length > 0 && <DeckBackCard onPick={pickRandom} />}
         {filtered.map((g) => (
           <div key={g.id} data-id={g.id} className="card-wrap">
             <GameCard game={g} isFav={fav.has(g.id)} onToggleFav={fav.toggle} />
@@ -291,6 +308,11 @@ export function GameCatalog({ games, glossary, mazzi }: GameCatalogProps) {
             <button type="button" className="clear-link" onClick={clearFilters}>
               azzera filtri
             </button>
+            {games.length > 0 && (
+              <button type="button" className="clear-link" onClick={clearFiltersAndPick}>
+                Azzera e pesca
+              </button>
+            )}
           </div>
         )}
       </section>

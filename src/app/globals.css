@@ -131,6 +131,12 @@ a {
   display: none;
 }
 
+.topnav-cta:disabled,
+.mobile-nav-cta:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
 @media (max-width: 600px) {
   .topnav {
     display: none;
