@@ -202,6 +202,58 @@ export function GameCatalog({ games, glossary, mazzi }: GameCatalogProps) {
     normalizedQuery ||
     favOnly;
 
+  const activeFilterCount =
+    decks.length +
+    Number(Boolean(playerBucket)) +
+    Number(Boolean(durationBucket)) +
+    Number(complexity !== null) +
+    Number(Boolean(category)) +
+    Number(Boolean(normalizedQuery)) +
+    Number(favOnly);
+
+  const activeFilters = [
+    ...(normalizedQuery ? [{ label: `Ricerca: ${query}`, key: 'query' }] : []),
+    ...decks.map((deck) => ({ label: `Mazzo: ${deck}`, key: `deck:${deck}` })),
+    ...(playerBucket
+      ? [
+          {
+            label: `Giocatori: ${PLAYER_BUCKETS.find((bucket) => bucket.value === playerBucket)?.label}`,
+            key: 'players',
+          },
+        ]
+      : []),
+    ...(durationBucket
+      ? [
+          {
+            label: `Durata: ${DURATION_BUCKETS.find((bucket) => bucket.value === durationBucket)?.label}`,
+            key: 'duration',
+          },
+        ]
+      : []),
+    ...(complexity !== null
+      ? [
+          {
+            label: `Difficoltà: ${COMPLEXITY.find((item) => item.value === complexity)?.srLabel}`,
+            key: 'complexity',
+          },
+        ]
+      : []),
+    ...(category ? [{ label: `Tipo: ${category}`, key: 'category' }] : []),
+    ...(favOnly ? [{ label: 'Preferiti', key: 'favorites' }] : []),
+  ];
+
+  const removeFilter = (key: string) => {
+    if (key === 'query') updateFilters({ query: '' });
+    else if (key.startsWith('deck:')) {
+      const deck = key.slice('deck:'.length);
+      updateFilters({ decks: decks.filter((activeDeck) => activeDeck !== deck) });
+    } else if (key === 'players') updateFilters({ playerBucket: null });
+    else if (key === 'duration') updateFilters({ durationBucket: null });
+    else if (key === 'complexity') updateFilters({ complexity: null });
+    else if (key === 'category') updateFilters({ category: null });
+    else if (key === 'favorites') setFavOnly(false);
+  };
+
   const clearFilters = () => {
     updateFilters(emptyFilters);
     setFavOnly(false);
@@ -325,12 +377,29 @@ export function GameCatalog({ games, glossary, mazzi }: GameCatalogProps) {
         aria-expanded={filtersOpen}
         aria-controls="sfoglia"
       >
-        <span>Filtri{anyFilter ? ' ·' : ''}</span>
+        <span>Filtri{activeFilterCount ? ` · ${activeFilterCount}` : ''}</span>
         <span className="count">
           {filtered.length} {filtered.length === 1 ? 'gioco' : 'giochi'}
         </span>
         <span aria-hidden="true">{filtersOpen ? '▲' : '▼'}</span>
       </button>
+
+      {activeFilters.length > 0 && (
+        <fieldset className="active-filter-summary">
+          <legend className="sr-only">Filtri attivi</legend>
+          {activeFilters.map(({ label, key }) => (
+            <button
+              type="button"
+              key={key}
+              className="active-filter-chip"
+              onClick={() => removeFilter(key)}
+              aria-label={`Rimuovi filtro ${label}`}
+            >
+              {label} <span aria-hidden="true">×</span>
+            </button>
+          ))}
+        </fieldset>
+      )}
 
       <section className={`filters ${filtersOpen ? 'is-open' : ''}`} id="sfoglia">
         <ChipGroup
@@ -401,11 +470,17 @@ export function GameCatalog({ games, glossary, mazzi }: GameCatalogProps) {
         ))}
         {filtered.length === 0 && (
           <div className="empty">
-            <p>Nessuna mano corrisponde.</p>
-            <button type="button" className="clear-link" onClick={clearFilters}>
-              azzera filtri
-            </button>
-            {games.length > 0 && (
+            <p>
+              {favOnly && fav.favs.length === 0
+                ? 'Nessun preferito salvato.'
+                : 'Nessun gioco con questi filtri.'}
+            </p>
+            {anyFilter && (
+              <button type="button" className="clear-link" onClick={clearFilters}>
+                azzera filtri
+              </button>
+            )}
+            {games.length > 0 && anyFilter && (
               <button type="button" className="clear-link" onClick={clearFiltersAndPick}>
                 Azzera e pesca
               </button>
