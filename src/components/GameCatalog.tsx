@@ -45,7 +45,7 @@ interface GameCatalogProps {
 }
 
 export function GameCatalog({ games, glossary, mazzi }: GameCatalogProps) {
-  const fav = useFavorites();
+  const fav = useFavorites(games);
   const router = useRouter();
 
   const [query, setQuery] = useState('');
