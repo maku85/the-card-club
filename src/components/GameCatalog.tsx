@@ -328,6 +328,9 @@ export function GameCatalog({ games, glossary, mazzi }: GameCatalogProps) {
 
   return (
     <div className="app">
+      <a className="skip-link" href="#risultati">
+        Vai ai giochi
+      </a>
       <header className="topbar">
         <button type="button" className="logo" onClick={scrollToTop} aria-label="Torna su">
           <span className="logo-mark">♠</span>
@@ -388,162 +391,179 @@ export function GameCatalog({ games, glossary, mazzi }: GameCatalogProps) {
         </button>
       </nav>
 
-      <section className="hero">
-        <h1 className="hero-title">
-          The <em>Card</em> Club.
-        </h1>
+      <main>
+        <section className="hero">
+          <h1 className="hero-title">
+            The <em>Card</em> Club.
+          </h1>
 
-        <div className="search">
-          <svg
-            className="search-icon"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.7"
-            strokeLinecap="round"
-            aria-hidden="true"
-          >
-            <circle cx="10.8" cy="10.8" r="6.8" />
-            <path d="m16 16 4.5 4.5" />
-          </svg>
-          <input
-            type="text"
-            placeholder="Cerca un gioco o un mazzo…"
-            aria-label="Cerca un gioco"
-            value={query}
-            onChange={(e) => updateFilters({ query: e.target.value })}
-          />
-          {query && (
-            <button
-              type="button"
-              className="search-clear"
-              onClick={() => updateFilters({ query: '' })}
-              aria-label="Cancella ricerca"
+          <div className="search">
+            <svg
+              className="search-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+              aria-hidden="true"
             >
-              ×
-            </button>
-          )}
-        </div>
-      </section>
+              <circle cx="10.8" cy="10.8" r="6.8" />
+              <path d="m16 16 4.5 4.5" />
+            </svg>
+            <input
+              type="text"
+              placeholder="Cerca un gioco o un mazzo…"
+              aria-label="Cerca un gioco"
+              value={query}
+              onChange={(e) => updateFilters({ query: e.target.value })}
+            />
+            {query && (
+              <button
+                type="button"
+                className="search-clear"
+                onClick={() => updateFilters({ query: '' })}
+                aria-label="Cancella ricerca"
+              >
+                ×
+              </button>
+            )}
+          </div>
+        </section>
 
-      <button
-        type="button"
-        className="filters-toggle"
-        onClick={() => setFiltersOpen((v) => !v)}
-        aria-expanded={filtersOpen}
-        aria-controls="sfoglia"
-      >
-        <span>Filtri{activeFilterCount ? ` · ${activeFilterCount}` : ''}</span>
-        <span className="count">
-          {filtered.length} {filtered.length === 1 ? 'gioco' : 'giochi'}
-        </span>
-        <span aria-hidden="true">{filtersOpen ? '▲' : '▼'}</span>
-      </button>
-
-      {activeFilters.length > 0 && (
-        <fieldset className="active-filter-summary">
-          <legend className="sr-only">Filtri attivi</legend>
-          {activeFilters.map(({ label, key }) => (
-            <button
-              type="button"
-              key={key}
-              className="active-filter-chip"
-              onClick={() => removeFilter(key)}
-              aria-label={`Rimuovi filtro ${label}`}
-            >
-              {label} <span aria-hidden="true">×</span>
-            </button>
-          ))}
-        </fieldset>
-      )}
-
-      <section className={`filters ${filtersOpen ? 'is-open' : ''}`} id="sfoglia">
-        <ChipGroup
-          label="Mazzo"
-          multi
-          options={DECKS.map((d) => ({ label: d, value: d }))}
-          value={decks}
-          onChange={(decks) => updateFilters({ decks })}
-        />
-        <ChipGroup
-          label="Giocatori"
-          options={PLAYER_BUCKETS}
-          value={playerBucket}
-          onChange={(v) => updateFilters({ playerBucket: v as string | null })}
-        />
-        <ChipGroup
-          label="Durata"
-          options={DURATION_BUCKETS}
-          value={durationBucket}
-          onChange={(v) => updateFilters({ durationBucket: v as string | null })}
-        />
-        <ChipGroup
-          label="Difficoltà"
-          options={COMPLEXITY}
-          value={complexity}
-          onChange={(v) => updateFilters({ complexity: v as number | null })}
-        />
-        <ChipGroup
-          label="Tipo"
-          options={CATEGORIES.map((c) => ({ label: c }))}
-          value={category}
-          onChange={(v) => updateFilters({ category: v as GameCategory | null })}
-        />
-
-        <div className="filter-status">
-          <button
-            type="button"
-            aria-pressed={favOnly}
-            className={`chip chip-fav ${favOnly ? 'is-active' : ''}`}
-            onClick={() => setFavOnly((v) => !v)}
-          >
-            ★ Preferiti{fav.favs.length ? ` · ${fav.favs.length}` : ''}
-          </button>
-          <span className="count">
+        <button
+          type="button"
+          className="filters-toggle"
+          onClick={() => setFiltersOpen((v) => !v)}
+          aria-expanded={filtersOpen}
+          aria-controls="sfoglia"
+        >
+          <span>Filtri{activeFilterCount ? ` · ${activeFilterCount}` : ''}</span>
+          <span className="count" aria-hidden="true">
             {filtered.length} {filtered.length === 1 ? 'gioco' : 'giochi'}
           </span>
-          {anyFilter && (
-            <button type="button" className="clear-link" onClick={clearFilters}>
-              azzera
-            </button>
-          )}
-        </div>
-      </section>
+          <span aria-hidden="true">{filtersOpen ? '▲' : '▼'}</span>
+        </button>
 
-      <section className="deck-grid">
-        {filtered.length > 0 && <DeckBackCard onPick={pickRandom} />}
-        {filtered.map((g) => (
-          <div key={g.id} data-id={g.id} className="card-wrap">
-            <GameCard
-              game={g}
-              isFav={fav.has(g.id)}
-              onToggleFav={fav.toggle}
-              onOpen={() =>
-                rememberCatalogPosition(g.id, { favoritesOnly: favOnly, filtersOpen, cardId: g.id })
-              }
-            />
-          </div>
-        ))}
-        {filtered.length === 0 && (
-          <div className="empty">
-            <p>
-              {favOnly && fav.favs.length === 0
-                ? 'Nessun preferito salvato.'
-                : 'Nessun gioco con questi filtri.'}
-            </p>
+        {activeFilters.length > 0 && (
+          <fieldset className="active-filter-summary">
+            <legend className="sr-only">Filtri attivi</legend>
+            {activeFilters.map(({ label, key }) => (
+              <button
+                type="button"
+                key={key}
+                className="active-filter-chip"
+                onClick={() => removeFilter(key)}
+                aria-label={`Rimuovi filtro ${label}`}
+              >
+                {label} <span aria-hidden="true">×</span>
+              </button>
+            ))}
+          </fieldset>
+        )}
+
+        <section className={`filters ${filtersOpen ? 'is-open' : ''}`} id="sfoglia">
+          <ChipGroup
+            label="Mazzo"
+            multi
+            options={DECKS.map((d) => ({ label: d, value: d }))}
+            value={decks}
+            onChange={(decks) => updateFilters({ decks })}
+          />
+          <ChipGroup
+            label="Giocatori"
+            options={PLAYER_BUCKETS}
+            value={playerBucket}
+            onChange={(v) => updateFilters({ playerBucket: v as string | null })}
+          />
+          <ChipGroup
+            label="Durata"
+            options={DURATION_BUCKETS}
+            value={durationBucket}
+            onChange={(v) => updateFilters({ durationBucket: v as string | null })}
+          />
+          <ChipGroup
+            label="Difficoltà"
+            options={COMPLEXITY}
+            value={complexity}
+            onChange={(v) => updateFilters({ complexity: v as number | null })}
+          />
+          <ChipGroup
+            label="Tipo"
+            options={CATEGORIES.map((c) => ({ label: c }))}
+            value={category}
+            onChange={(v) => updateFilters({ category: v as GameCategory | null })}
+          />
+
+          <div className="filter-status">
+            <button
+              type="button"
+              aria-pressed={favOnly}
+              className={`chip chip-fav ${favOnly ? 'is-active' : ''}`}
+              onClick={() => setFavOnly((v) => !v)}
+            >
+              ★ Preferiti{fav.favs.length ? ` · ${fav.favs.length}` : ''}
+            </button>
+            <span className="count" aria-hidden="true">
+              {filtered.length} {filtered.length === 1 ? 'gioco' : 'giochi'}
+            </span>
             {anyFilter && (
               <button type="button" className="clear-link" onClick={clearFilters}>
-                azzera filtri
-              </button>
-            )}
-            {games.length > 0 && anyFilter && (
-              <button type="button" className="clear-link" onClick={clearFiltersAndPick}>
-                Azzera e pesca
+                azzera
               </button>
             )}
           </div>
-        )}
-      </section>
+        </section>
+
+        <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+          {filtered.length} {filtered.length === 1 ? 'gioco trovato' : 'giochi trovati'}
+        </p>
+        <h2 className="sr-only" id="risultati-titolo">
+          Giochi
+        </h2>
+        <section
+          className="deck-grid"
+          id="risultati"
+          aria-labelledby="risultati-titolo"
+          tabIndex={-1}
+        >
+          {filtered.length > 0 && <DeckBackCard onPick={pickRandom} />}
+          {filtered.map((g) => (
+            <div key={g.id} data-id={g.id} className="card-wrap">
+              <GameCard
+                game={g}
+                isFav={fav.has(g.id)}
+                onToggleFav={fav.toggle}
+                onOpen={() =>
+                  rememberCatalogPosition(g.id, {
+                    favoritesOnly: favOnly,
+                    filtersOpen,
+                    cardId: g.id,
+                  })
+                }
+              />
+            </div>
+          ))}
+          {filtered.length === 0 && (
+            <div className="empty">
+              <p>
+                {favOnly && fav.favs.length === 0
+                  ? 'Nessun preferito salvato.'
+                  : 'Nessun gioco con questi filtri.'}
+              </p>
+              {anyFilter && (
+                <button type="button" className="clear-link" onClick={clearFilters}>
+                  azzera filtri
+                </button>
+              )}
+              {games.length > 0 && anyFilter && (
+                <button type="button" className="clear-link" onClick={clearFiltersAndPick}>
+                  Azzera e pesca
+                </button>
+              )}
+            </div>
+          )}
+        </section>
+      </main>
 
       {showGlossario && (
         <GlossarioModal

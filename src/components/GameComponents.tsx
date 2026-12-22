@@ -107,7 +107,10 @@ export function GameCard({ game, isFav, onToggleFav, onOpen }: GameCardProps) {
         type="button"
         className="card-fav"
         onClick={() => onToggleFav(game.id)}
-        aria-label={isFav ? 'Rimuovi dai preferiti' : 'Aggiungi ai preferiti'}
+        aria-label={
+          isFav ? `Rimuovi ${game.name} dai preferiti` : `Aggiungi ${game.name} ai preferiti`
+        }
+        aria-pressed={isFav}
       >
         {isFav ? '★' : '☆'}
       </button>
