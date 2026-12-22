@@ -86,3 +86,56 @@ test('deck covers are available in the catalog before their first offline use', 
   await expect(cover).toHaveAttribute('src', '/images/decks/francesi.webp');
   await expect.poll(() => cover.evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
 });
+
+test('the offline fallback returns to the cached catalog', async ({ page, context }) => {
+  await openHomeOffline(page, context);
+  await page.goto('/offline-fallback-probe');
+  await expect(page.getByRole('heading', { name: 'Sei offline' })).toBeVisible();
+  await expect(page.getByRole('status')).toHaveText('Catalogo disponibile offline.');
+
+  await page.getByRole('button', { name: 'Torna al catalogo' }).click();
+  await expect(page).toHaveURL('/');
+  await expect(page.getByRole('link', { name: 'Regole di Scopa', exact: true })).toBeVisible();
+  await expectNoNetwork(page);
+});
+
+test('the offline fallback disables catalog access without a cached copy and can retry', async ({
+  page,
+  context,
+}) => {
+  await openHomeOffline(page, context);
+  const removed = await page.evaluate(async () => {
+    let removed = 0;
+    for (const name of await caches.keys()) {
+      const cache = await caches.open(name);
+      for (const request of await cache.keys()) {
+        if (new URL(request.url).pathname === '/' && (await cache.delete(request))) removed++;
+      }
+    }
+    return removed;
+  });
+  expect(removed).toBeGreaterThan(0);
+  await page.goto('/offline-fallback-probe');
+  await expect(page.getByRole('heading', { name: 'Sei offline' })).toBeVisible();
+  await expect(page.getByRole('status')).toHaveText(
+    'Non trovo una copia del catalogo salvata su questo dispositivo.',
+  );
+  await expect(page.getByRole('button', { name: 'Torna al catalogo' })).toBeDisabled();
+  const retry = page.getByRole('button', { name: 'Riprova' });
+  await expect(retry).toBeEnabled();
+
+  const fallbackUrl = page.url();
+  await retry.click();
+  await expect(page.getByRole('status')).toHaveText(
+    'Il catalogo non è ancora raggiungibile. Riprova tra poco.',
+  );
+  await expect(page).toHaveURL(fallbackUrl);
+  await expect(page.getByRole('heading', { name: 'Sei offline' })).toBeVisible();
+  await expectNoNetwork(page);
+
+  await context.unrouteAll();
+  await context.setOffline(false);
+  await retry.click();
+  await expect(page).toHaveURL('/');
+  await expect(page.getByRole('link', { name: 'Regole di Scopa', exact: true })).toBeVisible();
+});

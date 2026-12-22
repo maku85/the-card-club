@@ -12,6 +12,8 @@ const deckCovers = [...DECK_FAMILY_IDS, DECK_HISTORY.id].map(deckCoverPath);
 const withPWA = withPWAInit({
   dest: 'public',
   disable: process.env.NODE_ENV === 'development',
+  // Keep the offline fallback open when the failed URL is still unavailable.
+  reloadOnOnline: false,
   workboxOptions: {
     // The exported .txt payloads are used for navigation through Next.js links.
     additionalManifestEntries: [
