@@ -1118,11 +1118,48 @@ a {
   color: var(--gold);
 }
 
+.score-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-gutter: stable;
+}
+
+.score-table-scroll:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+
+.score-table-scroll > .score-table {
+  margin-bottom: 0;
+  display: table;
+  overflow: visible;
+  table-layout: auto !important;
+}
+
+.score-table-scroll th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--paper);
+}
+
+.score-table-scroll td:first-child,
+.score-table-scroll th:first-child {
+  width: 90px;
+  min-width: 90px;
+}
+
+.score-table-scroll.score-table-compact td:not(:first-child),
+.score-table-scroll.score-table-compact th:not(:first-child) {
+  min-width: clamp(88px, 20vw, 150px);
+}
+
 /* tables */
-.sheet-body table {
+.sheet-body .markdown-body table {
   display: block;
   overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
   width: 100%;
   border-collapse: collapse;
   font-family: var(--mono-font);

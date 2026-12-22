@@ -853,157 +853,166 @@ function Scoreboard({
           )}
         </div>
 
-        <table
-          aria-label="Punti della partita"
-          className={numPlayers > 4 ? 'score-table-wide' : undefined}
-          style={{ width: '100%', textAlign: 'center', tableLayout: 'fixed' }}
+        <div
+          className={
+            numPlayers > 2 ? 'score-table-scroll' : 'score-table-scroll score-table-compact'
+          }
+          role="region"
+          aria-label={`Tabella punteggi per ${numPlayers} giocatori`}
+          tabIndex={0}
         >
-          <thead>
-            <tr>
-              <th style={{ width: '90px' }} />
-              {Array.from({ length: numPlayers }).map((_, i) => (
-                <th key={i} style={{ textAlign: 'center' }}>
-                  <input
-                    type="text"
-                    className="score-name-input"
-                    value={playerNames[i]}
-                    placeholder={defaultLabel(i)}
-                    aria-label={`Nome ${teamMode ? 'squadra' : 'giocatore'} ${i + 1}`}
-                    onChange={(e) => {
-                      const next = [...playerNames];
-                      next[i] = e.target.value;
-                      setPlayerNames(next);
-                    }}
-                  />
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {rounds.map((round, index) => (
-              <Fragment key={round.id}>
-                <tr>
-                  <th scope="row" className="score-round-label">
-                    {roundName} {index + 1}
+          <table
+            aria-label="Punti della partita"
+            className={`score-table ${numPlayers > 4 ? 'score-table-wide' : ''}`}
+            style={{ width: '100%', textAlign: 'center', tableLayout: 'fixed' }}
+          >
+            <thead>
+              <tr>
+                <th style={{ width: '90px' }} />
+                {Array.from({ length: numPlayers }).map((_, i) => (
+                  <th key={i} style={{ textAlign: 'center' }}>
+                    <input
+                      type="text"
+                      className="score-name-input"
+                      value={playerNames[i]}
+                      placeholder={defaultLabel(i)}
+                      aria-label={`Nome ${teamMode ? 'squadra' : 'giocatore'} ${i + 1}`}
+                      onChange={(e) => {
+                        const next = [...playerNames];
+                        next[i] = e.target.value;
+                        setPlayerNames(next);
+                      }}
+                    />
                   </th>
-                  {round.points.map((points, column) => (
-                    <td key={column}>{points}</td>
-                  ))}
-                </tr>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rounds.map((round, index) => (
+                <Fragment key={round.id}>
+                  <tr>
+                    <th scope="row" className="score-round-label">
+                      {roundName} {index + 1}
+                    </th>
+                    {round.points.map((points, column) => (
+                      <td key={column}>{points}</td>
+                    ))}
+                  </tr>
+                  <tr>
+                    <td colSpan={numPlayers + 1} className="score-history-actions">
+                      <button
+                        type="button"
+                        className="chip"
+                        aria-label={`Modifica ${roundName} ${index + 1}`}
+                        disabled={editing !== null}
+                        onClick={(event) => startEdit(index, event.currentTarget)}
+                      >
+                        Modifica
+                      </button>
+                      <button
+                        type="button"
+                        className="chip"
+                        aria-label={`Elimina ${roundName} ${index + 1}`}
+                        disabled={editing !== null}
+                        onClick={() => removeRound(index)}
+                      >
+                        Elimina
+                      </button>
+                      {round.categories && categories && (
+                        <details>
+                          <summary>
+                            Dettaglio {roundName} {index + 1}
+                          </summary>
+                          <ul>
+                            {categories.map(({ key, label }) => (
+                              <li key={key}>
+                                {label} ·{' '}
+                                {round.categories?.[key]
+                                  .map(
+                                    (value, column) =>
+                                      `${playerLabel(column)} ${value.trim() || '0'}`,
+                                  )
+                                  .join(', ')}
+                              </li>
+                            ))}
+                          </ul>
+                        </details>
+                      )}
+                    </td>
+                  </tr>
+                </Fragment>
+              ))}
+
+              {editing && (
                 <tr>
-                  <td colSpan={numPlayers + 1} className="score-history-actions">
-                    <button
-                      type="button"
-                      className="chip"
-                      aria-label={`Modifica ${roundName} ${index + 1}`}
-                      disabled={editing !== null}
-                      onClick={(event) => startEdit(index, event.currentTarget)}
-                    >
-                      Modifica
-                    </button>
-                    <button
-                      type="button"
-                      className="chip"
-                      aria-label={`Elimina ${roundName} ${index + 1}`}
-                      disabled={editing !== null}
-                      onClick={() => removeRound(index)}
-                    >
-                      Elimina
-                    </button>
-                    {round.categories && categories && (
-                      <details>
-                        <summary>
-                          Dettaglio {roundName} {index + 1}
-                        </summary>
-                        <ul>
-                          {categories.map(({ key, label }) => (
-                            <li key={key}>
-                              {label} ·{' '}
-                              {round.categories?.[key]
-                                .map(
-                                  (value, column) =>
-                                    `${playerLabel(column)} ${value.trim() || '0'}`,
-                                )
-                                .join(', ')}
-                            </li>
-                          ))}
-                        </ul>
-                      </details>
+                  <td colSpan={numPlayers + 1}>
+                    <h3 ref={editorHeading} tabIndex={-1}>
+                      Modifica {roundName} {editing.index + 1}
+                    </h3>
+                    {categories && !formCategories && (
+                      <p>Di questa mano sono disponibili solo i totali.</p>
                     )}
                   </td>
                 </tr>
-              </Fragment>
-            ))}
-
-            {editing && (
-              <tr>
-                <td colSpan={numPlayers + 1}>
-                  <h3 ref={editorHeading} tabIndex={-1}>
-                    Modifica {roundName} {editing.index + 1}
-                  </h3>
-                  {categories && !formCategories && (
-                    <p>Di questa mano sono disponibili solo i totali.</p>
-                  )}
-                </td>
-              </tr>
-            )}
-            {formCategories ? (
-              formCategories.map((cat, rowIndex) => (
-                <tr key={cat.key}>
-                  <td className="score-round-label">
-                    <span>{cat.label}</span>
-                    {cat.help && <small className="score-category-help">{cat.help}</small>}
-                  </td>
+              )}
+              {formCategories ? (
+                formCategories.map((cat, rowIndex) => (
+                  <tr key={cat.key}>
+                    <td className="score-round-label">
+                      <span>{cat.label}</span>
+                      {cat.help && <small className="score-category-help">{cat.help}</small>}
+                    </td>
+                    {Array.from({ length: numPlayers }).map((_, i) => (
+                      <td key={i}>
+                        <ScoreInput
+                          label={`${cat.label}, ${playerLabel(i)}`}
+                          value={categoryValues[cat.key][i]}
+                          error={errors?.[rowIndex]?.[i]}
+                          nonnegative
+                          onChange={(value) => updateCategory(cat.key, i, value)}
+                          onSubmit={submitRound}
+                        />
+                      </td>
+                    ))}
+                  </tr>
+                ))
+              ) : (
+                <tr>
+                  <td className="score-round-label">Punti</td>
                   {Array.from({ length: numPlayers }).map((_, i) => (
                     <td key={i}>
                       <ScoreInput
-                        label={`${cat.label}, ${playerLabel(i)}`}
-                        value={categoryValues[cat.key][i]}
-                        error={errors?.[rowIndex]?.[i]}
-                        nonnegative
-                        onChange={(value) => updateCategory(cat.key, i, value)}
+                        label={`Punti ${playerLabel(i)}`}
+                        value={pointValues[i]}
+                        error={errors?.[0]?.[i]}
+                        nonnegative={(minimumScore ?? -1) >= 0}
+                        onChange={(value) => updatePoints(i, value)}
                         onSubmit={submitRound}
                       />
                     </td>
                   ))}
                 </tr>
-              ))
-            ) : (
-              <tr>
-                <td className="score-round-label">Punti</td>
-                {Array.from({ length: numPlayers }).map((_, i) => (
-                  <td key={i}>
-                    <ScoreInput
-                      label={`Punti ${playerLabel(i)}`}
-                      value={pointValues[i]}
-                      error={errors?.[0]?.[i]}
-                      nonnegative={(minimumScore ?? -1) >= 0}
-                      onChange={(value) => updatePoints(i, value)}
-                      onSubmit={submitRound}
-                    />
+              )}
+
+              <tr style={{ fontWeight: '600', fontSize: '1.25em' }}>
+                <th scope="row" className="score-round-label">
+                  Totale
+                </th>
+                {totals.map((t, i) => (
+                  <td
+                    key={i}
+                    style={{ paddingTop: '16px', borderTop: '2px solid var(--ink)' }}
+                    className={
+                      outcome.kind === 'winner' && i === outcome.index ? 'score-total-winner' : ''
+                    }
+                  >
+                    {t}
                   </td>
                 ))}
               </tr>
-            )}
-
-            <tr style={{ fontWeight: '600', fontSize: '1.25em' }}>
-              <th scope="row" className="score-round-label">
-                Totale
-              </th>
-              {totals.map((t, i) => (
-                <td
-                  key={i}
-                  style={{ paddingTop: '16px', borderTop: '2px solid var(--ink)' }}
-                  className={
-                    outcome.kind === 'winner' && i === outcome.index ? 'score-total-winner' : ''
-                  }
-                >
-                  {t}
-                </td>
-              ))}
-            </tr>
-          </tbody>
-        </table>
+            </tbody>
+          </table>
+        </div>
 
         <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '32px' }}>
           <button
