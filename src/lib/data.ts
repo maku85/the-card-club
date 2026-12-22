@@ -9,6 +9,7 @@ import gamesData from '@/data/games.json';
 import glossaryData from '@/data/glossary.json';
 import mazziData from '@/data/mazzi.json';
 import type { Game, GameRules, GlossaryEntry, MazziData } from '@/types';
+import { remarkGlossary, renderGlossaryButtons } from './rules-glossary';
 
 const rulesDirectory = path.join(process.cwd(), 'src/data/rules');
 
@@ -47,12 +48,16 @@ export async function getGameRules(id: string): Promise<GameRules | null> {
   const fileContents = fs.readFileSync(fullPath, 'utf8');
   const { data, content } = matter(fileContents);
 
-  const processedContent = await remark().use(gfm).use(html).process(content);
+  const processedContent = await remark()
+    .use(gfm)
+    .use(remarkGlossary, getGlossary())
+    .use(html)
+    .process(content);
   const usedIds = new Set<string>();
   const headings: GameRules['headings'] = [];
-  const contentHtml = processedContent
-    .toString()
-    .replace(/<h([23])>([\s\S]*?)<\/h\1>/g, (_, rawLevel: string, titleHtml: string) => {
+  const contentHtml = renderGlossaryButtons(processedContent.toString()).replace(
+    /<h([23])>([\s\S]*?)<\/h\1>/g,
+    (_, rawLevel: string, titleHtml: string) => {
       const title = titleHtml
         .replace(/<[^>]*>/g, '')
         .replace(/&amp;/g, '&')
@@ -70,7 +75,8 @@ export async function getGameRules(id: string): Promise<GameRules | null> {
       const level = Number(rawLevel) as 2 | 3;
       headings.push({ id, title, level });
       return `<h${rawLevel} id="${id}">${titleHtml}</h${rawLevel}>`;
-    });
+    },
+  );
 
   return {
     id,

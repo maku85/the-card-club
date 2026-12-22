@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { TavoloVirtuale } from '@/components/GameComponents';
+import { RulesGlossary } from '@/components/RulesGlossary';
 import { CatalogLink, RulesPageActions } from '@/components/RulesPageActions';
 import { getGameRules, getGames } from '@/lib/data';
 import { DECK_TO_FAMILY, deckCoverPath } from '@/lib/decks.mjs';
@@ -171,10 +172,7 @@ export default async function RulesPage({ params }: PageProps) {
           )}
 
           {rules ? (
-            <div
-              className="sheet-body markdown-body"
-              dangerouslySetInnerHTML={{ __html: rules.contentHtml }}
-            />
+            <RulesGlossary html={rules.contentHtml} />
           ) : (
             <div className="sheet-body sheet-empty">
               <p>Nessuna regola disponibile per questo gioco.</p>
