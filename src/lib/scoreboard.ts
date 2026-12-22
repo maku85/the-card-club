@@ -26,6 +26,127 @@ export function getScoreboardTotals(
 
 export const emptyRow = (size: number): string[] => Array(size).fill('');
 
+type ScoredRound = { points: number[]; categories: RoundCategories | null };
+
+type ScoreboardMatch = Omit<ScoreboardState, 'scores' | 'roundCategories'> & {
+  rounds: (ScoredRound & { id: number })[];
+  nextRoundId: number;
+};
+
+type MatchAction =
+  | { type: 'rename-player'; index: number; value: string }
+  | { type: 'draft-points'; index: number; value: string }
+  | { type: 'draft-category'; key: string; index: number; value: string }
+  | { type: 'add-round'; round: ScoredRound }
+  | { type: 'edit-round'; index: number; round: ScoredRound }
+  | { type: 'remove-round'; index: number }
+  | { type: 'reset' }
+  | { type: 'resize'; count: number };
+
+export function createScoreboardMatch({
+  scores,
+  roundCategories,
+  ...saved
+}: ScoreboardState): ScoreboardMatch {
+  return {
+    ...saved,
+    rounds: scores.map((points, id) => ({ id, points, categories: roundCategories?.[id] ?? null })),
+    nextRoundId: scores.length,
+  };
+}
+
+export function snapshotScoreboardMatch(
+  match: ScoreboardMatch,
+  categorized: boolean,
+): ScoreboardState {
+  const { numPlayers, playerNames, rounds, currentRound, currentCategoryRound } = match;
+  return {
+    numPlayers,
+    playerNames,
+    scores: rounds.map(({ points }) => points),
+    roundCategories: categorized ? rounds.map(({ categories }) => categories) : undefined,
+    currentRound,
+    currentCategoryRound,
+  };
+}
+
+export function updateScoreboardCell(row: string[], index: number, value: string): string[] {
+  const next = [...row];
+  next[index] = value;
+  return next;
+}
+
+function clearCategoryDraft(draft: RoundCategories, count: number): RoundCategories {
+  return Object.fromEntries(Object.keys(draft).map((key) => [key, emptyRow(count)]));
+}
+
+export function reduceScoreboardMatch(
+  match: ScoreboardMatch,
+  action: MatchAction,
+): ScoreboardMatch {
+  switch (action.type) {
+    case 'rename-player':
+      return {
+        ...match,
+        playerNames: updateScoreboardCell(match.playerNames, action.index, action.value),
+      };
+    case 'draft-points':
+      return {
+        ...match,
+        currentRound: updateScoreboardCell(match.currentRound, action.index, action.value),
+      };
+    case 'draft-category':
+      return {
+        ...match,
+        currentCategoryRound: {
+          ...match.currentCategoryRound,
+          [action.key]: updateScoreboardCell(
+            match.currentCategoryRound[action.key],
+            action.index,
+            action.value,
+          ),
+        },
+      };
+    case 'add-round':
+      return {
+        ...match,
+        ...(action.round.categories
+          ? {
+              currentCategoryRound: clearCategoryDraft(
+                match.currentCategoryRound,
+                match.numPlayers,
+              ),
+            }
+          : { currentRound: emptyRow(match.numPlayers) }),
+        rounds: [...match.rounds, { ...action.round, id: match.nextRoundId }],
+        nextRoundId: match.nextRoundId + 1,
+      };
+    case 'edit-round':
+      return {
+        ...match,
+        rounds: match.rounds.map((round, index) =>
+          index === action.index ? { ...round, ...action.round } : round,
+        ),
+      };
+    case 'remove-round':
+      return { ...match, rounds: match.rounds.filter((_, index) => index !== action.index) };
+    case 'reset':
+    case 'resize': {
+      const count = action.type === 'resize' ? action.count : match.numPlayers;
+      if (action.type === 'resize' && count === match.numPlayers) return match;
+      return {
+        ...match,
+        numPlayers: count,
+        playerNames:
+          count === match.numPlayers ? match.playerNames : resizeTextRow(match.playerNames, count),
+        rounds: [],
+        currentRound: emptyRow(count),
+        currentCategoryRound: clearCategoryDraft(match.currentCategoryRound, count),
+      };
+    }
+  }
+}
+
 export function hasActiveScoreboardDraft(rows: string[][], numPlayers: number): boolean {
   return rows.some((row) => row.slice(0, numPlayers).some((value) => value.trim() !== ''));
 }
@@ -108,7 +229,9 @@ export function getScoreboardPlayerCounts(range?: [number, number]): number[] {
 }
 
 type ScoreboardOutcome =
-  { kind: 'in-progress' } | { kind: 'tie' } | { kind: 'winner'; index: number };
+  | { kind: 'in-progress' }
+  | { kind: 'tie' }
+  | { kind: 'winner'; index: number };
 
 export function getScoreboardOutcome(totals: number[], winTarget?: number): ScoreboardOutcome {
   if (!winTarget) return { kind: 'in-progress' };

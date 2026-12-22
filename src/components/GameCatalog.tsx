@@ -2,8 +2,11 @@
 
 import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
+import { Combinatore } from '@/components/Combinatore';
 import { ChipGroup, DeckBackCard, GameCard } from '@/components/GameComponents';
-import { Combinatore, GlossarioModal, MazziModal, ScoreboardModal } from '@/components/Modals';
+import { GlossarioModal } from '@/components/GlossarioModal';
+import { MazziModal } from '@/components/MazziModal';
+import { ScoreboardModal } from '@/components/ScoreboardModal';
 import { useFavorites } from '@/hooks/useFavorites';
 import { rememberCatalogPosition, restoreCatalogPosition } from '@/lib/catalog-navigation';
 import { DECK_TO_TAB } from '@/lib/decks.mjs';

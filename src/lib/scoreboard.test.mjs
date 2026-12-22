@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
+  createScoreboardMatch,
   emptyRow,
   getLegacyTeamGroups,
   getScoreboardOutcome,
@@ -11,9 +12,72 @@ import {
   loadScoreboard,
   migrateTeamScoreboard,
   parseScoreboard,
+  reduceScoreboardMatch,
   saveScoreboard,
+  snapshotScoreboardMatch,
   validateScoreRound,
 } from './scoreboard.ts';
+
+test('adding, editing and removing rounds preserves history IDs and the unrelated draft', () => {
+  const saved = {
+    numPlayers: 2,
+    playerNames: ['Ada', 'Luca'],
+    scores: [[2, 1]],
+    roundCategories: [null],
+    currentRound: ['', ''],
+    currentCategoryRound: { scope: ['2', ''] },
+  };
+  const initial = createScoreboardMatch(saved);
+  assert.deepEqual(snapshotScoreboardMatch(initial, true), saved);
+
+  const edited = reduceScoreboardMatch(initial, {
+    type: 'edit-round',
+    index: 0,
+    round: { points: [1, 3], categories: null },
+  });
+  assert.equal(edited.rounds[0].id, initial.rounds[0].id);
+  assert.deepEqual(edited.currentCategoryRound, { scope: ['2', ''] });
+
+  const added = reduceScoreboardMatch(edited, {
+    type: 'add-round',
+    round: { points: [2, 0], categories: edited.currentCategoryRound },
+  });
+  const result = snapshotScoreboardMatch(added, true);
+  assert.deepEqual(getScoreboardTotals(result.scores, 2), [3, 3]);
+  assert.deepEqual(getScoreboardTotals(result.scores, 2, 0), [2, 0]);
+  assert.deepEqual(result.currentCategoryRound, { scope: ['', ''] });
+  assert.deepEqual(result.roundCategories, [null, { scope: ['2', ''] }]);
+
+  const removed = reduceScoreboardMatch(added, { type: 'remove-round', index: 0 });
+  assert.equal(removed.rounds[0].id, added.rounds[1].id);
+  assert.deepEqual(snapshotScoreboardMatch(initial, true), saved);
+});
+
+test('resizing and resetting clear drafts and points while keeping names', () => {
+  const initial = createScoreboardMatch({
+    numPlayers: 2,
+    playerNames: ['Ada', 'Luca'],
+    scores: [[2, 1]],
+    currentRound: ['3', ''],
+    currentCategoryRound: { scope: ['', '1'] },
+  });
+  assert.equal(reduceScoreboardMatch(initial, { type: 'resize', count: 2 }), initial);
+  const resized = reduceScoreboardMatch(initial, { type: 'resize', count: 3 });
+  assert.deepEqual(resized.playerNames, ['Ada', 'Luca', '']);
+  assert.deepEqual(resized.rounds, []);
+  assert.deepEqual(resized.currentRound, ['', '', '']);
+  assert.deepEqual(resized.currentCategoryRound, { scope: ['', '', ''] });
+
+  const draft = reduceScoreboardMatch(resized, { type: 'draft-points', index: 2, value: '0' });
+  const named = reduceScoreboardMatch(draft, { type: 'rename-player', index: 2, value: 'Leo' });
+  assert.deepEqual(named.currentRound, ['', '', '0']);
+  assert.deepEqual(reduceScoreboardMatch(named, { type: 'reset' }).playerNames, [
+    'Ada',
+    'Luca',
+    'Leo',
+  ]);
+  assert.deepEqual(reduceScoreboardMatch(named, { type: 'reset' }).currentRound, ['', '', '']);
+});
 
 function mockStorage(t, cache, setItem = (key, value) => cache.set(key, value)) {
   const original = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');

@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { type ReactNode, useEffect, useState } from 'react';
-import { ScoreboardModal } from '@/components/Modals';
+import { ScoreboardModal } from '@/components/ScoreboardModal';
 import { getCatalogReturnHref } from '@/lib/catalog-navigation';
 import type { Game } from '@/types';
 
