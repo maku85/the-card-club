@@ -657,7 +657,7 @@
     "deck": "Napoletane",
     "italianSuit": "denari",
     "suit": "♥",
-    "players": [2, 4],
+    "players": [2, 3],
     "minutes": 30,
     "complexity": 1,
     "tagline": "Spazza il tavolo. Quattro carte ben piazzate valgono più di mille.",

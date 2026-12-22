@@ -1,7 +1,7 @@
 ---
 id: scopa
 title: Scopa
-setup: Mazzo da 40 carte (semi latini o francesi). Tre carte a testa, quattro scoperte sul tavolo. Si gioca in senso antiorario.
+setup: Variante individuale per 2 o 3 giocatori. Mazzo da 40 carte (semi latini o francesi), tre carte a testa e quattro scoperte sul tavolo. Si gioca in senso antiorario.
 object: Arrivare per primi a 11 punti cumulativi su più mani.
 variants: Asso pigliatutto, Scopa d'assi, Scopa di quindici.
 ---
@@ -27,7 +27,9 @@ I valori delle carte, dal più alto al più basso:
 
 ### Giocatori
 
-Principalmente due giocatori. Si può giocare in tre, quattro o sei, ma con quattro il gioco si trasforma nel **Scopone scientifico**.
+Questa scheda descrive la Scopa individuale per **due o tre giocatori**. Le regole di distribuzione, cattura e punteggio qui sotto si applicano a entrambi i numeri.
+
+In quattro si può giocare a Scopa in coppia, ma il punteggio e l'organizzazione delle prese sono di squadra. Per una partita a quattro con regole complete, consulta lo [Scopone](/regole/scopone), che comprende la forma classica a 9 carte e lo Scopone scientifico a 10. Le partite a sei richiedono regole specifiche che questa scheda non tratta.
 
 ### Distribuzione
 
