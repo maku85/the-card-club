@@ -83,7 +83,7 @@ Pagina, sitemap e disponibilità offline si generano al build, dopo aver validat
 
 ## Offline
 
-Il service worker (`public/sw.js`) è generato a ogni build e non è versionato. `next.config.mjs` mette in cache la home, tutte le regole elencate in `games.json`, i file per la navigazione interna e le copertine dei mazzi. A ogni deploy il service worker rinnova queste voci per mantenerle allineate agli asset della build.
+Il service worker è generato a ogni build. `next.config.mjs` mette in cache la home, tutte le regole elencate in `games.json`, i file per la navigazione interna e le copertine dei mazzi. `pnpm build` aggiorna le revisioni in `out/sw.js` usando i byte dei file esportati, inclusi i riferimenti agli asset di Next.js. Una copertina identica mantiene la stessa revisione. Anche a sorgenti invariati, il nuovo ID di build di Next.js cambia l’HTML e i file per la navigazione interna.
 
 Dopo `pnpm build`, `pnpm test:browser -- e2e/offline.spec.mjs` verifica l’export con il service worker attivo e la rete disattivata.
 

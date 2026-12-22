@@ -1,13 +1,11 @@
 /** @type {import('next').NextConfig} */
 import withPWAInit from '@ducanh2912/next-pwa';
-import { DECK_FAMILY_IDS, DECK_HISTORY, deckCoverPath } from './src/lib/decks.mjs';
+import { EXPORT_REVISION_PREFIX, exportPrecacheFiles } from './src/lib/export-precache.mjs';
 import { validateData } from './src/lib/validate-data.mjs';
 
 const games = validateData();
-// HTML references hashed chunks, so every build must refresh every cached page.
-const revision = String(Date.now());
-const rulesRoutes = games.map(({ id }) => `/regole/${id}`);
-const deckCovers = [...DECK_FAMILY_IDS, DECK_HISTORY.id].map(deckCoverPath);
+// The build script replaces this revision after Next.js writes the final export.
+const revision = `${EXPORT_REVISION_PREFIX}${Date.now()}`;
 
 const withPWA = withPWAInit({
   dest: 'public',
@@ -16,12 +14,7 @@ const withPWA = withPWAInit({
   reloadOnOnline: false,
   workboxOptions: {
     // The exported .txt payloads are used for navigation through Next.js links.
-    additionalManifestEntries: [
-      '/',
-      '/index.txt',
-      ...rulesRoutes.flatMap((route) => [route, `${route}.txt`]),
-      ...deckCovers,
-    ].map((url) => ({
+    additionalManifestEntries: Array.from(exportPrecacheFiles(games).keys(), (url) => ({
       url,
       revision,
     })),
