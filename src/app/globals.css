@@ -2040,6 +2040,7 @@ a {
   text-transform: uppercase;
   letter-spacing: 0.14em;
   color: var(--ink-soft);
+  text-align: right;
 }
 
 .combo-more {
@@ -2050,6 +2051,30 @@ a {
   color: var(--ink-soft);
   text-transform: uppercase;
   padding: 8px 0;
+}
+
+.combo-expand {
+  padding: 8px 12px;
+  color: var(--red);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.combo-empty {
+  margin-top: 20px;
+  color: var(--ink-soft);
+  font-family: var(--mono-font);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.combo-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 8px 16px;
+  margin-top: 12px;
 }
 
 @media (max-width: 600px) {
