@@ -668,10 +668,10 @@
     },
     "scoring": {
       "categories": [
-        { "key": "carte", "label": "Carte" },
-        { "key": "denari", "label": "Denari" },
-        { "key": "settebello", "label": "Settebello" },
-        { "key": "primiera", "label": "Primiera" },
+        { "key": "carte", "label": "Carte", "maxPerHand": 1 },
+        { "key": "denari", "label": "Denari", "maxPerHand": 1 },
+        { "key": "settebello", "label": "Settebello", "maxPerHand": 1 },
+        { "key": "primiera", "label": "Primiera", "maxPerHand": 1 },
         { "key": "scope", "label": "Scope" }
       ],
       "unit": "player",
@@ -699,10 +699,10 @@
     },
     "scoring": {
       "categories": [
-        { "key": "carte", "label": "Carte" },
-        { "key": "denari", "label": "Denari" },
-        { "key": "settebello", "label": "Settebello" },
-        { "key": "primiera", "label": "Primiera" },
+        { "key": "carte", "label": "Carte", "maxPerHand": 1 },
+        { "key": "denari", "label": "Denari", "maxPerHand": 1 },
+        { "key": "settebello", "label": "Settebello", "maxPerHand": 1 },
+        { "key": "primiera", "label": "Primiera", "maxPerHand": 1 },
         { "key": "scope", "label": "Scope" }
       ],
       "unit": "team",
@@ -780,6 +780,7 @@
     },
     "scoring": {
       "unit": "team",
+      "minimumScore": 0,
       "winTarget": 21
     }
   },

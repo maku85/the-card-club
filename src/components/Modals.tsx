@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import type React from 'react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { DECK_TO_TAB } from '@/lib/decks';
 import { complexityDots, fmtDuration } from '@/lib/format';
 import {
@@ -17,6 +17,7 @@ import {
   resizeTextRow,
   type ScoreboardState,
   saveScoreboard,
+  validateScoreRound,
 } from '@/lib/scoreboard';
 import type { Game, GlossaryEntry, MazziData, ScoreCategory } from '@/types';
 import { BastoniIcon, CoppeIcon, DenariIcon, SpadeIcon } from './SuitIcon';
@@ -555,6 +556,46 @@ function ArchivedScoreboard({
   );
 }
 
+function ScoreInput({
+  label,
+  value,
+  error,
+  nonnegative,
+  onChange,
+  onSubmit,
+}: {
+  label: string;
+  value: string;
+  error?: string;
+  nonnegative: boolean;
+  onChange: (value: string) => void;
+  onSubmit: () => void;
+}) {
+  const errorId = useId();
+  return (
+    <>
+      <input
+        type="text"
+        inputMode={nonnegative ? 'numeric' : 'text'}
+        className="score-cell-input"
+        aria-label={label}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? errorId : undefined}
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter' && !event.nativeEvent.isComposing) onSubmit();
+        }}
+      />
+      {error && (
+        <span id={errorId} className="score-cell-error">
+          {error}
+        </span>
+      )}
+    </>
+  );
+}
+
 function Scoreboard({
   open,
   onClose,
@@ -578,6 +619,7 @@ function Scoreboard({
   const [scores, setScores] = useState(initial.scores);
   const [currentRound, setCurrentRound] = useState(initial.currentRound);
   const [currentCategoryRound, setCurrentCategoryRound] = useState(initial.currentCategoryRound);
+  const [showErrors, setShowErrors] = useState(false);
 
   useEffect(() => {
     saveScoreboard(game?.id, {
@@ -600,6 +642,15 @@ function Scoreboard({
   }, [scores, numPlayers]);
 
   const outcome = getScoreboardOutcome(totals, winTarget);
+  const draftRows = categories
+    ? categories.map(({ key, maxPerHand }) => ({
+        values: currentCategoryRound[key],
+        minimum: 0,
+        maxPerHand,
+      }))
+    : [{ values: currentRound, minimum: game?.scoring?.minimumScore }];
+  const validation = showErrors ? validateScoreRound(draftRows, totals) : null;
+  const errors = validation?.kind === 'invalid' ? validation.errors : null;
 
   const defaultLabel = (i: number) => (teamMode ? `Squadra ${i + 1}` : `G${i + 1}`);
   const playerLabel = (i: number) => playerNames[i]?.trim() || defaultLabel(i);
@@ -622,28 +673,19 @@ function Scoreboard({
     setScores([]);
     setCurrentRound(emptyRow(count));
     setCurrentCategoryRound(emptyCategoryRound(count));
+    setShowErrors(false);
   };
 
   const addRound = () => {
-    const draftRows = categories
-      ? categories.map(({ key }) => currentCategoryRound[key])
-      : [currentRound];
-    if (!hasActiveScoreboardDraft(draftRows, numPlayers)) return;
-
-    let newRound: number[];
+    const result = validateScoreRound(draftRows, totals);
+    setShowErrors(result.kind === 'invalid');
+    if (result.kind !== 'valid') return;
     if (categories) {
-      newRound = Array.from({ length: numPlayers }).map((_, i) =>
-        categories.reduce(
-          (sum, cat) => sum + (parseInt(currentCategoryRound[cat.key][i], 10) || 0),
-          0,
-        ),
-      );
       setCurrentCategoryRound(emptyCategoryRound(numPlayers));
     } else {
-      newRound = currentRound.slice(0, numPlayers).map((s) => parseInt(s, 10) || 0);
       setCurrentRound(emptyRow(numPlayers));
     }
-    setScores([...scores, newRound]);
+    setScores([...scores, result.points]);
   };
 
   const reset = () => {
@@ -690,6 +732,13 @@ function Scoreboard({
             </div>
           )}
         </div>
+        <div role="alert">
+          {errors && (
+            <p className="score-cell-error">
+              Correggi i punteggi indicati prima di aggiungere il turno.
+            </p>
+          )}
+        </div>
 
         <table
           aria-label="Punti della partita"
@@ -728,27 +777,25 @@ function Scoreboard({
             ))}
 
             {categories ? (
-              categories.map((cat) => (
+              categories.map((cat, rowIndex) => (
                 <tr key={cat.key}>
                   <td className="score-round-label">{cat.label}</td>
                   {Array.from({ length: numPlayers }).map((_, i) => (
                     <td key={i}>
-                      <input
-                        type="number"
-                        className="score-cell-input"
-                        aria-label={`${cat.label}, ${playerLabel(i)}`}
+                      <ScoreInput
+                        label={`${cat.label}, ${playerLabel(i)}`}
                         value={currentCategoryRound[cat.key]?.[i] ?? ''}
-                        onChange={(e) => {
+                        error={errors?.[rowIndex]?.[i]}
+                        nonnegative
+                        onChange={(value) => {
                           const next = {
                             ...currentCategoryRound,
                             [cat.key]: [...currentCategoryRound[cat.key]],
                           };
-                          next[cat.key][i] = e.target.value;
+                          next[cat.key][i] = value;
                           setCurrentCategoryRound(next);
                         }}
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter') addRound();
-                        }}
+                        onSubmit={addRound}
                       />
                     </td>
                   ))}
@@ -758,19 +805,17 @@ function Scoreboard({
               <tr>
                 {Array.from({ length: numPlayers }).map((_, i) => (
                   <td key={i}>
-                    <input
-                      type="number"
-                      className="score-cell-input"
-                      aria-label={`Punti ${playerLabel(i)}`}
+                    <ScoreInput
+                      label={`Punti ${playerLabel(i)}`}
                       value={currentRound[i]}
-                      onChange={(e) => {
+                      error={errors?.[0]?.[i]}
+                      nonnegative={(game?.scoring?.minimumScore ?? -1) >= 0}
+                      onChange={(value) => {
                         const newRound = [...currentRound];
-                        newRound[i] = e.target.value;
+                        newRound[i] = value;
                         setCurrentRound(newRound);
                       }}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter') addRound();
-                      }}
+                      onSubmit={addRound}
                     />
                   </td>
                 ))}

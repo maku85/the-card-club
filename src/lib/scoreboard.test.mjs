@@ -11,6 +11,7 @@ import {
   migrateTeamScoreboard,
   parseScoreboard,
   saveScoreboard,
+  validateScoreRound,
 } from './scoreboard.ts';
 
 function mockStorage(t, cache) {
@@ -176,6 +177,48 @@ test('only active columns make a draft count as a round, including an explicit z
   assert.equal(hasActiveScoreboardDraft([hiddenScore], 2), false);
   assert.equal(hasActiveScoreboardDraft([emptyRow(2), hiddenScore], 2), false);
   assert.equal(hasActiveScoreboardDraft([hiddenScore, ['', '0']], 2), true);
+});
+
+test('score validation rejects partial numbers and preserves signed integers and zero', () => {
+  for (const value of ['1.5', '1e2', '3,5', '2abc', '0x10', '9007199254740992']) {
+    const result = validateScoreRound([{ values: [value, ''] }], [0, 0]);
+    assert.equal(result.kind, 'invalid', value);
+    assert.match(result.errors[0][0], /numero intero/, value);
+  }
+  assert.deepEqual(validateScoreRound([{ values: ['', '  ', '7'] }], [0, 0]), { kind: 'empty' });
+  assert.deepEqual(validateScoreRound([{ values: ['0', ''] }], [0, 0]), {
+    kind: 'valid',
+    points: [0, 0],
+  });
+  assert.deepEqual(validateScoreRound([{ values: [' -3 ', '+5'] }], [0, 0]), {
+    kind: 'valid',
+    points: [-3, 5],
+  });
+});
+
+test('single-point categories cannot award a point twice, while scope can exceed one', () => {
+  const duplicate = validateScoreRound([{ values: ['1', '1'], minimum: 0, maxPerHand: 1 }], [0, 0]);
+  assert.deepEqual(duplicate, {
+    kind: 'invalid',
+    errors: [['Assegna il punto a uno solo.', 'Assegna il punto a uno solo.']],
+  });
+  const tooMany = validateScoreRound([{ values: ['2', ''], minimum: 0, maxPerHand: 1 }], [0, 0]);
+  assert.equal(tooMany.errors[0][0], 'Usa 0 o 1.');
+  assert.deepEqual(
+    validateScoreRound(
+      [
+        { values: ['1', ''], minimum: 0, maxPerHand: 1 },
+        { values: ['2', '3'], minimum: 0 },
+      ],
+      [0, 0],
+    ),
+    { kind: 'valid', points: [3, 3] },
+  );
+});
+
+test('nonnegative modes reject penalties and the total must remain an exact integer', () => {
+  assert.equal(validateScoreRound([{ values: ['-1'], minimum: 0 }], [0]).kind, 'invalid');
+  assert.equal(validateScoreRound([{ values: ['1'] }], [Number.MAX_SAFE_INTEGER]).kind, 'invalid');
 });
 
 test('v1 scores migrate when compatible and remain readable when the count is unsupported', (t) => {

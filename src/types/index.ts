@@ -24,12 +24,14 @@ export interface TableSetup {
 export interface ScoreCategory {
   key: string;
   label: string;
+  maxPerHand?: number;
 }
 
 export interface GameScoring {
   unit?: 'player' | 'team';
   playerCounts?: number[];
   categories?: ScoreCategory[];
+  minimumScore?: number;
   winTarget?: number;
 }
 

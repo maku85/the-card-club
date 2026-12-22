@@ -2268,6 +2268,19 @@ a {
   min-width: 90px;
 }
 
+.score-cell-input[aria-invalid="true"] {
+  border-color: var(--red);
+}
+
+.score-cell-error {
+  display: block;
+  color: var(--red);
+  font-family: var(--sans-font);
+  font-size: 13px;
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+}
+
 .score-round-label {
   font-family: var(--mono-font);
   font-size: 12px;

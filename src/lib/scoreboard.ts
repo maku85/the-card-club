@@ -9,7 +9,76 @@ export interface ScoreboardState {
 export const emptyRow = (size: number): string[] => Array(size).fill('');
 
 export function hasActiveScoreboardDraft(rows: string[][], numPlayers: number): boolean {
-  return rows.some((row) => row.slice(0, numPlayers).some((value) => value !== ''));
+  return rows.some((row) => row.slice(0, numPlayers).some((value) => value.trim() !== ''));
+}
+
+interface ScoreDraftRow {
+  values: string[];
+  minimum?: number;
+  maxPerHand?: number;
+}
+
+type ValidatedRound =
+  | { kind: 'empty' }
+  | { kind: 'invalid'; errors: (string | undefined)[][] }
+  | { kind: 'valid'; points: number[] };
+
+function parseIntegerScore(value: string): number | undefined {
+  const text = value.trim();
+  if (!/^[+-]?\d+$/.test(text)) return undefined;
+  const points = Number(text);
+  return Number.isSafeInteger(points) ? points : undefined;
+}
+
+export function validateScoreRound(rows: ScoreDraftRow[], totals: number[]): ValidatedRound {
+  const numPlayers = totals.length;
+  if (
+    !hasActiveScoreboardDraft(
+      rows.map(({ values }) => values),
+      numPlayers,
+    )
+  ) {
+    return { kind: 'empty' };
+  }
+
+  const points = Array<number>(numPlayers).fill(0);
+  const errors = rows.map(({ values, minimum, maxPerHand }) => {
+    const rowErrors: (string | undefined)[] = [];
+    const awarded: number[] = [];
+    let rowTotal = 0;
+    for (let index = 0; index < numPlayers; index++) {
+      const value = values[index]?.trim();
+      if (!value) continue;
+
+      const score = parseIntegerScore(value);
+      if (score === undefined) {
+        rowErrors[index] = 'Usa un numero intero.';
+      } else if (maxPerHand === 1 && (score < 0 || score > 1)) {
+        rowErrors[index] = 'Usa 0 o 1.';
+      } else if (minimum !== undefined && score < minimum) {
+        rowErrors[index] = `Usa un valore da ${minimum} in su.`;
+      } else if (
+        !Number.isSafeInteger(points[index] + score) ||
+        !Number.isSafeInteger(points[index] + score + totals[index])
+      ) {
+        rowErrors[index] = 'Il totale è fuori intervallo.';
+      } else {
+        points[index] += score;
+        rowTotal += score;
+        if (score > 0) awarded.push(index);
+      }
+    }
+
+    if (maxPerHand !== undefined && rowTotal > maxPerHand) {
+      for (const index of awarded) {
+        rowErrors[index] = 'Assegna il punto a uno solo.';
+      }
+    }
+    return rowErrors;
+  });
+  return errors.some((row) => row.some(Boolean))
+    ? { kind: 'invalid', errors }
+    : { kind: 'valid', points };
 }
 
 const genericPlayerCounts = [2, 3, 4];
@@ -134,7 +203,12 @@ export function migrateTeamScoreboard(
       const entries = group.map((player) => row[player]).filter((value) => value !== '');
       if (entries.length === 1) merged[index] = entries[0];
       if (entries.length > 1) {
-        merged[index] = String(entries.reduce((sum, value) => sum + (parseInt(value, 10) || 0), 0));
+        const values = entries.map(parseIntegerScore);
+        const sum = values.reduce<number>((total, value) => total + (value ?? 0), 0);
+        merged[index] =
+          values.includes(undefined) || !Number.isSafeInteger(sum)
+            ? entries.join(' + ')
+            : String(sum);
       }
     });
     return merged;
