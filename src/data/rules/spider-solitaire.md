@@ -1,35 +1,47 @@
 ---
 id: spider-solitaire
 title: Spider Solitaire
-setup: Due mazzi francesi mescolati insieme (104 carte). Dieci pile di tableau da cinque carte ciascuna.
-object: Ricomporre tutti e otto i semi in sequenza dall'Asso al Re, e toglierli dal gioco uno per uno.
-variants: Versioni più semplici si giocano con un solo seme o due semi invece di quattro, per ridurre la difficoltà.
+setup: "Due mazzi francesi completi, senza jolly (104 carte). Distribuire 54 carte in dieci pile: sei nelle prime quattro, cinque nelle altre sei, con solo la carta in cima scoperta. Le 50 carte restanti formano la riserva, sufficiente per cinque righe da dieci."
+object: Completare e rimuovere tutte e otto le sequenze dello stesso seme, dal Re all'Asso.
+variants: Questa scheda descrive Spider classico a quattro semi. Le versioni a uno o due semi usano la stessa disposizione e riserva, ma riducono i semi da ordinare.
 ---
 
 ### Il mazzo
 
-Si gioca in solitario con **due mazzi francesi** mescolati insieme, per un totale di 104 carte.
+Si gioca da soli con due mazzi francesi completi, senza jolly: 104 carte in tutto, otto sequenze per seme da ricomporre.
 
 ### Preparazione
 
-Si dispongono dieci pile di tableau, cinque carte ciascuna: le prime quattro carte di ogni pila restano coperte, solo l'ultima si scopre. Le carte restanti formano la riserva, tenuta coperta da parte.
+Distribuisci le carte in dieci pile. Metti sei carte nelle prime quattro pile e cinque in ciascuna delle altre sei. Le carte sotto quella in cima restano coperte; scopri soltanto la carta superiore di ogni pila. Così 54 carte sono sul tavolo e le altre 50 formano la riserva coperta.
 
 ### Svolgimento
 
-Si può spostare la carta scoperta in cima a una pila su un'altra pila, appoggiandola su una carta di valore immediatamente superiore, indipendentemente dal seme.
+Puoi spostare una carta scoperta su una carta di rango immediatamente superiore, indipendentemente dal seme: per esempio, un 7 di Coppe può andare su un 8 di Picche.
 
-Si può spostare anche un gruppo di più carte insieme, purché siano già in sequenza decrescente dello stesso seme: da una pila con, ad esempio, 7-6-5-4 dello stesso seme scoperti, si possono spostare in blocco due, tre o tutte e quattro le carte.
+Puoi spostare più carte insieme solo quando formano una sequenza continua in ordine decrescente e dello stesso seme. Una sequenza mista può essere costruita sul tavolo, ma non può essere trasferita in blocco.
 
-Quando uno spostamento scopre una carta coperta, quella carta diventa giocabile. Una pila svuotata completamente può ospitare qualsiasi carta, ma solo un Re può essere spostato in una pila vuota.
+Quando liberi una carta coperta, girala. Una pila vuota può ricevere qualsiasi carta scoperta o sequenza dello stesso seme spostabile; non è riservata ai Re.
 
-### Le sequenze
+### Sequenze complete
 
-Quando una pila contiene tredici carte dello stesso seme in sequenza completa, dal Re fino all'Asso, la sequenza si ritira dal tavolo e si mette da parte, fuori dal gioco.
+Una sequenza completa contiene tredici carte dello stesso seme, dal Re all'Asso. Quando ne completi una, puoi rimuoverla dal tavolo e metterla da parte. La partita è vinta quando sono state rimosse tutte e otto le sequenze.
 
-### Il rifornimento
+### Rifornimento
 
-Quando non restano più mosse utili, si può pescare dalla riserva una nuova riga di dieci carte, una per ogni pila, tutte scoperte — ma solo dopo aver riempito eventuali pile rimaste vuote. L'ultima distribuzione della riserva conta solo quattro carte, sulle prime quattro pile.
+Puoi distribuire una nuova riga dalla riserva quando vuoi, purché tutte e dieci le pile abbiano almeno una carta. Scopri dieci carte e mettine una sopra ciascuna pila. Di solito si ricorre al rifornimento quando non restano mosse utili.
+
+La riserva contiene 50 carte: consente cinque rifornimenti completi da dieci carte. Non c'è una distribuzione finale da quattro carte.
+
+### Esempi
+
+- Un 7 di un seme può essere appoggiato su un 8 di un altro seme.
+- La sequenza 7-6-5 di Coppe può essere spostata insieme su qualsiasi 8. Il gruppo 7 di Coppe, 6 di Picche non può essere trasferito insieme.
+- In una pila vuota puoi mettere un 7 scoperto oppure una sequenza discendente dello stesso seme; non serve che inizi con un Re.
 
 ### Fine partita
 
-Si vince completando e rimuovendo tutti e otto i semi. Se la riserva si esaurisce prima che le sequenze siano complete, la partita è persa.
+Vinci quando tutte e otto le sequenze dal Re all'Asso sono state rimosse. Se la riserva è finita e non puoi più completare le sequenze, la partita è persa.
+
+### Variante e fonti
+
+Queste regole seguono la versione classica a quattro semi descritta da [Semicolon Software, *Rules for Spider*](https://www.semicolon.com/Solitaire/Rules/Spider.html). Per la distribuzione 54/50 e la riserva in cinque righe, vedi anche [Spider Palace, *How to Play Spider Solitaire*](https://www.spider-palace.com/how-to-play-spider/).

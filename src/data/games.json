@@ -562,7 +562,7 @@
     "tagline": "Il matrimonio regale della Briscola. Un capolavoro di coppie in cui i matrimoni cambiano briscola all'improvviso, tra Mariannine e Mariannoni.",
     "category": "Accuse",
     "partnerships": true,
-    "related": ["scopa", "asso-piglia-tutto", "scala40"],
+    "related": ["scopa", "asso-piglia-tutto", "scala-40"],
     "tableSetup": {
       "hand": 5,
       "table": 0,
@@ -668,7 +668,7 @@
       "hand": 3,
       "table": 4,
       "deck": true,
-      "note": "3 in mano · 4 sul tavolo · mazzo da 40"
+      "note": "Scopa individuale per 2–3 giocatori · 3 in mano · 4 sul tavolo · mazzo da 40"
     },
     "scoring": {
       "categories": [
@@ -771,7 +771,7 @@
       "table": 10,
       "deck": true,
       "piles": true,
-      "note": "10 pile da 5 carte (4 coperte + 1 scoperta) · doppio mazzo da 104 carte · fino a 5 rifornimenti"
+      "note": "4 pile da 6 + 6 pile da 5 (una scoperta) · riserva da 50 carte · 5 rifornimenti da dieci"
     }
   },
   {
