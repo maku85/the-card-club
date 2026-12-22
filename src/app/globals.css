@@ -2268,6 +2268,14 @@ a {
   min-width: 90px;
 }
 
+.score-history-actions {
+  text-align: left;
+}
+
+.score-history-actions .chip {
+  margin: 0 6px 6px 0;
+}
+
 .score-cell-input[aria-invalid="true"] {
   border-color: var(--red);
 }

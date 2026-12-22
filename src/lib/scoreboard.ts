@@ -1,9 +1,27 @@
+export type RoundCategories = Record<string, string[]>;
+
 export interface ScoreboardState {
   numPlayers: number;
   playerNames: string[];
   scores: number[][];
+  roundCategories?: (RoundCategories | null)[];
   currentRound: string[];
   currentCategoryRound: Record<string, string[]>;
+}
+
+export function getScoreboardTotals(
+  scores: number[][],
+  numPlayers: number,
+  excludedRound?: number,
+): number[] {
+  const totals = Array<number>(numPlayers).fill(0);
+  scores.forEach((round, index) => {
+    if (index === excludedRound) return;
+    for (let column = 0; column < numPlayers; column++) {
+      totals[column] += round[column] ?? 0;
+    }
+  });
+  return totals;
 }
 
 export const emptyRow = (size: number): string[] => Array(size).fill('');
@@ -126,11 +144,17 @@ export function parseScoreboard(
     saved.scores.every(
       (r) => Array.isArray(r) && r.length === numPlayers && r.every(Number.isFinite),
     );
+  const scores = validScores ? (saved.scores as number[][]) : [];
+  const savedDetails = saved.roundCategories;
+  const roundCategories = Array.isArray(savedDetails)
+    ? scores.map((round, index) => restoreRoundCategories(savedDetails[index], categoryKeys, round))
+    : undefined;
 
   return {
     numPlayers,
     playerNames: resizeTextRow(saved.playerNames, numPlayers),
-    scores: validScores ? (saved.scores as number[][]) : [],
+    scores,
+    ...(roundCategories && { roundCategories }),
     currentRound: resizeTextRow(saved.currentRound, numPlayers),
     currentCategoryRound: Object.fromEntries(
       categoryKeys.map((key) => {
@@ -138,6 +162,26 @@ export function parseScoreboard(
       }),
     ),
   };
+}
+
+function restoreRoundCategories(
+  detail: RoundCategories | null | undefined,
+  categoryKeys: string[],
+  scores: number[],
+): RoundCategories | null {
+  if (!detail || categoryKeys.length === 0 || Object.keys(detail).length !== categoryKeys.length) {
+    return null;
+  }
+  const rows = categoryKeys.map((key) => detail[key]);
+  if (rows.some((row) => !Array.isArray(row) || row.length !== scores.length)) return null;
+  if (rows.some((row) => row.some((value) => typeof value !== 'string'))) return null;
+  const result = validateScoreRound(
+    rows.map((values) => ({ values })),
+    scores.map(() => 0),
+  );
+  return result.kind === 'valid' && scores.every((score, index) => result.points[index] === score)
+    ? detail
+    : null;
 }
 
 // One saved game per rules page, plus one for the generic scoreboard on the home page.

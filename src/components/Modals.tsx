@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import type React from 'react';
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { Fragment, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { DECK_TO_TAB } from '@/lib/decks';
 import { complexityDots, fmtDuration } from '@/lib/format';
 import {
@@ -10,10 +10,12 @@ import {
   getLegacyTeamGroups,
   getScoreboardOutcome,
   getScoreboardPlayerCounts,
+  getScoreboardTotals,
   hasActiveScoreboardDraft,
   loadLegacyTeamScoreboard,
   loadScoreboard,
   migrateTeamScoreboard,
+  type RoundCategories,
   resizeTextRow,
   type ScoreboardState,
   saveScoreboard,
@@ -616,41 +618,73 @@ function Scoreboard({
   const initial = migrated ?? saved;
   const [numPlayers, setNumPlayers] = useState(initial.numPlayers);
   const [playerNames, setPlayerNames] = useState(initial.playerNames);
-  const [scores, setScores] = useState(initial.scores);
+  const [rounds, setRounds] = useState(() =>
+    initial.scores.map((points, index) => ({
+      id: index,
+      points,
+      categories: initial.roundCategories?.[index] ?? null,
+    })),
+  );
   const [currentRound, setCurrentRound] = useState(initial.currentRound);
   const [currentCategoryRound, setCurrentCategoryRound] = useState(initial.currentCategoryRound);
+  const [editing, setEditing] = useState<{
+    index: number;
+    points: string[];
+    categories: RoundCategories | null;
+  } | null>(null);
   const [showErrors, setShowErrors] = useState(false);
+  const nextRoundId = useRef(initial.scores.length);
+  const editorHeading = useRef<HTMLHeadingElement>(null);
+  const editButton = useRef<HTMLButtonElement>(null);
+  const editingIndex = editing?.index;
+  const scores = useMemo(() => rounds.map((round) => round.points), [rounds]);
 
   useEffect(() => {
     saveScoreboard(game?.id, {
       numPlayers,
       playerNames,
       scores,
+      roundCategories: categories ? rounds.map((round) => round.categories) : undefined,
       currentRound,
       currentCategoryRound,
     });
-  }, [game?.id, numPlayers, playerNames, scores, currentRound, currentCategoryRound]);
+  }, [
+    game?.id,
+    categories,
+    numPlayers,
+    playerNames,
+    scores,
+    rounds,
+    currentRound,
+    currentCategoryRound,
+  ]);
 
-  const totals = useMemo(() => {
-    const t = Array(numPlayers).fill(0);
-    scores.forEach((round) => {
-      round.forEach((s, i) => {
-        if (i < numPlayers) t[i] += s;
-      });
-    });
-    return t;
-  }, [scores, numPlayers]);
+  useEffect(() => {
+    if (editingIndex !== undefined) editorHeading.current?.focus();
+    else if (editButton.current) {
+      editButton.current.focus();
+      editButton.current = null;
+    }
+  }, [editingIndex]);
+
+  const totals = getScoreboardTotals(scores, numPlayers);
+  const baseTotals = editing ? getScoreboardTotals(scores, numPlayers, editing.index) : totals;
 
   const outcome = getScoreboardOutcome(totals, winTarget);
-  const draftRows = categories
-    ? categories.map(({ key, maxPerHand }) => ({
-        values: currentCategoryRound[key],
+  const formCategories = editing && !editing.categories ? undefined : categories;
+  const categoryValues = editing?.categories ?? currentCategoryRound;
+  const pointValues = editing?.points ?? currentRound;
+  const minimumScore = categories ? 0 : game?.scoring?.minimumScore;
+  const draftRows = formCategories
+    ? formCategories.map(({ key, maxPerHand }) => ({
+        values: categoryValues[key],
         minimum: 0,
         maxPerHand,
       }))
-    : [{ values: currentRound, minimum: game?.scoring?.minimumScore }];
-  const validation = showErrors ? validateScoreRound(draftRows, totals) : null;
+    : [{ values: pointValues, minimum: minimumScore }];
+  const validation = showErrors ? validateScoreRound(draftRows, baseTotals) : null;
   const errors = validation?.kind === 'invalid' ? validation.errors : null;
+  const roundName = categories ? 'mano' : 'turno';
 
   const defaultLabel = (i: number) => (teamMode ? `Squadra ${i + 1}` : `G${i + 1}`);
   const playerLabel = (i: number) => playerNames[i]?.trim() || defaultLabel(i);
@@ -670,26 +704,72 @@ function Scoreboard({
       return;
     setNumPlayers(count);
     setPlayerNames(resizeTextRow(playerNames, count));
-    setScores([]);
+    setRounds([]);
     setCurrentRound(emptyRow(count));
     setCurrentCategoryRound(emptyCategoryRound(count));
     setShowErrors(false);
   };
 
-  const addRound = () => {
-    const result = validateScoreRound(draftRows, totals);
-    setShowErrors(result.kind === 'invalid');
+  const updateCategory = (key: string, index: number, value: string) => {
+    const row = [...categoryValues[key]];
+    row[index] = value;
+    const next = { ...categoryValues, [key]: row };
+    if (editing) setEditing({ ...editing, categories: next });
+    else setCurrentCategoryRound(next);
+  };
+
+  const updatePoints = (index: number, value: string) => {
+    const next = [...pointValues];
+    next[index] = value;
+    if (editing) setEditing({ ...editing, points: next });
+    else setCurrentRound(next);
+  };
+
+  const endEdit = () => {
+    setEditing(null);
+    setShowErrors(false);
+  };
+
+  const submitRound = () => {
+    const result = validateScoreRound(draftRows, baseTotals);
+    setShowErrors(result.kind === 'invalid' || (editing !== null && result.kind === 'empty'));
     if (result.kind !== 'valid') return;
+    const round = { points: result.points, categories: formCategories ? categoryValues : null };
+    if (editing) {
+      setRounds((previous) =>
+        previous.map((entry, index) => (index === editing.index ? { ...entry, ...round } : entry)),
+      );
+      endEdit();
+      return;
+    }
     if (categories) {
       setCurrentCategoryRound(emptyCategoryRound(numPlayers));
     } else {
       setCurrentRound(emptyRow(numPlayers));
     }
-    setScores([...scores, result.points]);
+    const newRound = { id: nextRoundId.current++, ...round };
+    setRounds((previous) => [...previous, newRound]);
+  };
+
+  const startEdit = (index: number, button: HTMLButtonElement) => {
+    const round = rounds[index];
+    editButton.current = button;
+    setEditing({ index, points: round.points.map(String), categories: round.categories });
+    setShowErrors(false);
+  };
+
+  const removeRound = (index: number) => {
+    if (
+      window.confirm(
+        `Vuoi eliminare ${roundName === 'mano' ? 'la mano' : 'il turno'} ${index + 1}?`,
+      )
+    ) {
+      setRounds((previous) => previous.filter((_, position) => position !== index));
+    }
   };
 
   const reset = () => {
-    if (window.confirm('Vuoi azzerare i punti?')) setScores([]);
+    if (window.confirm('Vuoi azzerare i punti?')) setRounds([]);
   };
 
   return (
@@ -709,6 +789,7 @@ function Scoreboard({
               <button
                 key={n}
                 type="button"
+                disabled={editing !== null}
                 aria-pressed={numPlayers === n}
                 className={`mazzi-tab ${numPlayers === n ? 'is-active' : ''}`}
                 onClick={() => changePlayerCount(n)}
@@ -734,9 +815,10 @@ function Scoreboard({
         </div>
         <div role="alert">
           {errors && (
-            <p className="score-cell-error">
-              Correggi i punteggi indicati prima di aggiungere il turno.
-            </p>
+            <p className="score-cell-error">Correggi i punteggi indicati prima di salvare.</p>
+          )}
+          {editing && validation?.kind === 'empty' && (
+            <p className="score-cell-error">Inserisci almeno un punteggio, anche zero.</p>
           )}
         </div>
 
@@ -747,7 +829,7 @@ function Scoreboard({
         >
           <thead>
             <tr>
-              {categories && <th style={{ width: '90px' }} />}
+              <th style={{ width: '90px' }} />
               {Array.from({ length: numPlayers }).map((_, i) => (
                 <th key={i} style={{ textAlign: 'center' }}>
                   <input
@@ -767,35 +849,86 @@ function Scoreboard({
             </tr>
           </thead>
           <tbody>
-            {scores.map((round, rIndex) => (
-              <tr key={rIndex}>
-                {categories && <td className="score-round-label">Mano {rIndex + 1}</td>}
-                {round.map((s, i) => (
-                  <td key={i}>{s}</td>
-                ))}
-              </tr>
+            {rounds.map((round, index) => (
+              <Fragment key={round.id}>
+                <tr>
+                  <th scope="row" className="score-round-label">
+                    {roundName} {index + 1}
+                  </th>
+                  {round.points.map((points, column) => (
+                    <td key={column}>{points}</td>
+                  ))}
+                </tr>
+                <tr>
+                  <td colSpan={numPlayers + 1} className="score-history-actions">
+                    <button
+                      type="button"
+                      className="chip"
+                      aria-label={`Modifica ${roundName} ${index + 1}`}
+                      disabled={editing !== null}
+                      onClick={(event) => startEdit(index, event.currentTarget)}
+                    >
+                      Modifica
+                    </button>
+                    <button
+                      type="button"
+                      className="chip"
+                      aria-label={`Elimina ${roundName} ${index + 1}`}
+                      disabled={editing !== null}
+                      onClick={() => removeRound(index)}
+                    >
+                      Elimina
+                    </button>
+                    {round.categories && categories && (
+                      <details>
+                        <summary>
+                          Dettaglio {roundName} {index + 1}
+                        </summary>
+                        <ul>
+                          {categories.map(({ key, label }) => (
+                            <li key={key}>
+                              {label} ·{' '}
+                              {round.categories?.[key]
+                                .map(
+                                  (value, column) =>
+                                    `${playerLabel(column)} ${value.trim() || '0'}`,
+                                )
+                                .join(', ')}
+                            </li>
+                          ))}
+                        </ul>
+                      </details>
+                    )}
+                  </td>
+                </tr>
+              </Fragment>
             ))}
 
-            {categories ? (
-              categories.map((cat, rowIndex) => (
+            {editing && (
+              <tr>
+                <td colSpan={numPlayers + 1}>
+                  <h3 ref={editorHeading} tabIndex={-1}>
+                    Modifica {roundName} {editing.index + 1}
+                  </h3>
+                  {categories && !formCategories && (
+                    <p>Di questa mano sono disponibili solo i totali.</p>
+                  )}
+                </td>
+              </tr>
+            )}
+            {formCategories ? (
+              formCategories.map((cat, rowIndex) => (
                 <tr key={cat.key}>
                   <td className="score-round-label">{cat.label}</td>
                   {Array.from({ length: numPlayers }).map((_, i) => (
                     <td key={i}>
                       <ScoreInput
                         label={`${cat.label}, ${playerLabel(i)}`}
-                        value={currentCategoryRound[cat.key]?.[i] ?? ''}
+                        value={categoryValues[cat.key][i]}
                         error={errors?.[rowIndex]?.[i]}
                         nonnegative
-                        onChange={(value) => {
-                          const next = {
-                            ...currentCategoryRound,
-                            [cat.key]: [...currentCategoryRound[cat.key]],
-                          };
-                          next[cat.key][i] = value;
-                          setCurrentCategoryRound(next);
-                        }}
-                        onSubmit={addRound}
+                        onChange={(value) => updateCategory(cat.key, i, value)}
+                        onSubmit={submitRound}
                       />
                     </td>
                   ))}
@@ -803,19 +936,16 @@ function Scoreboard({
               ))
             ) : (
               <tr>
+                <td className="score-round-label">Punti</td>
                 {Array.from({ length: numPlayers }).map((_, i) => (
                   <td key={i}>
                     <ScoreInput
                       label={`Punti ${playerLabel(i)}`}
-                      value={currentRound[i]}
+                      value={pointValues[i]}
                       error={errors?.[0]?.[i]}
-                      nonnegative={(game?.scoring?.minimumScore ?? -1) >= 0}
-                      onChange={(value) => {
-                        const newRound = [...currentRound];
-                        newRound[i] = value;
-                        setCurrentRound(newRound);
-                      }}
-                      onSubmit={addRound}
+                      nonnegative={(minimumScore ?? -1) >= 0}
+                      onChange={(value) => updatePoints(i, value)}
+                      onSubmit={submitRound}
                     />
                   </td>
                 ))}
@@ -823,9 +953,9 @@ function Scoreboard({
             )}
 
             <tr style={{ fontWeight: '600', fontSize: '1.25em' }}>
-              {categories && (
-                <td style={{ paddingTop: '16px', borderTop: '2px solid var(--ink)' }} />
-              )}
+              <th scope="row" className="score-round-label">
+                Totale
+              </th>
               {totals.map((t, i) => (
                 <td
                   key={i}
@@ -842,16 +972,16 @@ function Scoreboard({
         </table>
 
         <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '32px' }}>
-          <button type="button" className="chip" onClick={reset}>
-            Azzera
+          <button type="button" className="chip" onClick={editing ? endEdit : reset}>
+            {editing ? 'Annulla modifica' : 'Azzera'}
           </button>
           <button
             type="button"
             className="chip"
             style={{ background: 'var(--ink)', color: 'var(--bg)', borderColor: 'var(--ink)' }}
-            onClick={addRound}
+            onClick={submitRound}
           >
-            + Aggiungi {categories ? 'Mano' : 'Turno'}
+            {editing ? 'Salva modifica' : `+ Aggiungi ${categories ? 'Mano' : 'Turno'}`}
           </button>
         </div>
       </section>

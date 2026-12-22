@@ -5,6 +5,7 @@ import {
   getLegacyTeamGroups,
   getScoreboardOutcome,
   getScoreboardPlayerCounts,
+  getScoreboardTotals,
   hasActiveScoreboardDraft,
   loadLegacyTeamScoreboard,
   loadScoreboard,
@@ -125,6 +126,51 @@ test('a saved game survives the round trip', () => {
     currentCategoryRound: { carte: ['1', '', ''] },
   };
   assert.deepEqual(parseScoreboard(JSON.stringify(state), ['carte'], [2, 3, 4]), state);
+});
+
+test('new category details survive reload alongside hands saved with totals only', () => {
+  const keys = ['carte', 'scope'];
+  const stored = JSON.stringify({
+    numPlayers: 2,
+    scores: [
+      [2, 1],
+      [1, 3],
+      [4, 0],
+    ],
+    roundCategories: [
+      null,
+      { carte: ['1', ''], scope: ['0', '3'] },
+      { carte: ['1', ''], scope: ['2', ''] },
+    ],
+  });
+  const restored = parseScoreboard(stored, keys, [2]);
+  assert.deepEqual(restored.scores, [
+    [2, 1],
+    [1, 3],
+    [4, 0],
+  ]);
+  assert.deepEqual(restored.roundCategories, [null, { carte: ['1', ''], scope: ['0', '3'] }, null]);
+  assert.deepEqual(parseScoreboard(stored, ['scope'], [2]).roundCategories, [null, null, null]);
+});
+
+test('correcting the decisive hand removes the winner without adding the old points twice', () => {
+  const scores = [
+    [7, 5],
+    [4, 2],
+  ];
+  assert.deepEqual(getScoreboardOutcome(getScoreboardTotals(scores, 2), 11), {
+    kind: 'winner',
+    index: 0,
+  });
+  const remaining = getScoreboardTotals(scores, 2, 1);
+  const replacement = validateScoreRound([{ values: ['3', '2'] }], remaining);
+  assert.deepEqual(replacement, { kind: 'valid', points: [3, 2] });
+  assert.deepEqual(
+    getScoreboardOutcome(getScoreboardTotals([scores[0], replacement.points], 2), 11),
+    {
+      kind: 'in-progress',
+    },
+  );
 });
 
 test('missing or corrupt data falls back to an empty game', () => {
