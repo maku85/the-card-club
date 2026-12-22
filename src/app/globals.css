@@ -693,6 +693,26 @@ a {
   margin-bottom: 24px;
 }
 
+.rules-share-feedback {
+  flex-basis: 100%;
+  min-width: 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.rules-share-url {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  margin-top: 6px;
+  padding: 8px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--mono-font);
+}
+
 .sheet-page {
   position: relative;
   width: 100%;
