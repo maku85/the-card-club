@@ -1,6 +1,88 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { emptyRow, getScoreboardOutcome, parseScoreboard } from './scoreboard.ts';
+import {
+  emptyRow,
+  getLegacyTeamGroups,
+  getScoreboardOutcome,
+  loadLegacyTeamScoreboard,
+  loadScoreboard,
+  migrateTeamScoreboard,
+  parseScoreboard,
+  saveScoreboard,
+} from './scoreboard.ts';
+
+test('a team scoreboard opens with two columns and keeps the configured target', () => {
+  for (const [game, target] of [
+    ['scopone', 11],
+    ['tressette', 21],
+  ]) {
+    assert.equal(loadScoreboard(game, [], 2, true).numPlayers, 2);
+    assert.deepEqual(getScoreboardOutcome([target - 1, target - 1], target), {
+      kind: 'in-progress',
+    });
+    assert.deepEqual(getScoreboardOutcome([target - 1, target], target), {
+      kind: 'winner',
+      index: 1,
+    });
+  }
+});
+
+test('team conversion sums the chosen columns and preserves the original save', (t) => {
+  const legacy = {
+    numPlayers: 4,
+    playerNames: ['Ada', 'Bo', 'Cy', 'Di'],
+    scores: [
+      [1, 2, 3, 4],
+      [4, 3, 2, 1],
+    ],
+    currentRound: ['1', '', '2', ''],
+    currentCategoryRound: { scope: ['', '', '0', '2'] },
+  };
+  const v1 = 'carte.scoreboard.v1.scopone';
+  const raw = JSON.stringify(legacy);
+  const cache = new Map([[v1, raw]]);
+  const original = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  Object.defineProperty(globalThis, 'localStorage', {
+    configurable: true,
+    value: {
+      getItem: (key) => cache.get(key) ?? null,
+      setItem: (key, value) => cache.set(key, value),
+    },
+  });
+  t.after(() => {
+    if (original) Object.defineProperty(globalThis, 'localStorage', original);
+    else delete globalThis.localStorage;
+  });
+
+  const pending = loadLegacyTeamScoreboard('scopone', ['scope'], 4);
+  assert.deepEqual(pending, legacy);
+  assert.equal(cache.size, 1);
+  assert.deepEqual(loadLegacyTeamScoreboard('scopone', ['scope'], 4), legacy);
+
+  const converted = migrateTeamScoreboard(pending, getLegacyTeamGroups(4, 2));
+  assert.deepEqual(converted, {
+    numPlayers: 2,
+    playerNames: ['Ada / Cy', 'Bo / Di', '', ''],
+    scores: [
+      [4, 6],
+      [6, 4],
+    ],
+    currentRound: ['3', '', '', ''],
+    currentCategoryRound: { scope: ['0', '2', '', ''] },
+  });
+  saveScoreboard('scopone', converted, true);
+  assert.equal(cache.get(v1), raw);
+  assert.equal(loadLegacyTeamScoreboard('scopone', ['scope'], 4), null);
+  assert.deepEqual(loadScoreboard('scopone', ['scope'], 2, true), converted);
+});
+
+test('old two-column scores convert directly and three columns can be grouped', () => {
+  const old = parseScoreboard('{"numPlayers":2,"scores":[[10,12]]}', [], 4);
+  const converted = migrateTeamScoreboard(old, getLegacyTeamGroups(2, 1));
+  assert.deepEqual(converted.scores, [[10, 12]]);
+  assert.deepEqual(converted.playerNames, emptyRow());
+  assert.deepEqual(getLegacyTeamGroups(3, 2), [[0, 2], [1]]);
+});
 
 test('a tie for the lead at or above the target requires another round', () => {
   for (const totals of [

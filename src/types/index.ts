@@ -27,6 +27,7 @@ export interface ScoreCategory {
 }
 
 export interface GameScoring {
+  unit?: 'player' | 'team';
   categories?: ScoreCategory[];
   winTarget?: number;
 }

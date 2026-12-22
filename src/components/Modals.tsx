@@ -5,7 +5,16 @@ import type React from 'react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { DECK_TO_TAB } from '@/lib/decks';
 import { complexityDots, fmtDuration } from '@/lib/format';
-import { emptyRow, getScoreboardOutcome, loadScoreboard, saveScoreboard } from '@/lib/scoreboard';
+import {
+  emptyRow,
+  getLegacyTeamGroups,
+  getScoreboardOutcome,
+  loadLegacyTeamScoreboard,
+  loadScoreboard,
+  migrateTeamScoreboard,
+  type ScoreboardState,
+  saveScoreboard,
+} from '@/lib/scoreboard';
 import type { Game, GlossaryEntry, MazziData } from '@/types';
 import { BastoniIcon, CoppeIcon, DenariIcon, SpadeIcon } from './SuitIcon';
 
@@ -414,14 +423,105 @@ interface ScoreboardModalProps {
 }
 
 export function ScoreboardModal({ open, onClose, game }: ScoreboardModalProps) {
+  const [legacy] = useState(() =>
+    game?.scoring?.unit === 'team'
+      ? loadLegacyTeamScoreboard(
+          game.id,
+          game.scoring.categories?.map((category) => category.key) ?? [],
+          game.players[0],
+        )
+      : null,
+  );
+  const [partner, setPartner] = useState<number | null>(null);
+  const [migrated, setMigrated] = useState<ScoreboardState>();
+
+  if (legacy && !migrated) {
+    const label = (index: number) => legacy.playerNames[index].trim() || `G${index + 1}`;
+    const groups =
+      legacy.numPlayers === 2 || partner !== null
+        ? getLegacyTeamGroups(legacy.numPlayers, partner ?? 1)
+        : null;
+    return (
+      <Modal open={open} onClose={onClose} size="md" label="Converti partita salvata">
+        <header className="sheet-head">
+          <div className="sheet-deck">{game?.name}</div>
+          <h2 className="sheet-title">Converti partita salvata</h2>
+        </header>
+        <section className="sheet-body">
+          <p>
+            Il segnapunti ora ha due squadre. I punti e le bozze delle colonne abbinate verranno
+            sommati. La partita originale resta salvata nel browser.
+          </p>
+          {legacy.numPlayers > 2 && (
+            <label>
+              Compagno di {label(0)}{' '}
+              <select
+                value={partner ?? ''}
+                onChange={(event) =>
+                  setPartner(event.target.value === '' ? null : Number(event.target.value))
+                }
+              >
+                <option value="">Scegli un giocatore</option>
+                {Array.from({ length: legacy.numPlayers - 1 }, (_, index) => (
+                  <option key={index + 1} value={index + 1}>
+                    Colonna {index + 2} · {label(index + 1)}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+          {groups && (
+            <ul>
+              {groups.map((group, index) => (
+                <li key={index}>
+                  Squadra {index + 1} · {group.map(label).join(' e ')}
+                </li>
+              ))}
+            </ul>
+          )}
+          <div className="mazzi-tabs">
+            <button type="button" className="chip" onClick={onClose}>
+              Annulla
+            </button>
+            <button
+              type="button"
+              className="chip"
+              disabled={!groups}
+              onClick={() => groups && setMigrated(migrateTeamScoreboard(legacy, groups))}
+            >
+              Converti partita
+            </button>
+          </div>
+        </section>
+      </Modal>
+    );
+  }
+
+  return <Scoreboard open={open} onClose={onClose} game={game} migrated={migrated} />;
+}
+
+function Scoreboard({
+  open,
+  onClose,
+  game,
+  migrated,
+}: ScoreboardModalProps & { migrated?: ScoreboardState }) {
   const categories = game?.scoring?.categories;
   const winTarget = game?.scoring?.winTarget;
+  const teamMode = game?.scoring?.unit === 'team';
 
   const fixedPlayerCount =
     game && game.players[0] === game.players[1] ? Math.min(4, Math.max(2, game.players[0])) : null;
   // Only mounted after a click, so reading localStorage here cannot cause a hydration mismatch.
-  const [saved] = useState(() =>
-    loadScoreboard(game?.id, categories?.map((c) => c.key) ?? [], fixedPlayerCount ?? 2),
+  const [saved] = useState(
+    () =>
+      migrated ??
+      loadScoreboard(
+        game?.id,
+        categories?.map((c) => c.key) ?? [],
+        teamMode ? 2 : (fixedPlayerCount ?? 2),
+        teamMode,
+      ),
   );
   const [numPlayers, setNumPlayers] = useState(saved.numPlayers);
   const [playerNames, setPlayerNames] = useState(saved.playerNames);
@@ -430,14 +530,12 @@ export function ScoreboardModal({ open, onClose, game }: ScoreboardModalProps) {
   const [currentCategoryRound, setCurrentCategoryRound] = useState(saved.currentCategoryRound);
 
   useEffect(() => {
-    saveScoreboard(game?.id, {
-      numPlayers,
-      playerNames,
-      scores,
-      currentRound,
-      currentCategoryRound,
-    });
-  }, [game?.id, numPlayers, playerNames, scores, currentRound, currentCategoryRound]);
+    saveScoreboard(
+      game?.id,
+      { numPlayers, playerNames, scores, currentRound, currentCategoryRound },
+      teamMode,
+    );
+  }, [game?.id, numPlayers, playerNames, scores, currentRound, currentCategoryRound, teamMode]);
 
   const totals = useMemo(() => {
     const t = Array(numPlayers).fill(0);
@@ -451,7 +549,8 @@ export function ScoreboardModal({ open, onClose, game }: ScoreboardModalProps) {
 
   const outcome = getScoreboardOutcome(totals, winTarget);
 
-  const playerLabel = (i: number) => playerNames[i]?.trim() || `G${i + 1}`;
+  const defaultLabel = (i: number) => (teamMode ? `Squadra ${i + 1}` : `G${i + 1}`);
+  const playerLabel = (i: number) => playerNames[i]?.trim() || defaultLabel(i);
 
   const addRound = () => {
     let newRound: number[];
@@ -484,27 +583,31 @@ export function ScoreboardModal({ open, onClose, game }: ScoreboardModalProps) {
       <header className="sheet-head">
         <div className="sheet-deck">{game ? game.name : 'Strumenti'}</div>
         <h2 className="sheet-title">Segnapunti</h2>
-        <div className="mazzi-tabs">
-          {[2, 3, 4].map((n) => (
-            <button
-              key={n}
-              type="button"
-              aria-pressed={numPlayers === n}
-              className={`mazzi-tab ${numPlayers === n ? 'is-active' : ''}`}
-              onClick={() => {
-                if (
-                  scores.length > 0 &&
-                  !window.confirm('Cambiare giocatori azzererà i punti. Continuare?')
-                )
-                  return;
-                setNumPlayers(n);
-                setScores([]);
-              }}
-            >
-              {n} Giocatori
-            </button>
-          ))}
-        </div>
+        {teamMode ? (
+          <p className="sheet-tagline">4 giocatori in 2 coppie · Traguardo {winTarget} punti</p>
+        ) : (
+          <div className="mazzi-tabs">
+            {[2, 3, 4].map((n) => (
+              <button
+                key={n}
+                type="button"
+                aria-pressed={numPlayers === n}
+                className={`mazzi-tab ${numPlayers === n ? 'is-active' : ''}`}
+                onClick={() => {
+                  if (
+                    scores.length > 0 &&
+                    !window.confirm('Cambiare giocatori azzererà i punti. Continuare?')
+                  )
+                    return;
+                  setNumPlayers(n);
+                  setScores([]);
+                }}
+              >
+                {n} Giocatori
+              </button>
+            ))}
+          </div>
+        )}
       </header>
 
       <section className="sheet-body">
@@ -529,8 +632,8 @@ export function ScoreboardModal({ open, onClose, game }: ScoreboardModalProps) {
                     type="text"
                     className="score-name-input"
                     value={playerNames[i]}
-                    placeholder={`G${i + 1}`}
-                    aria-label={`Nome giocatore ${i + 1}`}
+                    placeholder={defaultLabel(i)}
+                    aria-label={`Nome ${teamMode ? 'squadra' : 'giocatore'} ${i + 1}`}
                     onChange={(e) => {
                       const next = [...playerNames];
                       next[i] = e.target.value;
@@ -560,7 +663,7 @@ export function ScoreboardModal({ open, onClose, game }: ScoreboardModalProps) {
                       <input
                         type="number"
                         className="score-cell-input"
-                        aria-label={`${cat.label}, ${playerNames[i] || `G${i + 1}`}`}
+                        aria-label={`${cat.label}, ${playerLabel(i)}`}
                         value={currentCategoryRound[cat.key]?.[i] ?? ''}
                         onChange={(e) => {
                           const next = {
@@ -585,7 +688,7 @@ export function ScoreboardModal({ open, onClose, game }: ScoreboardModalProps) {
                     <input
                       type="number"
                       className="score-cell-input"
-                      aria-label={`Punti ${playerNames[i] || `G${i + 1}`}`}
+                      aria-label={`Punti ${playerLabel(i)}`}
                       value={currentRound[i]}
                       onChange={(e) => {
                         const newRound = [...currentRound];

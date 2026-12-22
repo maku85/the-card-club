@@ -673,6 +673,7 @@
         { "key": "primiera", "label": "Primiera" },
         { "key": "scope", "label": "Scope" }
       ],
+      "unit": "player",
       "winTarget": 11
     }
   },
@@ -703,6 +704,7 @@
         { "key": "primiera", "label": "Primiera" },
         { "key": "scope", "label": "Scope" }
       ],
+      "unit": "team",
       "winTarget": 11
     }
   },
@@ -776,6 +778,7 @@
       "note": "10 in mano · nessuna scoperta · senza briscola"
     },
     "scoring": {
+      "unit": "team",
       "winTarget": 21
     }
   },

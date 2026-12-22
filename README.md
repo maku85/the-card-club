@@ -60,6 +60,7 @@ Non c'è un backend. Tutto resta nel `localStorage` dell'utente:
 
 - `carte.favorites.v1`: preferiti
 - `carte.scoreboard.v1.<id>`: partita in corso per gioco (`generic` per il segnapunti della home)
+- `carte.scoreboard.v2.<id>`: partita a squadre di Scopone o Tressette. La conversione chiede di confermare le squadre e conserva il salvataggio precedente nella chiave v1.
 
 ## Deploy
 
