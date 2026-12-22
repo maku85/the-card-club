@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import type React from 'react';
+import { DECK_TO_TAB } from '@/lib/decks';
 import { complexityDots, fmtDuration, fmtPlayers } from '@/lib/format';
 import type { Game } from '@/types';
 
@@ -65,13 +66,17 @@ interface MetaItemProps {
   icon: React.ReactNode;
   value: string;
   label: string;
+  spokenValue?: string;
+  note?: string;
 }
 
-function MetaItem({ icon, value, label }: MetaItemProps) {
+function MetaItem({ icon, value, label, spokenValue, note }: MetaItemProps) {
   return (
     <div title={label}>
       {icon}
-      <span>{value}</span>
+      <span aria-hidden={spokenValue ? true : undefined}>{value}</span>
+      {spokenValue && <span className="sr-only">{spokenValue}</span>}
+      {note && <span className="card-partnership">{note}</span>}
     </div>
   );
 }
@@ -89,6 +94,7 @@ export function GameCard({ game, isFav, onToggleFav, onOpen }: GameCardProps) {
       className={`card ${isFav ? 'is-fav' : ''}`}
       data-category={game.category}
       data-deck={game.deck}
+      data-deck-family={DECK_TO_TAB[game.deck]}
     >
       <Link
         id={`catalog-card-${game.id}`}
@@ -135,6 +141,7 @@ export function GameCard({ game, isFav, onToggleFav, onOpen }: GameCardProps) {
           }
           label="Giocatori"
           value={`${fmtPlayers(game.players)}${game.partnerships ? ' ⇌' : ''}`}
+          note={game.partnerships ? 'a coppie' : undefined}
         />
         <MetaItem
           icon={
@@ -171,8 +178,9 @@ export function GameCard({ game, isFav, onToggleFav, onOpen }: GameCardProps) {
               <path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-2.54Z"></path>
             </svg>
           }
-          label="Difficoltà"
+          label={`Difficoltà ${game.complexity} su 3`}
           value={complexityDots(game.complexity)}
+          spokenValue={`Difficoltà ${game.complexity} su 3`}
         />
       </div>
     </article>

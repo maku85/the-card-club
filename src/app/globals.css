@@ -724,11 +724,20 @@ a {
 
 .card-meta > div {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: 5px;
   flex: 1;
   min-width: 0;
+}
+
+.card-meta .card-partnership {
+  flex-basis: 100%;
+  color: var(--ink-soft);
+  font-size: 9px;
+  letter-spacing: 0;
+  text-align: center;
 }
 
 .card-meta svg {
@@ -1486,15 +1495,19 @@ a {
   pointer-events: none;
 }
 
-.card[data-deck="Napoletane"] {
+.card[data-deck-family="Latini"] {
   --deck-color: oklch(0.62 0.1 55);
 }
 
-.card[data-deck="Francesi"] {
+.card[data-deck-family="Francesi"] {
   --deck-color: oklch(0.48 0.1 220);
 }
 
-.card[data-deck="Speciali"] {
+.card[data-deck-family="Tedeschi"] {
+  --deck-color: oklch(0.48 0.11 155);
+}
+
+.card[data-deck-family="Speciali"] {
   --deck-color: oklch(0.5 0.17 300);
 }
 
