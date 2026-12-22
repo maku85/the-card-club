@@ -14,12 +14,19 @@ export type Deck =
 export type Complexity = 1 | 2 | 3;
 export type GameCategory = 'Pesca' | 'Prese' | 'Rummy' | 'Banco' | 'Solitario' | 'Party';
 
+export type CardFace = 'up' | 'down';
+
 export interface TableSetup {
   hand: number;
-  table: number;
+  handFace?: CardFace;
+  handRows?: number;
+  table?: number;
+  tableLayout?:
+    | { kind: 'grid'; columns: number; face: CardFace }
+    | { kind: 'piles'; cardsPerPile: number[]; topFace: CardFace };
   deck: boolean;
+  deckTopFace?: CardFace;
   briscola?: boolean;
-  piles?: boolean;
   note: string;
 }
 

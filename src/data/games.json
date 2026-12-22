@@ -55,9 +55,8 @@
     "related": ["cricket", "pairs", "spider-solitaire", "klondike"],
     "tableSetup": {
       "hand": 0,
-      "table": 6,
       "deck": true,
-      "piles": true,
+      "tableLayout": { "kind": "piles", "cardsPerPile": [4, 4, 3, 3, 4, 4], "topFace": "up" },
       "note": "6 pile in tableau (22 carte) · 30 carte di riserva"
     }
   },
@@ -302,9 +301,13 @@
     "related": ["briscola-31", "scopa", "marianna"],
     "tableSetup": {
       "hand": 3,
-      "table": 1,
+      "handFace": "up",
+      "handRows": 2,
+      "table": 0,
       "deck": true,
-      "note": "3 in mano (scoperte) · briscola fissa · cima del tallone scoperta · informazione perfetta stile scacchi"
+      "deckTopFace": "up",
+      "briscola": true,
+      "note": "3 carte scoperte per giocatore · briscola fissa sotto il tallone · cima del tallone scoperta"
     }
   },
   {
@@ -544,10 +547,9 @@
     "related": ["spider-solitaire", "autumn-leaves"],
     "tableSetup": {
       "hand": 0,
-      "table": 7,
       "deck": true,
-      "piles": true,
-      "note": "7 pile crescenti da 1 a 7 carte (28 in tutto) · 24 di riserva, pescate a tre a tre"
+      "tableLayout": { "kind": "piles", "cardsPerPile": [1, 2, 3, 4, 5, 6, 7], "topFace": "up" },
+      "note": "7 pile da 1 a 7 carte, solo la cima scoperta · 24 carte coperte di riserva, pescate a tre a tre"
     }
   },
   {
@@ -587,7 +589,8 @@
       "hand": 0,
       "table": 9,
       "deck": true,
-      "note": "9 carte scoperte in griglia 3×3 · due mazzi da 52 come riserva (104 carte)"
+      "tableLayout": { "kind": "grid", "columns": 3, "face": "up" },
+      "note": "9 carte scoperte in griglia 3×3 · 95 carte coperte di riserva"
     }
   },
   {
@@ -768,9 +771,12 @@
     "related": ["autumn-leaves", "pairs", "cricket", "klondike"],
     "tableSetup": {
       "hand": 0,
-      "table": 10,
       "deck": true,
-      "piles": true,
+      "tableLayout": {
+        "kind": "piles",
+        "cardsPerPile": [6, 6, 6, 6, 5, 5, 5, 5, 5, 5],
+        "topFace": "up"
+      },
       "note": "4 pile da 6 + 6 pile da 5 (una scoperta) · riserva da 50 carte · 5 rifornimenti da dieci"
     }
   },

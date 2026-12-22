@@ -4,60 +4,80 @@ import Link from 'next/link';
 import type React from 'react';
 import { DECK_TO_TAB } from '@/lib/decks';
 import { complexityDots, fmtDuration, fmtPlayers } from '@/lib/format';
-import type { Game } from '@/types';
+import type { CardFace, Game } from '@/types';
+
+function MiniCards({
+  count,
+  face,
+  topFace = face,
+}: {
+  count: number;
+  face: CardFace;
+  topFace?: CardFace;
+}) {
+  return Array.from({ length: count }, (_, i) => (
+    <div
+      key={i}
+      className={`mini-card mini-card-${i === count - 1 ? topFace : face}`}
+      style={{ animationDelay: `${0.05 + i * 0.06}s` }}
+    />
+  ));
+}
 
 export function TavoloVirtuale({ game }: { game: Game }) {
   const setup = game.tableSetup;
-  const isTableau = Boolean(setup.piles) && (setup.table || 0) > 0;
+  const layout = setup.tableLayout;
+  const tableCards = setup.table ?? 0;
+  const handRows = setup.handRows ?? 1;
+  const separateStock = Boolean(layout) || handRows > 1;
 
   return (
     <figure className="tavolo">
-      <div className="tavolo-felt" aria-hidden="true">
-        {setup.deck && (
-          <div className="tavolo-deck">
-            <span />
-            <span />
-            <span />
+      <div
+        className={`tavolo-felt${separateStock ? ' tavolo-felt-with-stock-row' : ''}`}
+        aria-hidden="true"
+      >
+        {(setup.deck || setup.briscola) && (
+          <div className="tavolo-stock">
+            {setup.briscola && <div className="tavolo-briscola" />}
+            {setup.deck && (
+              <div className="tavolo-deck">
+                <span />
+                <span />
+                <span className={setup.deckTopFace === 'up' ? 'tavolo-deck-face-up' : undefined} />
+              </div>
+            )}
           </div>
         )}
-        {setup.briscola && <div className="tavolo-briscola" />}
-        {isTableau ? (
-          <div className="tavolo-piles">
-            {Array.from({ length: setup.table }).map((_, i) => (
+        {layout?.kind === 'piles' ? (
+          <div
+            className="tavolo-piles"
+            style={{
+              gridTemplateColumns: `repeat(${layout.cardsPerPile.length}, minmax(0, 28px))`,
+            }}
+          >
+            {layout.cardsPerPile.map((count, i) => (
               <div key={i} className="tavolo-pile">
-                <div
-                  className="mini-card mini-card-down"
-                  style={{ animationDelay: `${0.3 + i * 0.06}s` }}
-                />
-                <div
-                  className="mini-card mini-card-up"
-                  style={{ animationDelay: `${0.36 + i * 0.06}s` }}
-                />
+                <MiniCards count={count} face="down" topFace={layout.topFace} />
               </div>
             ))}
           </div>
-        ) : (
-          <div className="tavolo-table">
-            {Array.from({ length: setup.table || 0 }).map((_, i) => (
-              <div
-                key={i}
-                className="mini-card mini-card-up"
-                style={{ animationDelay: `${0.4 + i * 0.08}s` }}
-              />
-            ))}
+        ) : tableCards > 0 ? (
+          <div
+            className={layout ? 'tavolo-grid' : 'tavolo-table'}
+            style={layout ? { gridTemplateColumns: `repeat(${layout.columns}, 28px)` } : undefined}
+          >
+            <MiniCards count={tableCards} face={layout?.face ?? 'up'} />
           </div>
-        )}
-        <div className="tavolo-hand">
-          {Array.from({ length: Math.min(setup.hand || 0, 13) }).map((_, i) => (
-            <div
-              key={i}
-              className="mini-card mini-card-down"
-              style={{ animationDelay: `${0.05 + i * 0.06}s` }}
-            />
+        ) : null}
+        {setup.hand > 0 &&
+          Array.from({ length: handRows }, (_, i) => (
+            <div key={i} className="tavolo-hand">
+              <MiniCards count={Math.min(setup.hand, 13)} face={setup.handFace ?? 'down'} />
+            </div>
           ))}
-        </div>
       </div>
-      <figcaption className="tavolo-caption">{setup.note}</figcaption>
+      <figcaption className="tavolo-caption">Schema indicativo · {setup.note}</figcaption>
     </figure>
   );
 }
