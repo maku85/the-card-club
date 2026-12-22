@@ -6,7 +6,7 @@ object: Evitare a tutti i costi di incassare punti nelle prese, poiché ogni pun
 variants: Tressette a perdere, Rovescino, Busca, Mattazza, Vinciperdi.
 ---
 
-### Introduzione e Filosofia
+## Introduzione e Filosofia
 
 Il **Ciapanò** (il cui nome in dialetto milanese significa letteralmente *"Non Prenderlo!"*) è l'antitesi assoluta del Tressette. Conosciuto nel resto d'Italia anche come *Traversone*, *Rovescino* o *Tressette a perdere*, è un gioco di prese al contrario: l'obiettivo non è fare punti, ma **evitarli**.
 
@@ -14,7 +14,7 @@ Popolarissimo in Lombardia fin dall'Ottocento, il Ciapanò richiede una mentalit
 
 ---
 
-### Le Carte e il Valore "Negativo"
+## Le Carte e il Valore "Negativo"
 
 Si utilizza un mazzo da 40 carte italiane. L'ordine di forza per la presa è identico a quello del Tressette:
 **3 (il più forte) > 2 > Asso > Re > Cavallo (Donna) > Fante > 7 > 6 > 5 > 4 (il più debole)**
@@ -26,7 +26,7 @@ Tutti i valori positivi del Tressette si trasformano in **penalità** (frazioni 
 
 ---
 
-### Svolgimento del Gioco
+## Svolgimento del Gioco
 
 Il mazziere distribuisce l'intero mazzo in parti uguali (se si gioca in 3, il mazziere prende 14 carte e ne scarta 1 coperta, che andrà in dote a chi vincerà l'ultima mano). Il gioco procede in senso antiorario.
 
@@ -37,14 +37,14 @@ Il mazziere distribuisce l'intero mazzo in parti uguali (se si gioca in 3, il ma
 
 ---
 
-### Calcolo delle Penalità e il "Cappotto"
+## Calcolo delle Penalità e il "Cappotto"
 
 Al termine della smazzata, ciascun giocatore conta le proprie carte. Le frazioni (1/3 o 2/3 di punto) non si arrotondano per eccesso, vengono semplicemente ignorate.
 Esempio: chi fa 3 punti e 1/3, subisce 3 punti di penalità. Il totale dei punti distribuiti tra i giocatori deve sempre fare 11.
 
 Chi raggiunge o supera la soglia di **31 punti di penalità** totali (o 21/41 a seconda degli accordi) viene eliminato dalla partita. L'ultimo giocatore a rimanere in vita è il vincitore assoluto.
 
-#### L'Arte del Cappotto (Cappotto Inverso)
+### L'Arte del Cappotto (Cappotto Inverso)
 C'è un'eccezione fondamentale che rende il Ciapanò geniale e ricco di tensione. Se un giocatore riesce a incassare **esattamente tutti gli 11 punti della smazzata** (lasciando gli avversari a meno di 1 punto ciascuno), realizza il Cappotto!
 *   Il giocatore che ha preso tutto totalizza **0 penalità**.
 *   Tutti gli altri giocatori subiscono l'infamia e incassano **11 punti di penalità a testa**!

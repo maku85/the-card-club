@@ -6,7 +6,7 @@ object: Totalizzare almeno 6 punti dei 11 disponibili nella smazzata come Giocat
 variants: Solissimo Aggravato (Scegliete / Dividete).
 ---
 
-### Carte e punteggio
+## Carte e punteggio
 
 Il gioco si basa sul sistema di punti e valori tipico del **Tressette**. Si usa un mazzo di 40 carte (es. Napoletane).
 
@@ -24,7 +24,7 @@ A differenza della Briscola, le figure e le altre carte hanno un valore in punti
 
 Il mazzo ha un totale di **10 punti** dalle carte. Un **punto aggiuntivo** viene assegnato a chi si aggiudica l'ultima presa, portando il totale della smazzata a **11 punti**. Per vincere la mano, il giocatore singolo deve realizzare almeno **6 punti** (pari a 18 terzi).
 
-### Ordine di forza
+## Ordine di forza
 
 L'ordine di presa segue il sistema del Tressette, in cui le carte basse dominano sulle figure:
 
@@ -34,7 +34,7 @@ L'ordine di presa segue il sistema del Tressette, in cui le carte basse dominano
 
 ---
 
-### La Licitazione (Offerte)
+## La Licitazione (Offerte)
 
 Il mazziere distribuisce **12 carte a testa** a ciascun giocatore (in batches di 4) in senso antiorario. Le **4 carte rimanenti** vengono collocate al centro del tavolo a faccia in giù a formare il **monte**.
 
@@ -49,14 +49,14 @@ A partire dal giocatore alla destra del mazziere, ciascuno ha un'unica opportuni
 
 Se tutti e 3 i giocatori passano, le carte vengono rimescolate e si ridistribuisce.
 
-#### Solissimo Aggravato
+### Solissimo Aggravato
 Se un giocatore dichiara *Solissimo*, può decidere di aumentare la posta in gioco e forzare gli avversari a modificare le proprie mani offrendo due opzioni:
 - **Dividete** (Dividete): I due oppositori pescano 2 carte ciascuno dal monte coperto al buio e scartano 2 carte a testa a faccia in giù.
 - **Scegliete** (Scegliete): Gli oppositori girano le 4 carte del monte e scelgono liberamente come spartirsele. Successivamente ciascuno scarta a faccia in giù lo stesso numero di carte pescate.
 
 ---
 
-### Svolgimento del Gioco
+## Svolgimento del Gioco
 
 Il giocatore alla destra del mazziere gioca la prima carta (in caso di *Solissimo*, apre il Chiamante stesso). Si procede in senso antiorario:
 
@@ -66,7 +66,7 @@ Il giocatore alla destra del mazziere gioca la prima carta (in caso di *Solissim
 
 ---
 
-### Punteggio e Premi
+## Punteggio e Premi
 
 Al termine della mano, i due oppositori sommano i propri punti per fare squadra contro il Chiamante. Il Chiamante calcola il proprio punteggio. Il monte finale (contenente le 4 carte scartate durante la licitazione) viene assegnato a chi vince l'ultima presa.
 
@@ -80,7 +80,7 @@ Le quote di pagamento variano in base alla licitazione effettuata:
 - **Solo**: quota di 2 punti.
 - **Solissimo**: quota di 4 punti.
 
-#### Moltiplicatori Speciali
+### Moltiplicatori Speciali
 
 - **Il Cappotto**: Se una delle due fazioni (il Chiamante o la coppia di Oppositori) vince **tutte le 12 prese**, il pagamento del punteggio viene **raddoppiato**.
 - **Lo Stramazzo**: Se una delle due fazioni guadagna **tutti i punti** (11 punti delle carte e ultima presa) senza necessariamente vincere tutte le prese (ovvero gli avversari hanno effettuato prese ma contengono 0 punti), il pagamento viene **triplicato**.

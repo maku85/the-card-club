@@ -6,7 +6,7 @@ object: Raggiungere per primi il traguardo concordato (es. 1500 punti) accumulan
 variants: Kreuzbinokel (variante in 4 a coppie fisse), Mazzo da 48 carte con i 7 (dichiarazione di Dissle).
 ---
 
-### Introduzione e Filosofia
+## Introduzione e Filosofia
 
 Il **Binokel** è considerato, insieme al *Gaigel*, il vero e proprio "gioco nazionale" della **Svevia** (regione storica nel sud-ovest della Germania). Esportato negli Stati Uniti dagli emigranti tedeschi nel corso del XIX secolo, è il diretto antenato del famosissimo gioco americano *Pinochle*.
 
@@ -17,7 +17,7 @@ La straordinaria ricchezza del Binokel risiede nell'unione di tre fasi cruciali 
 
 ---
 
-### Le Carte e i Punti di Presa
+## Le Carte e i Punti di Presa
 
 Si utilizza un **doppio mazzo tedesco da 40 carte** (stile *Württemberg*, composto da due set per ciascun seme di: Asso, Dieci, Re, Ober e Unter). I quattro semi sono: Cuori (*Herz*), Foglie (*Grün*), Ghiande (*Eichel*) e Campanelli (*Schellen*).
 Il valore delle carte in presa (sistema *Ace-Ten*) e la loro gerarchia decrescente sono:
@@ -31,22 +31,22 @@ La somma totale delle carte nel mazzo è pari a **240 punti**. L'ultima presa ag
 
 ---
 
-### Le Combinazioni e le Accuse (Melds)
+## Le Combinazioni e le Accuse (Melds)
 
 Prima di giocare le carte, i giocatori espongono le combinazioni che hanno in mano per accumulare punti. Le combinazioni sono divise in tre categorie:
 
-#### I. Le Sequenze e i Matrimoni
+### I. Le Sequenze e i Matrimoni
 *   **La Famiglia** (*A-10-K-O-U* di briscola): Vale **150 punti** (singola) / **1500 punti** (doppia).
 *   **Il Matrimonio di Briscola** (*K-O* di briscola): Vale **40 punti** (singolo) / **300 punti** (doppio).
 *   **Il Matrimonio Ordinario** (*K-O* di altri semi): Vale **20 punti** (singolo) / **150 punti** (doppio).
 
-#### II. I Gruppi (Fours of a Kind)
+### II. I Gruppi (Fours of a Kind)
 *   **I quattro Assi** (uno per ciascun seme): Vale **100 punti** (singolo) / **1000 punti** (doppio - 8 Assi).
 *   **I quattro Re**: Vale **80 punti** (singolo) / **800 punti** (doppio - 8 Re).
 *   **I quattro Ober**: Vale **60 punti** (singolo) / **600 punti** (doppio - 8 Ober).
 *   **I quattro Unter**: Vale **40 punti** (singolo) / **400 punti** (doppio - 8 Unter).
 
-#### III. I "Binokel" (Combinazioni Speciali)
+### III. I "Binokel" (Combinazioni Speciali)
 *   **Il Binokel** (*Ober di Campanelli + Unter di Foglie*): Vale **40 punti**.
 *   **Il Doppio Binokel**: Vale **300 punti**.
 
@@ -54,7 +54,7 @@ Prima di giocare le carte, i giocatori espongono le combinazioni che hanno in ma
 
 ---
 
-### La Distribuzione e la Fase di Asta (Bidding)
+## La Distribuzione e la Fase di Asta (Bidding)
 
 1. Il gioco si svolge in senso antiorario. Ciascun giocatore riceve **12 carte** (in lotti da 3). Le **4 carte rimanenti** vengono collocate coperte al centro del tavolo e formano il **Tapp** (monte).
 2. **L'Asta**: Il primo di mano (a destra del mazziere) apre offrendo il punteggio minimo di **150 punti**. In senso antiorario, i giocatori si contendono l'asta rilanciando a incrementi di **10 punti** (160, 170, ecc.) o dichiarando "Passo".
@@ -66,7 +66,7 @@ Prima di giocare le carte, i giocatori espongono le combinazioni che hanno in ma
 
 ---
 
-### Regole della Presa e dello Svolgimento
+## Regole della Presa e dello Svolgimento
 
 Il primo di mano gioca la prima carta. Si gioca in senso antiorario applicando regole ferree:
 *   **Obbligo di Risposta e Sorpasso** (*Farbzwang* e *Stichzwang*): È obbligatorio rispondere al seme giocato e, se possibile, **superare (catturare)** la carta più alta presente nella presa.
@@ -75,7 +75,7 @@ Il primo di mano gioca la prima carta. Si gioca in senso antiorario applicando r
 
 ---
 
-### Il Contratto Speciale: "Durch" (Cappotto)
+## Il Contratto Speciale: "Durch" (Cappotto)
 
 Se il Giocatore Solo ha carte imbattibili, può dichiarare il contratto di **Durch** (*Durchmarsch* / Cappotto).
 *   L'obiettivo è vincere **tutte le 12 prese**.
@@ -85,7 +85,7 @@ Se il Giocatore Solo ha carte imbattibili, può dichiarare il contratto di **Dur
 
 ---
 
-### Calcolo del Punteggio e Vittoria
+## Calcolo del Punteggio e Vittoria
 
 Alla fine delle 12 prese, ogni giocatore calcola i punti accumulati:
 *   **Il Giocatore Solo**: Somma i punti delle accuse e delle carte prese (comprese le 4 scartate). Se il totale è pari o superiore all'asta dichiarata, aggiunge i punti al suo punteggio. Se non raggiunge l'asta, gli viene **sottratto il doppio del valore dell'asta** dal punteggio cumulativo.

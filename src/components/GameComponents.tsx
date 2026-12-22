@@ -11,8 +11,8 @@ export function TavoloVirtuale({ game }: { game: Game }) {
   const isTableau = Boolean(setup.piles) && (setup.table || 0) > 0;
 
   return (
-    <div className="tavolo" aria-hidden="true">
-      <div className="tavolo-felt">
+    <figure className="tavolo">
+      <div className="tavolo-felt" aria-hidden="true">
         {setup.deck && (
           <div className="tavolo-deck">
             <span />
@@ -57,8 +57,8 @@ export function TavoloVirtuale({ game }: { game: Game }) {
           ))}
         </div>
       </div>
-      <div className="tavolo-caption">{setup.note}</div>
-    </div>
+      <figcaption className="tavolo-caption">{setup.note}</figcaption>
+    </figure>
   );
 }
 

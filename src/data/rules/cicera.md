@@ -6,7 +6,7 @@ object: Raggiungere o superare 51 punti prima dell'altra coppia accumulando pres
 variants: Distribuzione frazionata (6 carte per due smazzate).
 ---
 
-### Il Mazzo Bresciano da 52 carte
+## Il Mazzo Bresciano da 52 carte
 
 La **Cìcera caciada** (o *Cicera Bìgia*) è l'unico gioco tradizionale italiano che prevede l'uso dell'intero **mazzo bresciano da 52 carte** (anziché le classiche 40 carte usate in altri giochi come la Scopa). I semi sono Spade, Bastoni, Coppe e Denari.
 
@@ -18,7 +18,7 @@ Le carte numeriche dall'Asso al 10 hanno un valore di cattura pari al proprio va
 
 ---
 
-### Regole di Presa (Cattura)
+## Regole di Presa (Cattura)
 
 La dinamica si ispira alla Scopa, ma con differenze rilevanti:
 
@@ -30,11 +30,11 @@ La dinamica si ispira alla Scopa, ma con differenze rilevanti:
 
 ---
 
-### Calcolo dei Punti
+## Calcolo dei Punti
 
 I punti si dividono in due categorie: punti calcolati a fine smazzata (conteggio delle prese) e punti speciali guadagnati all'istante durante il gioco delle carte.
 
-#### 1. Punteggi di Fine Smazzata
+### 1. Punteggi di Fine Smazzata
 
 Al termine del mazzo, le coppie contano i punti nelle proprie prese:
 
@@ -47,7 +47,7 @@ Al termine del mazzo, le coppie contano i punti nelle proprie prese:
 
 > **Il Napoleone**: Se una coppia riesce a catturare **tutte le 13 carte di Spade** durante una mano, realizza il *Napoleone* e **vince immediatamente l'intera partita**, indipendentemente dal punteggio corrente!
 
-#### 2. Punti Speciali durante il Gioco
+### 2. Punti Speciali durante il Gioco
 
 Questi punti vengono realizzati all'istante durante le prese (tradizionalmente si inserisce una carta a faccia in su nel proprio mazzo di prese per ricordarsene nel conteggio finale):
 
@@ -60,6 +60,6 @@ Questi punti vengono realizzati all'istante durante le prese (tradizionalmente s
 
 ---
 
-### Vittoria della Partita
+## Vittoria della Partita
 
 La partita si gioca a smazzate multiple. La prima coppia che raggiunge o supera **51 punti** vince la partita. Se entrambe le coppie raggiungono 51 punti nella stessa mano, vince la coppia con il punteggio più alto. In caso di parità, si gioca una smazzata di spareggio.

@@ -1182,19 +1182,19 @@ a {
   margin-top: 14px;
 }
 
-.sheet-body > * + h3 {
+.sheet-body > * + h2 {
   margin-top: 36px;
 }
 
-.sheet-body > h3:first-child {
+.sheet-body > h2:first-child {
   margin-top: 0;
 }
 
-.sheet-body > * + h4 {
+.sheet-body > * + h3 {
   margin-top: 24px;
 }
 
-.sheet-body h3 {
+.sheet-body h2 {
   font-family: var(--mono-font);
   font-weight: 500;
   font-size: 12px;
@@ -1206,7 +1206,7 @@ a {
   border-bottom: 1px dashed var(--rule);
 }
 
-.sheet-body h4 {
+.sheet-body h3 {
   font-family: var(--mono-font);
   font-size: 12px;
   text-transform: uppercase;

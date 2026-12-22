@@ -6,7 +6,7 @@ object: Raggiungere per primi il traguardo concordato (es. 11 punti) scommettend
 variants: Gioco a più di 5 giocatori ad eliminazione, Mazzi di Salzburg o William Tell.
 ---
 
-### Introduzione e Filosofia
+## Introduzione e Filosofia
 
 Il **Bieten** (letteralmente *"Offrire"* o *"Scommettere"*) è un gioco di carte a prese e scommesse leggendario, diffuso tradizionalmente nelle valli alpine del **Tirolo** (sia nel Tirolo austriaco che nel Sudtirolo italiano). Fratello stretto del *Watten* e del *Perlaggen*, il Bieten è rinomato per una combinazione unica di dinamismo, bluff e per l'utilizzo del **Weli** (la celebre carta jolly tirolese).
 
@@ -14,7 +14,7 @@ Nel Bieten, a ciascun giocatore vengono servite solo **3 carte**. Il gioco non s
 
 ---
 
-### Le Carte e il Weli (Jolly Alpino)
+## Le Carte e il Weli (Jolly Alpino)
 
 Si gioca con un **mazzo tedesco da 33 carte** (stile *Salisburghese* o *Guglielmo Tell*). Le carte sono suddivise in quattro semi: Cuori (*Rot*), Foglie (*Grün*), Campanelli (*Schellen*) e Ghiande (*Eichel*).
 In ogni seme, le carte hanno la seguente gerarchia (dal più forte al più debole):
@@ -24,7 +24,7 @@ In ogni seme, le carte hanno la seguente gerarchia (dal più forte al più debol
 *   **Unter (J)**
 *   **Dieci (10)**, **Nove (9)**, **Otto (8)**, **Sette (7)**.
 
-#### La 33ª Carta: Il Weli
+### La 33ª Carta: Il Weli
 Il **Weli** (rappresentato graficamente dal Sei di Campanelli decorato con i simboli degli altri semi) agisce come un **jolly assoluto**.
 *   Quando viene giocato, il possessore deve dichiararne il valore e il seme esatto (es. *"Asso di Cuori"*).
 *   Una volta dichiarato, il Weli assume quel valore, ma si colloca immediatamente **un gradino sotto** la carta reale corrispondente (es. l'Asso di Cuori reale batte il Weli dichiarato come Asso di Cuori).
@@ -32,7 +32,7 @@ Il **Weli** (rappresentato graficamente dal Sei di Campanelli decorato con i sim
 
 ---
 
-### La Distribuzione e il "Furto" del Taglio
+## La Distribuzione e il "Furto" del Taglio
 
 1. Il senso di gioco è orario. Il mazziere mescola e offre il mazzo al giocatore a destra per il taglio.
 2. **Il Furto delle Carte**: Il giocatore che taglia guarda la carta sul fondo della porzione alzata. Se gli piace, può **"rubarla" (prenderla segretamente in mano)** come prima carta. Può ripetere l'operazione rivelando la seconda e la terza carta, rubandole fino a un massimo di **3 carte**.
@@ -41,7 +41,7 @@ Il **Weli** (rappresentato graficamente dal Sei di Campanelli decorato con i sim
 
 ---
 
-### Le Cinque "Figure" (Figuren)
+## Le Cinque "Figure" (Figuren)
 
 I punti si segnano valutando cinque diverse categorie (chiamate **Figure**):
 1.  **Rosso** (*Rot*): Il punto va a chi possiede la carta più forte di **Cuori** in gioco.
@@ -52,7 +52,7 @@ I punti si segnano valutando cinque diverse categorie (chiamate **Figure**):
 
 ---
 
-### Lo Svolgimento delle Prese
+## Lo Svolgimento delle Prese
 
 Si giocano esattamente **3 prese**:
 *   Il primo di mano (a sinistra del mazziere) apre calando una carta scoperta.
@@ -62,7 +62,7 @@ Si giocano esattamente **3 prese**:
 
 ---
 
-### Il Meccanismo delle Scommesse (Bieten)
+## Il Meccanismo delle Scommesse (Bieten)
 
 Ogni Figura vale inizialmente **1 punto**. In qualunque momento della smazzata (solitamente prima di calare una carta), un giocatore può scommettere su una specifica Figura dichiarandola (es. *"Scommetto sul Rosso!"*):
 1.  **La Dichiarazione**: Il valore della Figura sale temporaneamente a **2 punti**. Il gioco si ferma.
@@ -75,7 +75,7 @@ Ogni Figura vale inizialmente **1 punto**. In qualunque momento della smazzata (
 
 ---
 
-### La Vittoria della Partita
+## La Vittoria della Partita
 
 *   A fine smazzata, i punti effettivi vengono conteggiati ed aggiunti al totale cumulativo di ciascuno.
 *   Il gioco finisce non appena un giocatore raggiunge o supera la soglia degli **11 punti**.

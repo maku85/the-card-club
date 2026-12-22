@@ -6,7 +6,7 @@ object: Totalizzare il maggior numero di punti attraverso le catture della Scopa
 variants: Variante senza punto di Scopa per la spazzata dell'Asso (chiamata Scopa d'Assi), Variante con Napola o Re Bello.
 ---
 
-### Introduzione e Filosofia
+## Introduzione e Filosofia
 
 L'**Asso Piglia Tutto** (chiamato anche **Scopa d'Assi**) è una delle varianti più famose, dinamiche e divertenti del gioco della **Scopa**. Diffuso capillarmente in tutta Italia, deve la sua enorme popolarità alla rottura del ritmo metodico della Scopa tradizionale, introducendo una mossa sensazionale e spettacolare: **calare un Asso permette di catturare in un solo colpo tutte le carte presenti sul tavolo**.
 
@@ -14,7 +14,7 @@ Il nome del gioco è talmente radicato nel folklore nazionale da essere entrato 
 
 ---
 
-### Le Carte e il Valore di Presa
+## Le Carte e il Valore di Presa
 
 Si gioca con un **mazzo da 40 carte regionali italiane** (es. Napoletane, Siciliane, Piacentine). 
 I valori di cattura delle carte e i punti di mazzo sono esattamente identici alla Scopa tradizionale:
@@ -26,7 +26,7 @@ I valori di cattura delle carte e i punti di mazzo sono esattamente identici all
 
 ---
 
-### La Distribuzione e lo Svolgimento
+## La Distribuzione e lo Svolgimento
 
 1. Il mazziere distribuisce **3 carte a testa** e posiziona **4 carte scoperte** al centro del tavolo.
 2. *Nota di inizio*: Se tra le 4 carte scoperte iniziali compaiono **tre o quattro Re**, le carte vengono immediatamente ritirate, mescolate e ridistribuite, poiché renderebbero impossibili le catture per Scopa.
@@ -35,7 +35,7 @@ I valori di cattura delle carte e i punti di mazzo sono esattamente identici all
     *   **Cattura a somma**: Una carta cattura un gruppo di carte la cui somma sia pari al suo valore (es. un 7 cattura un 5 e un 2).
     *   *Regola di priorità*: Se una carta giocata può catturare sia una carta singola sia un gruppo di carte, il giocatore **è obbligato** a prendere la carta singola.
 
-#### La Regola dell'Asso (Spazzata)
+### La Regola dell'Asso (Spazzata)
 Quando un giocatore cala un Asso dalla propria mano:
 *   **Se sul tavolo c'è un Asso**: L'Asso giocato cattura **esclusivamente** l'Asso sul tavolo, lasciando intatte le altre carte.
 *   **Se sul tavolo non ci sono Assi**: L'Asso giocato cattura **tutte le carte presenti sul tavolo** in un colpo solo.
@@ -44,7 +44,7 @@ Quando un giocatore cala un Asso dalla propria mano:
 
 ---
 
-### Il Punteggio e la Vittoria
+## Il Punteggio e la Vittoria
 
 Alla fine di ogni smazzata (dopo che tutte le 40 carte sono state giocate), si calcolano i quattro storici **punti di mazzo** e i punti di Scopa:
 1.  **Le Carte**: 1 punto a chi ha catturato almeno **21 carte** (la maggioranza del mazzo).

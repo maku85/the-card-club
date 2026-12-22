@@ -6,7 +6,7 @@ object: Evitare di accumulare il maggior numero di punti-penalità in smazzata, 
 variants: Ciapanò, Traversone, Tressette a perdere, Vinciperdi.
 ---
 
-### Introduzione e Filosofia
+## Introduzione e Filosofia
 
 La **Busca** è una delle varianti regionali più affascinanti, spietate e complesse del **Ciapanò** (il celebre *Tressette a perdere*, conosciuto anche come *Traversone* o *Rovescino*). Originario delle zone dell'Emilia-Romagna e della Lombardia, questo gioco trasforma la struttura matematica del Tressette classico in un diabolico esercizio di **scanso e controllo**.
 
@@ -14,7 +14,7 @@ A differenza della Briscola o del Tressette classico, nella Busca lo scopo prima
 
 ---
 
-### Le Carte e la Gerarchia di Presa
+## Le Carte e la Gerarchia di Presa
 
 Si utilizza un **mazzo di 40 carte italiane** con l'ordine di presa tipico del Tressette:
 1.  **Tre (3)** - Il più alto (cattura tutte le altre)
@@ -27,7 +27,7 @@ Si utilizza un **mazzo di 40 carte italiane** con l'ordine di presa tipico del T
 
 ---
 
-### I Punti e la Temibile "Pita"
+## I Punti e la Temibile "Pita"
 
 I punteggi tradizionali del Tressette vengono **moltiplicati per tre** all'interno della Busca, dando vita a un bilancio di smazzata pari esattamente a **40 punti complessivi**:
 
@@ -38,7 +38,7 @@ I punteggi tradizionali del Tressette vengono **moltiplicati per tre** all'inter
 
 ---
 
-### Svolgimento della Presa e Regole di Avvio
+## Svolgimento della Presa e Regole di Avvio
 
 Il mazziere distribuisce l'intero mazzo: **10 carte a testa**. Il gioco si svolge in senso antiorario. Il primo giocatore cala una carta.
 
@@ -49,22 +49,22 @@ Il mazziere distribuisce l'intero mazzo: **10 carte a testa**. Il gioco si svolg
 
 ---
 
-### Il Calcolo delle "Busche" (Penalità)
+## Il Calcolo delle "Busche" (Penalità)
 
 Al termine delle 10 prese, ogni giocatore somma i punti delle carte catturate. Chi accumula penalità riceve le *busche*:
 
-#### 1. Se tutti i giocatori hanno preso almeno 1 punto ("Coperti"):
+### 1. Se tutti i giocatori hanno preso almeno 1 punto ("Coperti"):
 Chi ha accumulato **più punti** in assoluto perde la smazzata e riceve penalità in base alla gravità del punteggio:
 *   Con un punteggio **fino a 18 punti**: si riceve **1 busca**.
 *   Con un punteggio **tra 19 e 22 punti**: si ricevono **2 busche**.
 *   Con un punteggio **superiore a 22 punti**: si riceve **1 busca in più per ogni punto-carta oltre il 22** (es. con 26 punti si subiscono 6 busche!).
 
-#### 2. Se un giocatore fa Esattamente 0 Punti ("Non Coperto"):
+### 2. Se un giocatore fa Esattamente 0 Punti ("Non Coperto"):
 Non essere riusciti a fare nemmeno un punto (non essersi "coperti") indica assoluta passività ed è punito severamente:
 *   Il giocatore a 0 punti subisce **1 busca** di penalità (mentre chi ha fatto più punti si salva senza subire busche!).
 *   Se **due giocatori** fanno 0 punti, subiscono **2 busche** ciascuno!
 
-#### 3. Il "Cappotto" (40 punti a uno):
+### 3. Il "Cappotto" (40 punti a uno):
 Se un giocatore, per sfortuna o spietatezza avversaria, è costretto a prendere **tutti i 40 punti della smazzata**, si verifica il cappotto:
 *   Il giocatore che ha preso i 40 punti si salva con 0 busche.
 *   Gli altri **tre giocatori subiscono 3 busche ciascuno**!

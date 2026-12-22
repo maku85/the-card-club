@@ -6,7 +6,7 @@ object: Raggiungere o superare 51 punti prima della coppia rivale accumulando sc
 variants: Cirullone, gioco in senso orario.
 ---
 
-### Introduzione e Filosofia
+## Introduzione e Filosofia
 
 La **Cirulla** (in ligure *Cirolla*) è un popolarissimo gioco di carte originario di Genova e diffuso in tutta la Liguria e nel Basso Piemonte. Si distingue per essere un gioco estremamente rapido, chiassoso e imprevedibile, caratterizzato da repentini ribaltamenti di punteggio dovuti a una pioggia di punti bonus. Per via del suo spirito allegro e dinamico, viene spesso definita come una sorta di **"anti-Scopone"** (tradizionalmente silenzioso e calcolatore).
 
@@ -14,7 +14,7 @@ Si gioca tipicamente a 4 giocatori divisi in due coppie fisse, ma è ugualmente 
 
 ---
 
-### Il Sette di Cuori (La Matta)
+## Il Sette di Cuori (La Matta)
 
 Il **Sette di Cuori** (*matta* o *poncin* in ligure) è la carta più preziosa ed è una **wild card (jolly)**:
 - Durante il gioco delle prese o al momento di dichiarare un bonus in mano, il possessore può nominarlo come **qualsiasi carta con valore da 1 a 10**.
@@ -23,7 +23,7 @@ Il **Sette di Cuori** (*matta* o *poncin* in ligure) è la carta più preziosa e
 
 ---
 
-### Regole di Presa (Cattura)
+## Regole di Presa (Cattura)
 
 La Cirulla arricchisce la Scopa tradizionale con nuovi e straordinari modi per catturare le carte a terra. Le quattro modalità di presa sono:
 
@@ -36,17 +36,17 @@ La Cirulla arricchisce la Scopa tradizionale con nuovi e straordinari modi per c
 
 ---
 
-### I Bonus di Distribuzione
+## I Bonus di Distribuzione
 
 Ci sono tre modi per guadagnare punti bonus sotto forma di scope (+1 punto per ogni scopa ottenuta) direttamente all'atto della distribuzione:
 
-#### 1. I Bonus del Mazziere (sul tavolo)
+### 1. I Bonus del Mazziere (sul tavolo)
 All'inizio del gioco, all'atto di scoprire le prime 4 carte a terra:
 - Se la somma dei valori delle 4 carte fa **esattamente 15**: il mazziere le cattura all'istante e si aggiudica **1 scopa (+1 punto)**.
 - Se la somma dei valori delle 4 carte fa **esattamente 30**: il mazziere le cattura all'istante e si aggiudica **2 scope (+2 punti)**.
 - Se a terra vengono distribuiti **due o più Assi**, le carte vengono ritirate, rimescolate e ridistribuite.
 
-#### 2. I Bonus in Mano (Accusa)
+### 2. I Bonus in Mano (Accusa)
 Ogni volta che vengono distribuite le 3 carte in mano ai giocatori (inclusi i turni di ripesca intermedi), prima di giocare la propria carta un giocatore può "accusare" un bonus bussando sul tavolo e mostrando le proprie carte a faccia in su:
 
 *   **Bàrsega (Buona da tre)**: Se la somma del valore delle 3 carte in mano è **pari o inferiore a 9**. Chi le possiede dichiara il bonus e ottiene immediatamente **3 scope (+3 punti)**.
@@ -56,7 +56,7 @@ Ogni volta che vengono distribuite le 3 carte in mano ai giocatori (inclusi i tu
 
 ---
 
-### Conteggio dei Punti Finali
+## Conteggio dei Punti Finali
 
 Al termine della mano, si raccolgono le carte rimaste a terra a favore di chi ha fatto l'ultima presa (questo recupero non conta mai come scopa) e si procede al calcolo dei punti:
 
@@ -72,6 +72,6 @@ Al termine della mano, si raccolgono le carte rimaste a terra a favore di chi ha
 
 ---
 
-### Vittoria della Partita
+## Vittoria della Partita
 
 La partita si gioca a smazzate consecutive. Vince la prima squadra o giocatore che raggiunge o supera la soglia di **51 punti** a fine mano. In caso di parità al di sopra di 51 punti, si gioca un'ulteriore mano di spareggio.

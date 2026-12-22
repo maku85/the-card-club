@@ -6,7 +6,7 @@ object: Raggiungere o superare 51 punti accumulando punti di smazzata e Onori (B
 variants: Spizzichino a Metà Mazzo (a pesca continua dal monte).
 ---
 
-### Introduzione e Filosofia
+## Introduzione e Filosofia
 
 Lo **Spizzichino** (noto anche come *Tressette in Due a Pizzichino* o semplicemente *Spizzico*) è il più celebre ed entusiasmante adattamento del **Tressette** per due soli giocatori. Il termine deriva da *"spizzicare"* (o *pizzicare*), ovvero l'azione di pescare e svelare con cura le carte a terra o dal mazzo, o in riferimento ai *"pizzichi"* (gli Onori di alto rango del Tressette).
 
@@ -14,7 +14,7 @@ Il gioco unisce la profonda componente tattica e di memoria del Tressette classi
 
 ---
 
-### Il Valore delle Carte e della Smazzata
+## Il Valore delle Carte e della Smazzata
 
 Il valore delle carte e l'ordine di presa seguono esattamente le regole del Tressette classico. In ciascun seme le carte sono ordinate per forza decrescente:
 
@@ -30,7 +30,7 @@ Il totale dei punti di smazzata derivanti dalle prese è **11** (10 e 2/3 arroto
 
 ---
 
-### I "Pizzichi" e il Buongioco (Accuse)
+## I "Pizzichi" e il Buongioco (Accuse)
 
 I **Tre**, i **Due** e gli **Assi** sono detti **Onori** (o *"pizzichi"* / *"stilli"*). Possedere determinate combinazioni di Onori in mano dà diritto a dichiarare un **Buongioco** per ottenere punti extra:
 
@@ -42,17 +42,17 @@ I **Tre**, i **Due** e gli **Assi** sono detti **Onori** (o *"pizzichi"* / *"sti
 
 ---
 
-### 1. Spizzichino Tradizionale (a Mazzetti)
+## 1. Spizzichino Tradizionale (a Mazzetti)
 
 Questa è la versione classica, altamente tattica, che fa uso di carte coperte sul tavolo:
 
-#### La Distribuzione
+### La Distribuzione
 Il mazziere mescola e distribuisce le 40 carte in **8 mazzetti da 5 carte ciascuno**, disposti a faccia in giù sul tavolo.
 - L'avversario del mazziere sceglie 4 mazzetti: ne prende 2 in mano (formando la sua **mano di 10 carte**) e posiziona gli altri 2 davanti a sé sul tavolo, girando la prima carta di ciascuno a faccia in su.
 - Il mazziere fa la stessa identica cosa con i rimanenti 4 mazzetti.
 - Ogni giocatore inizia così la partita con **10 carte in mano** e **2 mazzetti da 5 carte a terra**, di cui si vede solo la carta in cima.
 
-#### Lo Svolgimento del Gioco
+### Lo Svolgimento del Gioco
 L'avversario del mazziere cala la prima carta. A ciascun turno si può giocare **sia dalla propria mano sia calando la carta visibile di uno dei propri mazzetti a terra**.
 - **Obbligo di Risposta (Follow Suit)**: Il secondo giocatore deve rispondere al seme della carta giocata, se lo possiede (sia in mano sia come carta scoperta a terra). Se non ha carte di quel seme, può calare qualsiasi carta.
 - **Rivelazione delle carte a terra**: Quando si gioca la carta in cima a un mazzetto, la carta immediatamente sotto viene girata a faccia in su e diventa disponibile per le mani successive.
@@ -60,14 +60,14 @@ L'avversario del mazziere cala la prima carta. A ciascun turno si può giocare *
 
 ---
 
-### 2. Variante: Spizzichino a Metà Mazzo (a Pesca)
+## 2. Variante: Spizzichino a Metà Mazzo (a Pesca)
 
 Questa variante, oggi molto diffusa, sostituisce i mazzetti a terra con un mazzo di pesca continuo:
 
-#### La Distribuzione
+### La Distribuzione
 Ciascun giocatore riceve **10 carte in mano** (distribuite in mazzetti da 5). Le restanti 20 carte vengono poste a faccia in giù al centro per formare il **monte** (mazzo di pesca).
 
-#### Lo Svolgimento del Gioco
+### Lo Svolgimento del Gioco
 L'avversario del mazziere cala la prima carta della presa e si applica l'obbligo di risposta al seme.
 - Chi si aggiudica la presa **pesca la prima carta dal monte, la mostra all'avversario**, e la mette nella propria mano.
 - Chi ha perso la presa **pesca la seconda carta dal monte, la mostra all'avversario**, e la mette nella propria mano.
@@ -77,6 +77,6 @@ L'avversario del mazziere cala la prima carta della presa e si applica l'obbligo
 
 ---
 
-### Vittoria della Partita
+## Vittoria della Partita
 
 I punti si accumulano di smazzata in smazzata. La partita termina quando un giocatore raggiunge o supera la soglia prefissata, solitamente stabilita a **51 punti** (oppure a 41 / 31 punti in partite rapide o senza l'uso dei Buongiochi). Vince il giocatore con il punteggio più alto.

@@ -6,7 +6,7 @@ object: Raggiungere per primi il traguardo di 101 punti accumulando punti attrav
 variants: Variante Occidentale (regole di scarto libere), Variante Orientale/Scientifica (regole di scarto ferree e deduttive).
 ---
 
-### Introduzione e Filosofia
+## Introduzione e Filosofia
 
 La **Botifarra** (o *Butifarra*) è il re indiscusso dei giochi di carte in **Catalogna** (regione storica nel nord-est della Spagna). Direttamente imparentato con la *Manilla*, questo gioco rappresenta la quintessenza della **logica deduttiva**. 
 
@@ -14,7 +14,7 @@ Viene spesso descritto come un gioco "scientifico": le sue regole di presa e sca
 
 ---
 
-### Le Carte e i Valori di Presa
+## Le Carte e i Valori di Presa
 
 Si utilizza un **mazzo spagnolo da 48 carte** diviso nei quattro semi tradizionali: Denari (*Oros*), Coppe (*Copes*), Spade (*Espases*) e Bastoni (*Bastons*). Ciascun seme comprende le carte numerate da 1 a 12. Le figure sono il Fante / *Sota* (10), il Cavallo / *Cavall* (11) e il Re / *Rei* (12).
 
@@ -31,17 +31,17 @@ Il totale dei punti disponibili in una smazzata è esattamente pari a **72 punti
 
 ---
 
-### La Scelta della Briscola e i Rilanci
+## La Scelta della Briscola e i Rilanci
 
 Il mazziere distribuisce l'intero mazzo in senso antiorario, dando 4 carte alla volta a ciascun giocatore (per un totale di **12 carte in mano**).
 
-#### I. Dichiarazione della Briscola (Trumps Selection)
+### I. Dichiarazione della Briscola (Trumps Selection)
 Il mazziere esamina le sue 12 carte e può effettuare una delle seguenti scelte:
 *   **Dichiarare un Seme**: Scegliere uno dei 4 semi come briscola per il turno.
 *   **Dichiarare Botifarra (No Trumps)**: Giocare la smazzata senza alcun seme di briscola. Questa scelta **raddoppia automaticamente tutti i punti** segnati a fine turno!
 *   **Passare la Parola (Passar / Cavall)**: Delegare la scelta al proprio partner. Se il mazziere passa, il compagno è obbligato a scegliere (dichiarando un seme o *Botifarra*) e non può passare a sua volta.
 
-#### II. I Rilanci (Contrar, Recontrar e Sant Vicens)
+### II. I Rilanci (Contrar, Recontrar e Sant Vicens)
 Dopo che la briscola è stata definita, in senso antiorario i difensori (avversari di chi ha scelto) hanno la facoltà di scommettere:
 1.  **Contrar (Raddoppio)**: Uno dei difensori dichiara *"Contro"*, raddoppiando il valore della smazzata.
 2.  **Recontrar (Contro-raddoppio)**: In risposta al Contro, uno dei membri della coppia che ha fatto briscola può dichiarare *"Recontro"*, portando il moltiplicatore a 4x.
@@ -50,7 +50,7 @@ Dopo che la briscola è stata definita, in senso antiorario i difensori (avversa
 
 ---
 
-### Regole della Presa Orientale (Variante Scientifica)
+## Regole della Presa Orientale (Variante Scientifica)
 
 Si gioca in senso antiorario. Il primo di mano cala una carta qualsiasi. Le regole di giocata della **Variante Orientale** (la più diffusa e accademica) sono rigidissime e ordinate per priorità assoluta:
 
@@ -64,7 +64,7 @@ Si gioca in senso antiorario. Il primo di mano cala una carta qualsiasi. Le rego
 
 ---
 
-### Calcolo del Punteggio e Vittoria
+## Calcolo del Punteggio e Vittoria
 
 Al termine delle 12 prese, ciascuna coppia conta i punti accumulati (punti delle carte + 1 punto per ogni presa vinta).
 *   La soglia di pareggio è di **36 punti**.

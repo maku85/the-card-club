@@ -6,7 +6,7 @@ object: Aggiudicarsi la smazzata vincendo almeno 3 delle 5 prese disponibili, op
 variants: Watten Bavarese (con i 3 Kritische fissi), Watten Tirolese (con il Weli e obbligo di risposta a briscola), Blind Watten (scommesse e briscola cieche, tipico dell'Alto Adige).
 ---
 
-### Introduzione e Filosofia
+## Introduzione e Filosofia
 
 Il **Watten** è la voce stessa delle Alpi. È uno dei giochi di carte più popolari, conviviali e caratteristici dell'arco alpino, diffuso capillarmente in Baviera (Germania meridionale), nel Tirolo austriaco e in tutto il Trentino-Alto Adige (dove è una vera e propria istituzione sociale di osterie e circoli).
 
@@ -14,12 +14,12 @@ La bellezza impareggiabile del Watten risiede nella sua natura psicologica: è u
 
 ---
 
-### Le Carte e la Gerarchia dei Trionfi
+## Le Carte e la Gerarchia dei Trionfi
 
 Si gioca con un **mazzo tedesco da 32 carte** (Baviera) o **33 carte** (Tirolo, dove si aggiunge la carta jolly **WELI**, che corrisponde al 6 di Campanelli).
 La gerarchia delle carte varia a seconda delle dichiarazioni di inizio turno, ma è sormontata da una serie di trionfi assoluti detti **Kritische** (I Critici), seguiti dal **Hauptschlag** (Rechte) e dai **Blinde** (Linken).
 
-#### I. I "Kritische" (I Critici - Trionfi Assoluti Fissi)
+### I. I "Kritische" (I Critici - Trionfi Assoluti Fissi)
 Sono le tre carte più forti in assoluto dell'intero gioco, indipendentemente dalla briscola e dal rango dichiarati:
 1.  **Maxi**: Il Re di Cuori (*Herz-König*) - la carta sovrana assoluta.
 2.  **Belli**: Il Sette di Campanelli (*Schellen-7*) - seconda carta più forte.
@@ -27,19 +27,19 @@ Sono le tre carte più forti in assoluto dell'intero gioco, indipendentemente da
 
 *Nota*: Nel Watten tirolese, il **WELI** (6 di Campanelli) si inserisce come trionfo permanente al di sotto di questi tre, ma sopra tutte le altre briscole.
 
-#### II. Il "Hauptschlag" (La briscola eletta / Rechte)
+### II. Il "Hauptschlag" (La briscola eletta / Rechte)
 È la carta che corrisponde esattamente al **rango** (Schlag) e al **seme** (Trumpf) dichiarati per il turno (ad esempio, se il rango è il 10 e il seme è Foglie, il Hauptschlag è il *10 di Foglie*). Viene posizionata gerarchicamente subito sotto i tre Kritische.
 
-#### III. I "Blinde" (I Ciechi / Linken)
+### III. I "Blinde" (I Ciechi / Linken)
 Sono le altre tre carte appartenenti al rango dichiarato (Schlag) ma degli altri semi (ad esempio, gli altri tre 10). Hanno lo stesso identico valore tra loro: in caso di parità all'interno di una presa, la prima carta calata sul tavolo cattura le altre.
 
-#### IV. Le Briscole e le Carte Ordinarie
+### IV. Le Briscole e le Carte Ordinarie
 Sotto i Blinde si collocano le rimanenti carte del **seme di briscola** (in ordine decrescente: Asso, Re, Ober, Unter, 10, 9, 8, 7, escludendo le carte già classificate come Kritische o Schlag).
 Infine, vi sono le carte degli altri semi ordinari, anch'esse private del rango Schlag.
 
 ---
 
-### La Fase delle Dichiarazioni (Dichiarare Seme e Rango)
+## La Fase delle Dichiarazioni (Dichiarare Seme e Rango)
 
 Ciascun giocatore riceve **5 carte** (generalmente distribuite in gruppi da 3 e poi da 2).
 Prima che le carte vengano giocate, avvengono due dichiarazioni pubbliche fondamentali che definiscono il set di trionfi del turno:
@@ -49,7 +49,7 @@ Prima che le carte vengano giocate, avvengono due dichiarazioni pubbliche fondam
 
 ---
 
-### Il Gioco della Presa
+## Il Gioco della Presa
 
 Il primo di mano (Ansager) cala la prima carta. Si gioca in senso orario.
 *   **Libertà Assoluta di Scarto**: Nella versione classica del Watten **non c'è alcun obbligo di rispondere al seme** né di tagliare con una briscola. Un giocatore può scartare o bluffare liberamente in qualsiasi momento.
@@ -58,7 +58,7 @@ Il primo di mano (Ansager) cala la prima carta. Si gioca in senso orario.
 
 ---
 
-### Le Scommesse e i Rilanci ("Gehen o Schauen")
+## Le Scommesse e i Rilanci ("Gehen o Schauen")
 
 Il punteggio standard per la vittoria di una smazzata è di **2 punti**. La partita intera si gioca al raggiungimento degli **11 punti** (Baviera) o **15 punti** (Tirolo).
 Il Watten si accende ed assume toni altamente strategici grazie ai rilanci:
@@ -72,7 +72,7 @@ Il Watten si accende ed assume toni altamente strategici grazie ai rilanci:
 
 ---
 
-### I Segnali d'Intesa (Mimi e Smorfie)
+## I Segnali d'Intesa (Mimi e Smorfie)
 
 Nel Watten è storicamente e tradizionalmente consentito (anzi, incoraggiato!) comunicare in modo cifrato con il proprio partner di gioco attraverso precisi **codici mimici facciali** per indicare il possesso dei trionfi più forti:
 *   *Maxi* (Re di Cuori): Ammiccare o fare un occhiolino.

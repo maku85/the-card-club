@@ -6,7 +6,7 @@ object: Raccogliere almeno 61 dei 120 punti totali del mazzo.
 variants: A coppie (4 o 6 giocatori), briscola chiamata (5 giocatori), briscola a 31, briscola scoperta, briscolone.
 ---
 
-### Carte e punteggio
+## Carte e punteggio
 
 | Carta | Punti |
 |-------|-------|
@@ -19,11 +19,11 @@ variants: A coppie (4 o 6 giocatori), briscola chiamata (5 giocatori), briscola 
 
 Il mazzo vale 120 punti in totale. Vince chi supera i 60.
 
-### Ordine di forza
+## Ordine di forza
 
 Da più forte a più debole: **Asso · 3 · Re · Cavallo · Fante · 7 · 6 · 5 · 4 · 2**
 
-### Svolgimento
+## Svolgimento
 
 1. Il mazziere distribuisce 3 carte a testa in senso antiorario. La carta successiva viene scoperta — il suo seme è la briscola per tutta la mano; resta visibile sotto al mazzo.
 2. Attacca per primo chi non ha dato le carte (a due giocatori) o il giocatore alla destra del mazziere (a più giocatori).
@@ -34,23 +34,23 @@ Da più forte a più debole: **Asso · 3 · Re · Cavallo · Fante · 7 · 6 · 
 7. Quando il mazzo è esaurito, l'ultima carta da pescare è la briscola scoperta — spetta a chi ha perso l'ultima presa.
 8. Si continua a giocare senza pescare finché tutte le carte sono state calate.
 
-### Fine della mano
+## Fine della mano
 
 Si sommano i punti delle carte catturate. Chi raggiunge o supera 61 punti vince. A parità di 60 la mano è patta e si rigioca.
 
-### A quattro giocatori (a coppie)
+## A quattro giocatori (a coppie)
 
 I due giocatori seduti di fronte formano una squadra e sommano i propri punti. Dal secondo giro in poi è consentito comunicare con segnali o parole sulla composizione della propria mano — purché l'avversario possa sentire o vedere.
 
-### A sei giocatori
+## A sei giocatori
 
 Si rimuovono entrambi i 2, riducendo il mazzo a 36 carte. Si formano due squadre da tre; ogni squadra ha un capitano. Valgono le stesse regole sui segnali della versione a coppie.
 
-### A tre giocatori
+## A tre giocatori
 
 Si rimuove un 2, portando il mazzo a 39 carte. Ciascun giocatore gioca per sé; vince chi accumula più punti.
 
-### Varianti
+## Varianti
 
 **Briscola a 31** — La mano si interrompe appena un giocatore dichiara di aver totalizzato 31 o più punti nelle proprie prese. Partite molto più rapide.
 

@@ -6,7 +6,7 @@ object: Arrivare per primi a 11 punti cumulativi su più mani.
 variants: Asso pigliatutto, Scopa d'assi, Scopa di quindici.
 ---
 
-### Il mazzo
+## Il mazzo
 
 Si usa un mazzo da 40 carte. Con i semi italiani (coppe, denari, bastoni, spade) o francesi (cuori, quadri, fiori, picche).
 
@@ -25,13 +25,13 @@ I valori delle carte, dal più alto al più basso:
 | 2 | 2 |
 | Asso | 1 |
 
-### Giocatori
+## Giocatori
 
 Questa scheda descrive la Scopa individuale per **due o tre giocatori**. Le regole di distribuzione, cattura e punteggio qui sotto si applicano a entrambi i numeri.
 
 In quattro si può giocare a Scopa in coppia, ma il punteggio e l'organizzazione delle prese sono di squadra. Per una partita a quattro con regole complete, consulta lo [Scopone](/regole/scopone), che comprende la forma classica a 9 carte e lo Scopone scientifico a 10. Le partite a sei richiedono regole specifiche che questa scheda non tratta.
 
-### Distribuzione
+## Distribuzione
 
 Il mazziere dà tre carte coperte a ciascun giocatore, poi scopre quattro carte al centro del tavolo.
 
@@ -39,7 +39,7 @@ Se sul tavolo appaiono tre o quattro re, si rimescolano tutte le carte e si ridi
 
 Quando i giocatori esauriscono le carte in mano, il mazziere ne distribuisce altre tre a ciascuno — senza aggiungere carte al tavolo. Si continua così fino a esaurire il mazzo (40 carte in tutto).
 
-### Svolgimento
+## Svolgimento
 
 A turno, ogni giocatore cala una carta dalla propria mano. Tre casi possibili:
 
@@ -51,7 +51,7 @@ Se sono possibili sia la cattura singola sia quella multipla, **è obbligatorio 
 
 Le carte catturate si mettono coperte davanti a sé, in un proprio mazzetto.
 
-### Scopa
+## Scopa
 
 Quando una giocata svuota completamente il tavolo, si segna una **scopa**: si appoggia la carta giocata girata di traverso sul proprio mazzetto, come promemoria.
 
@@ -59,7 +59,7 @@ Quando una giocata svuota completamente il tavolo, si segna una **scopa**: si ap
 
 Al termine di ogni mano, le eventuali carte rimaste sul tavolo vanno a chi ha effettuato l'ultima presa.
 
-### Punteggio
+## Punteggio
 
 A fine mano si contano cinque categorie. In caso di parità in una categoria, **nessuno** prende quel punto.
 
@@ -71,7 +71,7 @@ A fine mano si contano cinque categorie. In caso di parità in una categoria, **
 | **Primiera** | 1 punto a chi ha la primiera più alta (v. sotto) |
 | **Scope** | 1 punto per ogni scopa segnata durante la mano |
 
-#### Primiera
+### Primiera
 
 Si calcola prendendo la carta di valore più alto in ciascuno dei quattro semi, secondo questa tabella di punteggio:
 
@@ -88,11 +88,11 @@ Si calcola prendendo la carta di valore più alto in ciascuno dei quattro semi, 
 
 Chi non ha carte in un seme è automaticamente escluso dalla primiera. Chi totalizza la somma più alta vince il punto.
 
-### Fine partita
+## Fine partita
 
 Si giocano più mani finché un giocatore o una squadra raggiunge **11 punti** (in alcune versioni 21). Se entrambi superano la soglia nella stessa mano, vince chi ha più punti; in caso di parità, si continua.
 
-### Varianti principali
+## Varianti principali
 
 **Asso pigliatutto** — Se si cala un asso e non ce n'è già uno sul tavolo, l'asso cattura tutte le carte presenti, segnando una scopa.
 

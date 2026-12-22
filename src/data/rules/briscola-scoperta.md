@@ -6,7 +6,7 @@ object: Totalizzare almeno 61 dei 120 punti disponibili calcolando in anticipo l
 variants: Briscola Tradizionale (a carte coperte).
 ---
 
-### Introduzione e Filosofia
+## Introduzione e Filosofia
 
 La **Briscola Scoperta** (conosciuta anche come *Briscola a Carte Scoperte*) è una variante eccezionale e puramente strategica della Briscola classica testa a testa. Questa versione rivoluziona la natura psicologica del gioco originale: rimuovendo la nebbia di guerra creata dalle mani coperte, trasforma la Briscola in una **battaglia cerebrale ad informazione quasi perfetta, molto vicina al gioco degli scacchi**.
 
@@ -14,7 +14,7 @@ Non essendoci spazio per l'intuito cieco o per il caso, la Briscola Scoperta pre
 
 ---
 
-### Le Carte e i Valori di Presa
+## Le Carte e i Valori di Presa
 
 I valori ed i punteggi delle carte rimangono identici a quelli della Briscola tradizionale:
 1.  **Asso**: 11 punti
@@ -28,7 +28,7 @@ Il totale dei punti-carta presenti nel mazzo è di **120 punti**. Per vincere è
 
 ---
 
-### Il Tavolo a Informazione Perfetta
+## Il Tavolo a Informazione Perfetta
 
 La grande peculiarità della Briscola Scoperta risiede nel setup visivo del tavolo da gioco:
 
@@ -38,7 +38,7 @@ La grande peculiarità della Briscola Scoperta risiede nel setup visivo del tavo
 
 ---
 
-### Svolgimento del Gioco e Tattica "Scacchistica"
+## Svolgimento del Gioco e Tattica "Scacchistica"
 
 Il gioco si sviluppa in senso orario. Il primo di mano cala una delle sue tre carte visibili.
 *   Nessun obbligo di risposta al seme.
@@ -50,7 +50,7 @@ Il gioco si sviluppa in senso orario. Il primo di mano cala una delle sue tre ca
 
 ---
 
-### Strategie di Calcolo Avanzato
+## Strategie di Calcolo Avanzato
 
 Giocare a carte scoperte sblocca tecniche di calcolo incredibilmente affascinanti:
 *   **Controllare le Prese e i Carichi**: Avendo le carte dell'avversario sott'occhio, puoi calcolare esattamente se calare un Asso o un Tre sia sicuro o se l'avversario possieda una briscola per tagliarti.

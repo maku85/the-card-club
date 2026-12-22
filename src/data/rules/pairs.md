@@ -6,21 +6,21 @@ object: Totalizzare più punti possibile abbinando le carte della griglia, fino 
 variants: Conviene usare due mazzi con dorso diverso, per separarli più facilmente a fine partita.
 ---
 
-### Il mazzo
+## Il mazzo
 
 Si gioca in solitario mescolando insieme **due mazzi francesi** da 52 carte, per un totale di 104 carte.
 
-### Preparazione
+## Preparazione
 
 Si dispongono nove carte scoperte in una griglia 3×3. Le carte restanti formano la riserva, tenuta coperta da parte.
 
-### Svolgimento
+## Svolgimento
 
 Si cercano nella griglia gruppi di carte dello **stesso valore**: coppie o tris, di semi qualsiasi. Ogni gruppo trovato si rimuove dalla griglia e si mette da parte, tenendo i gruppi separati tra loro.
 
 Dopo ogni rimozione, si ripristina la griglia a nove carte pescando dalla riserva.
 
-### Punteggio
+## Punteggio
 
 Il punteggio dipende dal tipo di abbinamento trovato:
 
@@ -35,6 +35,6 @@ Il punteggio dipende dal tipo di abbinamento trovato:
 
 Chi riesce a usare **tutte e 104 le carte** senza restare bloccato ottiene un bonus finale di 104 punti.
 
-### Fine partita
+## Fine partita
 
 La partita termina quando tutte le carte sono state abbinate, oppure quando le nove carte in griglia hanno valori tutti diversi tra loro e nessun abbinamento è più possibile.

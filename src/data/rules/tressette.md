@@ -6,11 +6,11 @@ object: Essere la prima coppia a raggiungere 21 punti accumulati tra più mani.
 variants: Spizzichino (2 giocatori), Terziglio/Calabresella (3 giocatori), Quintiglio (5 giocatori), Traversone (a perdere).
 ---
 
-### Ordine di forza
+## Ordine di forza
 
 Da più forte a più debole: **3 · 2 · Asso · Re · Cavallo · Fante · 7 · 6 · 5 · 4**
 
-### Carte e punteggio
+## Carte e punteggio
 
 | Carta | Punti |
 |-------|-------|
@@ -21,7 +21,7 @@ Da più forte a più debole: **3 · 2 · Asso · Re · Cavallo · Fante · 7 · 
 
 I terzi si sommano e si arrotondano per difetto; la mano vale di norma circa 10 punti e 2/3. Le frazioni inferiori a 1/3 si ignorano.
 
-### Svolgimento
+## Svolgimento
 
 1. Il giocatore alla destra del mazziere attacca per primo.
 2. **È obbligatorio rispondere al seme di apertura** se si ha almeno una carta di quel seme; solo in mancanza si può giocare qualsiasi carta.
@@ -29,7 +29,7 @@ I terzi si sommano e si arrotondano per difetto; la mano vale di norma circa 10 
 4. Chi vince la presa attacca il giro successivo.
 5. Si gioca in senso antiorario fino all'esaurimento delle 40 carte (10 prese totali).
 
-### I tre cenni
+## I tre cenni
 
 È vietato comunicare verbalmente con il compagno fuori dal proprio turno. Sono invece ammessi tre segnali precisi, dati giocando una carta in un modo caratteristico:
 
@@ -39,7 +39,7 @@ I terzi si sommano e si arrotondano per difetto; la mano vale di norma circa 10 
 
 I cenni si fanno sia quando si attacca sia quando si risponde, e valgono solo per la mano corrente.
 
-### Dichiarazioni
+## Dichiarazioni
 
 Dopo la prima presa, ciascun giocatore può dichiarare combinazioni in mano al momento della distribuzione. Valgono:
 
@@ -49,15 +49,15 @@ Dopo la prima presa, ciascun giocatore può dichiarare combinazioni in mano al m
 
 Le dichiarazioni si sommano ai punti della mano.
 
-### Fine della mano e punteggio
+## Fine della mano e punteggio
 
 A fine mano ogni coppia conta i punti delle proprie prese (arsi + figure + bonus ultima presa) e aggiunge eventuali dichiarazioni. Il totale viene annotato sul segnapunti; poi si ridistribuisce per la mano successiva. Il mazziere passa al giocatore alla destra.
 
-### Vittoria
+## Vittoria
 
 Vince la partita la prima coppia che raggiunge o supera **21 punti**. Se entrambe ci arrivano nella stessa mano, vince chi ha il punteggio più alto.
 
-### Moltiplicatori speciali
+## Moltiplicatori speciali
 
 Alcune situazioni particolari valgono più di una partita:
 
@@ -68,7 +68,7 @@ Alcune situazioni particolari valgono più di una partita:
 | **Cappottone** — un singolo giocatore vince tutte e 10 le prese da solo | 6 partite |
 | **Stramazzone** — un singolo giocatore raccoglie tutti i punti da solo | 8 partite |
 
-### Varianti
+## Varianti
 
 **Terziglio (Calabresella)** — Versione a tre giocatori. Si rimuove il 4 di un seme (mazzo da 39). Un giocatore sfida gli altri due in solitaria, o si forma una coppia temporanea.
 

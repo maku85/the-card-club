@@ -6,7 +6,7 @@ object: Vincere il maggior numero individuale di prese in una mano per far guada
 variants: Canto (Chanter) con 6 carte extra scambiate, Vittoria per Mordienne (prese consecutive finali).
 ---
 
-### Introduzione e Filosofia
+## Introduzione e Filosofia
 
 L'**Aluette** (conosciuto storicamente anche come *Jeu de la Vache* - il "Gioco della Mucca") è un gioco di carte a prese straordinariamente antico e originale, praticato prevalentemente lungo la costa occidentale della Francia (in Vandea e nella Bretagna meridionale). 
 
@@ -17,24 +17,24 @@ La particolarità assoluta dell'Aluette risiede in tre elementi unici:
 
 ---
 
-### Le Carte e la Gerarchia delle Prese
+## Le Carte e la Gerarchia delle Prese
 
 Si gioca con un **mazzo spagnolo da 48 carte** (dal 1 al 9, più Fante, Cavallo e Re per ciascuno dei quattro semi). 
 Le carte non hanno valori in punti decimali: l'unico obiettivo è vincere la presa. La gerarchia delle prese (dalla carta più forte a quella più debole) è divisa in gruppi ben definiti:
 
-#### I. Le "Luettes" (Le 4 carte supreme)
+### I. Le "Luettes" (Le 4 carte supreme)
 1.  **Il Tre di Denari** (*monsieur*): La carta più forte del gioco.
 2.  **Il Tre di Coppe** (*madame*): La seconda carta più forte.
 3.  **Il Due di Denari** (*le borgne* - il guercio): La terza carta più forte.
 4.  **Il Due di Coppe** (*la vache* - la mucca): La quarta carta più forte.
 
-#### II. I "Doublets" (Le 4 carte intermedie)
+### II. I "Doublets" (Le 4 carte intermedie)
 5.  **Il Nove di Coppe** (*grand-neuf*): Quinta carta.
 6.  **Il Nove di Denari** (*petit-neuf*): Sesta carta.
 7.  **Il Due di Bastoni** (*deux de chêne* - due di quercia): Settima carta.
 8.  **Il Due di Spade** (*deux d'écrit* - due di scrittura): Ottava carta.
 
-#### III. Le Figure e le Scartine (In ordine decrescente)
+### III. Le Figure e le Scartine (In ordine decrescente)
 9.  **I quattro Assi (1)**.
 10. **I quattro Re**.
 11. **I quattro Cavalli**.
@@ -51,14 +51,14 @@ Le carte non hanno valori in punti decimali: l'unico obiettivo è vincere la pre
 
 ---
 
-### La Distribuzione e il "Canto" (Chanter)
+## La Distribuzione e il "Canto" (Chanter)
 
 1. Ciascun giocatore riceve **9 carte coperte** (distribuite in lotti da 3). Le 12 carte rimanenti formano il tallone.
 2. **La Regola del Canto (Chanter)**: Prima dell'inizio della smazzata, se tutti i giocatori sono d'accordo, le 12 carte del tallone vengono distribuite alternativamente al mazziere e al giocatore alla sua sinistra (ricevendo 6 carte extra ciascuno). Questi due giocatori scelgono poi le 6 carte peggiori della propria mano e le scartano coperte, riducendo la mano a 9 carte. Se anche un solo giocatore si oppone, le 12 carte del tallone rimangono inutilizzate e segrete.
 
 ---
 
-### Lo Svolgimento del Gioco e la Presa "Marcita" (Pourri)
+## Lo Svolgimento del Gioco e la Presa "Marcita" (Pourri)
 
 Il giocatore a sinistra del mazziere guida la prima presa giocando una carta.
 *   **Libertà di Giocata**: Non esiste alcun obbligo di rispondere al seme o di tagliare. Ciascuno cala la carta che ritiene più opportuna.
@@ -67,7 +67,7 @@ Il giocatore a sinistra del mazziere guida la prima presa giocando una carta.
 
 ---
 
-### La Vittoria della Smazzata e la "Mordienne"
+## La Vittoria della Smazzata e la "Mordienne"
 
 Al termine delle 9 prese, si calcolano le prese vinte da ciascun singolo giocatore (non la somma della coppia!).
 *   **Assegnazione del Punto**: La coppia del singolo giocatore che ha conquistato il **maggior numero individuale di prese** guadagna **1 punto**. In caso di parità (es. due giocatori hanno fatto 3 prese ciascuno), il punto va a chi ha raggiunto per primo quel numero di prese durante lo svolgimento.
@@ -78,7 +78,7 @@ Un incontro completo dura esattamente **5 smazzate** e la coppia con più punti 
 
 ---
 
-### Il Codice delle Smorfie (I Cenni dell'Aluette)
+## Il Codice delle Smorfie (I Cenni dell'Aluette)
 
 La parte più divertente ed iconica del gioco sono i segnali visivi ammessi tra compagni:
 *   **Monsieur (3 di Denari)**: Si sollevano le sopracciglia o si guarda verso l'alto.

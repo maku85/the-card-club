@@ -6,7 +6,7 @@ object: Raggiungere per primi la soglia di 31 punti complessivi conquistati nell
 variants: Briscola al Monte, Briscola Tradizionale (giocata a 61 punti).
 ---
 
-### Introduzione e Filosofia
+## Introduzione e Filosofia
 
 La **Briscola a 31** (spesso detta *Briscola al Monte* o *Briscola dell'Oste*) è una variante adrenalinica, fulminea e goliardica della Briscola classica testa a testa. Tradizionalmente nata nei bar, nelle osterie e nei circoli ricreativi italiani, viene giocata per disputarsi piccole scommesse veloci o, popolarissima, per **decidere chi pagherà il prossimo giro di consumazioni** al bancone.
 
@@ -14,7 +14,7 @@ Mentre una normale partita a Briscola richiede di sfoltire l'intero mazzo e cont
 
 ---
 
-### Le Carte e i Valori di Presa
+## Le Carte e i Valori di Presa
 
 I valori ed i punteggi delle carte rimangono identici a quelli della Briscola e della Marianna:
 1.  **Asso**: 11 punti
@@ -28,7 +28,7 @@ Il totale dei punti-carta presenti nel mazzo è di **120 punti**.
 
 ---
 
-### Svolgimento del Gioco
+## Svolgimento del Gioco
 
 1.  **La Distribuzione**: Il mazziere distribuisce **3 carte a testa** in senso antiorario. La settima carta viene scoperta sul tavolo e le restanti carte del tallone vi vengono poste sopra di traverso per indicare il **seme di briscola fissa** per il round.
 2.  **La Presa**: Il primo di mano cala una carta. Le regole di presa sono quelle tradizionali della Briscola:
@@ -39,7 +39,7 @@ Il totale dei punti-carta presenti nel mazzo è di **120 punti**.
 
 ---
 
-### La Chiamata dei 31 Punti (La Vittoria o la Sconfitta Istantanea)
+## La Chiamata dei 31 Punti (La Vittoria o la Sconfitta Istantanea)
 
 Il cuore pulsante del gioco risiede nella meccanica di chiusura della mano:
 
@@ -51,7 +51,7 @@ Il cuore pulsante del gioco risiede nella meccanica di chiusura della mano:
 
 ---
 
-### Strategia e Tattica dell'Osteria
+## Strategia e Tattica dell'Osteria
 
 La Briscola a 31 è un concentrato di psicologia:
 *   **Il Rischio di Ritardare**: Se raggiungi 31 punti e decidi di non chiamare subito per sicurezza o per ingannare l'avversario sperando di caricare altri punti, rischi che l'avversario con la presa successiva accumuli a sua volta i punti necessari e fermi la partita prima di te, soffiandoti la vittoria.

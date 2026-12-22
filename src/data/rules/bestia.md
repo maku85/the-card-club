@@ -6,7 +6,7 @@ object: Vincere il maggior numero di prese (su 5 totali) per spartirsi il piatto
 variants: Bestia col Buco, Bestia a un giro di bussata, obbligo d'asso di briscola.
 ---
 
-### Carte e punteggio
+## Carte e punteggio
 
 Il gioco si basa sui valori tradizionali della Briscola. Si usa un mazzo di 40 carte (es. Napoletane).
 
@@ -21,19 +21,19 @@ Il gioco si basa sui valori tradizionali della Briscola. Si usa un mazzo di 40 c
 
 Il mazzo ha un valore complessivo di 120 punti. A differenza della Briscola, però, i punti delle carte non servono a vincere la mano direttamente, ma determinano solo la forza delle carte durante le prese.
 
-### Ordine di forza
+## Ordine di forza
 
 L'ordine di presa segue rigorosamente la forza delle carte, dal più forte al più debole:
 
 **Asso · 3 · Re · Cavallo · Fante · 7 · 6 · 5 · 4 · 2**
 
-### La Preparazione e il Piatto ("La Bestia")
+## La Preparazione e il Piatto ("La Bestia")
 
 1. Ogni giocatore versa una quota d'ingresso pattuita (chiamata "invito") per costituire il piatto iniziale, detto **la bestia**.
 2. Il mazziere distribuisce 5 carte a testa in senso antiorario, una alla volta.
 3. La carta successiva viene scoperta sul tavolo: il suo seme determina la **briscola** (seme di atout) per quella smazzata. Le restanti carte formano il tallone.
 
-### La Dichiarazione e il Cambio Carte
+## La Dichiarazione e il Cambio Carte
 
 A partire dal giocatore alla destra del mazziere e procedendo in senso antiorario, ciascuno deve dichiarare la propria intenzione:
 
@@ -44,7 +44,7 @@ A partire dal giocatore alla destra del mazziere e procedendo in senso antiorari
 
 Tutti i giocatori che decidono di rimanere in gioco pagano una quota aggiuntiva (se pattuita) per partecipare alla sfida.
 
-### Svolgimento delle Prese
+## Svolgimento delle Prese
 
 Il giocatore che ha bussato (o il primo attivo alla destra del mazziere se nessuno ha bussato) gioca la prima carta. Si applicano regole molto rigide durante il gioco della carta:
 
@@ -56,7 +56,7 @@ Il giocatore che ha bussato (o il primo attivo alla destra del mazziere se nessu
 
 La presa viene vinta da chi ha giocato la briscola più alta o, in assenza di briscole, la carta più alta del seme di apertura. Chi vince la presa apre quella successiva.
 
-### Spartizione e Penalità ("Andare in Bestia")
+## Spartizione e Penalità ("Andare in Bestia")
 
 Il piatto accumulato viene diviso in **5 parti uguali**, corrispondenti alle 5 prese disponibili:
 
@@ -66,7 +66,7 @@ Il piatto accumulato viene diviso in **5 parti uguali**, corrispondenti alle 5 p
     *   Se il bussante fa **0 prese**, deve pagare una penale pari a **una volta e mezza (1.5x)** l'intero piatto.
     *   Se il bussante realizza più prese di qualunque altro singolo giocatore, ha diritto a pagare solo la metà della quota d'ingresso nel giro successivo.
 
-### Varianti principali
+## Varianti principali
 
 **Bestia col Buco** — Variante molto diffusa giocata con sole 3 carte a testa. Il mazziere distribuisce 3 carte a ciascuno e posiziona 3 carte coperte sul tavolo sopra la briscola (il "buco"). I giocatori, oltre a poter passare o giocare con le proprie carte, possono decidere di giocare "col buco": scartano le proprie 3 carte e prendono le 3 del buco, assumendosi l'obbligo di giocare qualunque carta vi trovino. In questa variante si giocano 3 prese e il piatto si divide in terzi.
 

@@ -6,7 +6,7 @@ object: Raggiungere o superare 11 (o 21) punti accumulando carte, denari, setteb
 variants: Scopone Scientifico (10 carte in mano, nessuna a terra).
 ---
 
-### Introduzione e Filosofia
+## Introduzione e Filosofia
 
 Lo **Scopone** è uno dei giochi di carte più nobili, amati e intellettualmente stimolanti della tradizione italiana. Strettamente correlato alla **Scopa**, ne eleva all'ennesima potenza la componente strategica e di memoria, eliminando il fattore della pesca turno per turno.
 
@@ -14,22 +14,22 @@ Nello Scopone, tutte le 40 carte del mazzo vengono distribuite all'inizio della 
 
 ---
 
-### La Distribuzione e le Due Modalità
+## La Distribuzione e le Due Modalità
 
 Si gioca rigorosamente in **4 giocatori** divisi in due coppie fisse (i partner siedono uno di fronte all'altro). Il gioco si svolge in senso antiorario.
 
 Esistono due varianti principali per iniziare la partita:
 
-#### 1. Scopone Classico (o Scopone a 9 carte)
+### 1. Scopone Classico (o Scopone a 9 carte)
 Il mazziere distribuisce **9 carte a testa** coperte (in tre passaggi da 3 carte) e posiziona **4 carte scoperte sul tavolo** al centro.
 *   *Nota speciale*: Se tra le 4 carte scoperte iniziali sul tavolo compaiono 3 o 4 Re, la smazzata viene annullata, le carte si rimescolano e si distribuiscono nuovamente (in quanto con 3/4 Re le scope sarebbero impossibili).
 
-#### 2. Scopone Scientifico (o Scopone a 10 carte)
+### 2. Scopone Scientifico (o Scopone a 10 carte)
 La variante più famosa e strategica: il mazziere distribuisce **10 carte a testa** a tutti i giocatori. **Nessuna carta viene posizionata sul tavolo** all'inizio. Il primo giocatore di mano cala una carta su un tavolo vuoto, dando avvio alle danze.
 
 ---
 
-### Lo Svolgimento del Gioco
+## Lo Svolgimento del Gioco
 
 Le regole di cattura delle carte sono identiche alla Scopa:
 1.  **Cattura per Valore**: Una carta calata dalla mano prende una carta di pari valore sul tavolo (es. un 7 prende un 7).
@@ -37,13 +37,13 @@ Le regole di cattura delle carte sono identiche alla Scopa:
 3.  **Obbligo della Carta Singola**: Se una carta giocata corrisponde sia a una carta singola sia alla somma di più carte sul tavolo, il giocatore **è obbligato a catturare la carta singola** (es. con un 7 a terra e un 5 e un 2 a terra, un 7 giocato deve prendere il 7 singolo).
 4.  **Calata**: Se la carta giocata non effettua alcuna cattura, rimane scoperta sul tavolo a disposizione per le prese future.
 
-#### Il Destino delle Ultime Carte
+### Il Destino delle Ultime Carte
 Esaurite tutte le carte in mano dei giocatori, le eventuali carte rimaste scoperte sul tavolo vengono raccolte dalla coppia che ha effettuato l'ultima presa.
 - **La Regola della Scopa all'Ultima Mano**: Effettuare una cattura che svuota il tavolo all'ultimo turno dell'intera smazzata **non vale mai come punto scopa** (a differenza delle mani precedenti, dove svuotare il tavolo assegna 1 punto scopa). Nello Scopone Scientifico, tuttavia, in alcune varianti locali è consentito il punto scopa all'ultima mano al mazziere se la sua ultima carta cattura tutte le carte a terra.
 
 ---
 
-### Il Calcolo del Punteggio
+## Il Calcolo del Punteggio
 
 Al termine di ciascuna smazzata, le coppie contano i punti accumulati:
 *   **Le Scope**: 1 punto per ogni Scopa effettuata durante il gioco.
@@ -58,7 +58,7 @@ La partita viene vinta dalla coppia che per prima raggiunge o supera gli **11 pu
 
 ---
 
-### Tattiche e Strategie Fondamentali
+## Tattiche e Strategie Fondamentali
 
 Lo Scopone è considerato un gioco "scientifico" per la profondità delle sue dinamiche:
 

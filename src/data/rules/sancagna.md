@@ -6,7 +6,7 @@ object: Raggiungere 21 o più punti tramite le prese per dichiararsi fuori ("chi
 variants: Variante a 6 giocatori (tre coppie), Variante a 2 giocatori.
 ---
 
-### Introduzione e Filosofia
+## Introduzione e Filosofia
 
 La **Sancagna** è un gioco di carte a prese e punteggio straordinariamente raro ed evocativo, diffuso in modo quasi esclusivo tra i pescatori dell'isola di **Burano**, nella laguna nord di Venezia. 
 
@@ -14,12 +14,12 @@ Giocata tradizionalmente nelle osterie dell'isola, la Sancagna è una battaglia 
 
 ---
 
-### Le Carte e il Sistema di Punteggio
+## Le Carte e il Sistema di Punteggio
 
 Si gioca con un **mazzo veneto da 52 carte** (stile *Trevigiane* o *Trevisane*), composto da quattro semi: Spade, Bastoni, Coppe e Denari.
 La gerarchia di presa e i valori in punti delle carte variano radicalmente a seconda che si tratti del **seme di briscola (atout)** o dei **semi normali**:
 
-#### 1. Nel Seme di Briscola (30 punti totali)
+### 1. Nel Seme di Briscola (30 punti totali)
 La gerarchia delle carte (dalla più forte alla più debole) e il rispettivo valore sono:
 1.  **Il Re (K)** (*bù* o *vecion*): La carta assoluta del gioco. Vale **8 punti**.
 2.  **Il Fante (J)** (*vecia*): Seconda carta. Vale **6 punti**.
@@ -31,7 +31,7 @@ La gerarchia delle carte (dalla più forte alla più debole) e il rispettivo val
 8.  **Il Cavallo (Q)**: Vale **1 punto**.
 9.  *Le Scartine* (9, 8, 7, 6, 5): Non hanno alcun valore di presa né di punteggio (**0 punti**).
 
-#### 2. Nei Semi Normali (14 punti per seme)
+### 2. Nei Semi Normali (14 punti per seme)
 La gerarchia e il valore delle carte nei tre semi non-briscola sono:
 1.  **Il Quattro (4)** (*gnagnà*): La carta più forte per presa in assenza di briscola. Vale **4 punti**.
 2.  **Il Tre (3)**: Vale **3 punti**.
@@ -47,7 +47,7 @@ La somma totale dei punti disponibili nel mazzo è pari a **72 punti** (30 di br
 
 ---
 
-### La Distribuzione delle Carte e il "Bacio della Tavola"
+## La Distribuzione delle Carte e il "Bacio della Tavola"
 
 1. Si gioca in 4 in senso antiorario. Il mazziere distribuisce a ciascun giocatore **6 carte** (in lotti da 3).
 2. La carta successiva viene girata scoperta sul tavolo per determinare il **seme di briscola**.
@@ -55,7 +55,7 @@ La somma totale dei punti disponibili nel mazzo è pari a **72 punti** (30 di br
 
 ---
 
-### Lo Svolgimento del Gioco e la Risposta al Seme
+## Lo Svolgimento del Gioco e la Risposta al Seme
 
 Il giocatore a destra del mazziere apre la prima mano calando una carta.
 *   **Regola del Rispondi o Taglia**: I giocatori sono obbligati a rispondere giocando una carta dello stesso seme calato. Se non possiedono carte di quel seme, **sono obbligati a giocare una briscola (tagliare)**.
@@ -64,7 +64,7 @@ Il giocatore a destra del mazziere apre la prima mano calando una carta.
 
 ---
 
-### I Cenni Silenziosi (Il Codice di Burano)
+## I Cenni Silenziosi (Il Codice di Burano)
 
 La Sancagna è celebre per i segnali visivi con cui i compagni si scambiano informazioni sulle carte forti in proprio possesso. La comunicazione deve essere impercettibile agli avversari e coordinata da un "Capitano" di coppia. I segnali classici includono:
 *   **Il Re di Briscola (*vecion*)**: Si strizza un occhio o si stringono le labbra.
@@ -74,7 +74,7 @@ La Sancagna è celebre per i segnali visivi con cui i compagni si scambiano info
 
 ---
 
-### La Chiusura ("Chiamarsi Fuori")
+## La Chiusura ("Chiamarsi Fuori")
 
 L'obiettivo di una smazzata è accumulare almeno **21 punti** nelle proprie prese (sommati agli eventuali punti in eccedenza ereditati dalla smazzata precedente).
 *   **Chiamarsi fuori**: Al termine di una qualsiasi presa, un membro della coppia che ha vinto la presa può dichiarare a voce alta di essersi *"chiamato fuori"*, interrompendo il gioco.

@@ -6,7 +6,7 @@ object: Raggiungere almeno 61 punti in coppia (il Chiamante e il Compagno Mister
 variants: Subito al Due, Prima mano al buio, Licitazione a punti, Col Monte (variante siciliana).
 ---
 
-### Carte e punteggio
+## Carte e punteggio
 
 Il gioco si basa sui valori tradizionali della Briscola. Si usa un mazzo di 40 carte (es. Napoletane).
 
@@ -21,7 +21,7 @@ Il gioco si basa sui valori tradizionali della Briscola. Si usa un mazzo di 40 c
 
 Il totale dei punti disponibili nel mazzo è **120**. Per vincere la partita, la squadra del chiamante deve totalizzare almeno **61 punti** (o di più se dichiarato in asta). Gli oppositori vincono se la coppia fa 60 punti o meno.
 
-### Ordine di forza
+## Ordine di forza
 
 L'ordine di presa nei singoli semi, dal più forte al più debole, è:
 
@@ -29,7 +29,7 @@ L'ordine di presa nei singoli semi, dal più forte al più debole, è:
 
 ---
 
-### La Distribuzione e la Licitazione (Asta)
+## La Distribuzione e la Licitazione (Asta)
 
 Il mazziere distribuisce **tutte le 40 carte** ai 5 giocatori (8 carte a testa), in senso antiorario.
 
@@ -50,7 +50,7 @@ Subito dopo, si avvia l'asta per determinare chi sarà il **Chiamante** (il capo
 
 ---
 
-### Svolgimento del Gioco
+## Svolgimento del Gioco
 
 Il giocatore alla destra del mazziere gioca la prima carta. Si procede in senso antiorario:
 
@@ -61,7 +61,7 @@ Il giocatore alla destra del mazziere gioca la prima carta. Si procede in senso 
 
 ---
 
-### Il Punteggio
+## Il Punteggio
 
 Al termine delle 8 prese, le due squadre calcolano la somma dei punti delle proprie carte. I punteggi standard assegnati in classifica sono:
 
@@ -74,12 +74,12 @@ Se il Chiamante ha **giocato da solo** (chiamandosi in mano):
 - In caso di **vittoria**: il Chiamante guadagna **+4** punti e ciascuno dei 4 oppositori perde **-1** punto.
 - In caso di **sconfitta**: il Chiamante perde **-4** punti e ciascuno dei 4 oppositori guadagna **+1** punto.
 
-#### Il Cappotto
+### Il Cappotto
 Se una delle due squadre riesce a vincere **tutte le 8 prese** della mano, tutti i punteggi assegnati (positivi e negativi) vengono **raddoppiati**.
 
 ---
 
-### Varianti Principali
+## Varianti Principali
 
 **Subito al Due (o Briscola Bugiarda)**
 In questa variante estremamente popolare, l'asta non si fa sul valore della carta (che è **sempre il Due**), ma sul **punteggio minimo** che il Chiamante si impegna a realizzare con il suo compagno.

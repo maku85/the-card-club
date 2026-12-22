@@ -6,7 +6,7 @@ object: Totalizzare almeno 61 punti dei 120 disponibili per aggiudicarsi la smaz
 variants: Risposta al seme obbligatoria (tattica principale) vs risposta al seme facoltativa (variante semplificata).
 ---
 
-### Carte e punteggio
+## Carte e punteggio
 
 Il gioco si basa sui valori tradizionali della Briscola. Si usa un mazzo di 40 carte (es. Napoletane).
 
@@ -21,7 +21,7 @@ Il gioco si basa sui valori tradizionali della Briscola. Si usa un mazzo di 40 c
 
 Il totale dei punti disponibili nel mazzo è **120**. Vince la smazzata chi accumula almeno **61 punti** nelle proprie prese. Se entrambi realizzano 60 punti la mano è patta.
 
-### Ordine di forza
+## Ordine di forza
 
 L'ordine di presa all'interno di ciascun seme, dal più forte al più debole, è:
 
@@ -29,7 +29,7 @@ L'ordine di presa all'interno di ciascun seme, dal più forte al più debole, è
 
 ---
 
-### La Distribuzione e Svolgimento
+## La Distribuzione e Svolgimento
 
 Il mazziere distribuisce **5 carte a testa** (invece delle solite 3 della Briscola classica) ai due giocatori, alternandole una alla volta. Le restanti carte formano il tallone coperto.
 
@@ -37,7 +37,7 @@ A differenza della Briscola tradizionale:
 - **Non c'è seme di briscola**: non viene scoperta alcuna carta sotto al mazzo. Nessun seme comanda sugli altri.
 - **Vince il seme di apertura**: una presa viene vinta semplicemente da chi cala la carta di valore più alto del seme giocato dal primo giocatore.
 
-#### La Regola dell'Obbligo di Risposta (*Follow Suit*)
+### La Regola dell'Obbligo di Risposta (*Follow Suit*)
 
 Durante il gioco delle prese, si applica una regola fondamentale che stravolge la tattica rispetto alla Briscola classica:
 
@@ -49,7 +49,7 @@ Al termine di ogni presa, ciascun giocatore pesca una carta dal tallone (partend
 
 ---
 
-### Punteggio e Vittoria Finale
+## Punteggio e Vittoria Finale
 
 Al termine della mano, i giocatori contano i punti accumulati nelle proprie prese.
 
@@ -58,7 +58,7 @@ Al termine della mano, i giocatori contano i punti accumulati nelle proprie pres
 
 ---
 
-### Varianti principali
+## Varianti principali
 
 **Briscolone Libero (senza obbligo di seme)**
 Una variante semplificata in cui non vige l'obbligo di rispondere al seme. Ciascun giocatore è libero di calare qualsiasi carta. Poiché non esiste la briscola, vince sempre la carta più alta del seme di apertura, rendendo il gioco molto più incentrato sulla fortuna che sulla strategia del cambio carte.

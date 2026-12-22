@@ -6,7 +6,7 @@ object: Raggiungere 41 punti effettuando prese con carte di alto valore del Tres
 variants: Maraffone (Forlì), Marafone, Maraffa, Marafon, Trionfo (variante a 5 giocatori).
 ---
 
-### Introduzione e Filosofia
+## Introduzione e Filosofia
 
 Il **Beccaccino** (storicamente noto anche come **Maraffone**, **Marafone**, **Maraffa** o **Marafon** a seconda della zona della Romagna) è uno dei giochi di carte più rappresentativi e passionali dell'Emilia-Romagna.
 
@@ -14,7 +14,7 @@ Nato come evoluzione del **Tressette**, introduce una novità rivoluzionaria: il
 
 ---
 
-### Le Carte e la Forza di Presa
+## Le Carte e la Forza di Presa
 
 Si gioca con un mazzo da **40 carte romagnole** (o mazzi italiani equivalenti).
 La gerarchia delle carte (esattamente come nel Tressette) e il loro valore in punti sono:
@@ -26,7 +26,7 @@ La gerarchia delle carte (esattamente come nel Tressette) e il loro valore in pu
 
 ---
 
-### La Distribuzione e la Scelta della Briscola (Il Battezzare)
+## La Distribuzione e la Scelta della Briscola (Il Battezzare)
 
 Si gioca rigorosamente in **4 giocatori** divisi in due coppie fisse (i compagni siedono uno di fronte all'altro). Il giro si svolge in senso antiorario.
 
@@ -36,19 +36,19 @@ Si gioca rigorosamente in **4 giocatori** divisi in due coppie fisse (i compagni
 
 ---
 
-### Lo Svolgimento del Gioco
+## Lo Svolgimento del Gioco
 
 Il battezzante guida la prima presa calando una carta.
 - **Obbligo di Risposta al Seme**: I giocatori sono **obbligati** a rispondere al seme giocato se ne possiedono una carta.
 - **Il Taglio**: Se un giocatore non possiede carte del seme giocato, può scegliere di **tagliare** giocando una carta di briscola, oppure di scartare una carta di un altro seme.
 - La presa viene vinta dalla carta più alta del seme giocato, a meno che non siano state giocate briscole; in tal caso, la presa va alla briscola più alta. Chi vince la presa guida quella successiva.
 
-#### La Dichiarazione della Marafona (o Cricca)
+### La Dichiarazione della Marafona (o Cricca)
 Durante la prima presa della smazzata, qualsiasi giocatore che possiede in mano i **tre onori di briscola (il 3, il 2 e l'Asso di briscola)** può dichiarare a voce alta la **"Marafona"** (o *"Cricca"*, *"Maraffa"*) mostrando le tre carte. Questo assegna istantaneamente **3 punti extra** alla sua coppia.
 
 ---
 
-### I "Canti" di Gioco (Le Dichiarazioni Romagnole)
+## I "Canti" di Gioco (Le Dichiarazioni Romagnole)
 
 Quando un giocatore guida una nuova presa (cioè cala la prima carta di quel turno), può accompagnare la calata con un annuncio verbale codificato:
 *   **"Busso" (o battere sul tavolo)**: Invita il partner a giocare la sua carta più alta del seme calato e, qualora vinca la presa, a rigiocare lo stesso seme al turno successivo.
@@ -59,14 +59,14 @@ Quando un giocatore guida una nuova presa (cioè cala la prima carta di quel tur
 
 ---
 
-### Il Punteggio e la Vittoria
+## Il Punteggio e la Vittoria
 
 Alla fine delle 10 prese si calcolano i punti:
 - L'assegnazione dei punti segue lo standard del Tressette: **Asso = 1 punto**, **Tre, Due, Figure = 1/3 di punto**.
 - L'**Ultima Presa** assegna **1 punto aggiuntivo**.
 - La somma totale delle carte del mazzo più l'ultima presa è pari a **11 punti e 2/3** (i terzi di punto in eccesso vengono scartati). Di conseguenza, su ogni smazzata vengono distribuiti complessivamente **11 punti** (ai quali si aggiungono i 3 punti di un'eventuale Marafona).
 
-#### La Chiamata Fuori ("Chiamarsi Fuori")
+### La Chiamata Fuori ("Chiamarsi Fuori")
 La prima coppia che raggiunge **41 punti** (o 31 punti a seconda dell'accordo iniziale) vince la partita.
 Durante lo svolgimento di una mano, un giocatore può interrompere immediatamente il gioco dichiarando a voce alta di aver raggiunto la soglia dei 41 punti (sommando mentalmente i punti delle proprie prese in corso e le eventuali Marafone).
 - *Attenzione*: Le prese passate non possono essere consultate. Se la verifica dà ragione al dichiarante, la sua coppia vince all'istante. Se invece ha calcolato male, la coppia **perde automaticamente la partita**.

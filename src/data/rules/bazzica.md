@@ -6,7 +6,7 @@ object: Raggiungere o superare 21 (o 31) punti effettuando le classiche prese de
 variants: Sbarazzina (variante emiliana).
 ---
 
-### Introduzione e Filosofia
+## Introduzione e Filosofia
 
 La **Bazzica** (nota anche come **Scopa Bazzica**) è una variante tradizionale a due giocatori della **Scopa**, diffusa storicamente in varie regioni italiane, in particolare in Emilia-Romagna.
 
@@ -14,7 +14,7 @@ La particolarità assoluta che rende il gioco unico e altamente competitivo cons
 
 ---
 
-### Lo Svolgimento del Gioco e la Scopa Base
+## Lo Svolgimento del Gioco e la Scopa Base
 
 Le regole di base per la cattura e lo svolgimento delle prese sono esattamente le stesse della **Scopa** tradizionale:
 - **Distribuzione**: Vengono distribuite **3 carte a testa** e **4 carte scoperte sul tavolo**.
@@ -28,7 +28,7 @@ Le regole di base per la cattura e lo svolgimento delle prese sono esattamente l
 
 ---
 
-### La Dichiarazione dei "Buongiochi"
+## La Dichiarazione dei "Buongiochi"
 
 La vera anima della Bazzica risiede nella dichiarazione delle combinazioni in mano all'inizio di ogni smazzata da 3 carte (appena distribuite dal mazziere e prima di iniziare a giocare).
 
@@ -38,7 +38,7 @@ Le due combinazioni possibili sono:
     - *Esempio*: Un giocatore riceve `Asso + Due + Cinque` (totale 8): ha una Bazzica.
 2.  **Il Bazzicotto (10 punti)**: Tre carte dello **stesso valore** (es. tre Assi, tre Fanti, tre Cinque).
 
-#### La Regola dello Scontro (La resa dei conti)
+### La Regola dello Scontro (La resa dei conti)
 Per riscuotere i punti delle combinazioni:
 1. All'inizio del turno, prima di calare la prima carta, entrambi i giocatori dichiarano a voce alta se possiedono una combinazione ("Bazzica!" o "Bazzicotto!"). Le carte della combinazione **devono essere mostrate**.
 2. **Solo il giocatore con la combinazione migliore ottiene i punti corrispondenti**, mentre l'avversario rimane a bocca asciutta!
@@ -49,7 +49,7 @@ Per riscuotere i punti delle combinazioni:
 
 ---
 
-### La Variante Emiliana: La Sbarazzina
+## La Variante Emiliana: La Sbarazzina
 
 In Emilia è diffusissima la **Sbarazzina**, una versione alternativa della Bazzica con leggere variazioni:
 *   Si gioca a **Scopa d'Assi**: l'Asso prende tutte le carte a terra, ma in questo caso **non vale come punto scopa**.
