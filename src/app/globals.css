@@ -2639,3 +2639,26 @@ button.logo {
     align-items: center;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .card:hover,
+  .card:focus-within,
+  .card.is-highlighted,
+  .card-deckback:hover,
+  .mazzi-cover-container:hover .mazzi-cover-img {
+    transform: none !important;
+  }
+
+  .mini-card {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
