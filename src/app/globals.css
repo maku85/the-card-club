@@ -2314,6 +2314,18 @@ a {
   text-align: left !important;
 }
 
+.score-category-help {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--sans-font);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.35;
+  text-transform: none;
+  color: var(--ink-soft);
+}
+
 .score-result-banner {
   text-align: center;
   font-family: var(--mono-font);

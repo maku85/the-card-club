@@ -25,6 +25,7 @@ export interface ScoreCategory {
   key: string;
   label: string;
   maxPerHand?: number;
+  help?: string;
 }
 
 export interface GameScoring {

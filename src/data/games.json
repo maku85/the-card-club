@@ -668,11 +668,31 @@
     },
     "scoring": {
       "categories": [
-        { "key": "carte", "label": "Carte", "maxPerHand": 1 },
-        { "key": "denari", "label": "Denari", "maxPerHand": 1 },
-        { "key": "settebello", "label": "Settebello", "maxPerHand": 1 },
-        { "key": "primiera", "label": "Primiera", "maxPerHand": 1 },
-        { "key": "scope", "label": "Scope" }
+        {
+          "key": "carte",
+          "label": "Carte",
+          "maxPerHand": 1,
+          "help": "1 punto a chi ha preso più carte"
+        },
+        {
+          "key": "denari",
+          "label": "Denari",
+          "maxPerHand": 1,
+          "help": "1 punto a chi ha preso più denari"
+        },
+        {
+          "key": "settebello",
+          "label": "Settebello",
+          "maxPerHand": 1,
+          "help": "1 punto a chi ha preso il sette di denari"
+        },
+        {
+          "key": "primiera",
+          "label": "Primiera",
+          "maxPerHand": 1,
+          "help": "1 punto a chi ha la primiera più alta"
+        },
+        { "key": "scope", "label": "Scope", "help": "1 punto per ogni scopa" }
       ],
       "unit": "player",
       "winTarget": 11
@@ -699,11 +719,31 @@
     },
     "scoring": {
       "categories": [
-        { "key": "carte", "label": "Carte", "maxPerHand": 1 },
-        { "key": "denari", "label": "Denari", "maxPerHand": 1 },
-        { "key": "settebello", "label": "Settebello", "maxPerHand": 1 },
-        { "key": "primiera", "label": "Primiera", "maxPerHand": 1 },
-        { "key": "scope", "label": "Scope" }
+        {
+          "key": "carte",
+          "label": "Carte",
+          "maxPerHand": 1,
+          "help": "1 punto alla coppia con più carte"
+        },
+        {
+          "key": "denari",
+          "label": "Denari",
+          "maxPerHand": 1,
+          "help": "1 punto alla coppia con più denari"
+        },
+        {
+          "key": "settebello",
+          "label": "Settebello",
+          "maxPerHand": 1,
+          "help": "1 punto alla coppia che ha preso il sette di denari"
+        },
+        {
+          "key": "primiera",
+          "label": "Primiera",
+          "maxPerHand": 1,
+          "help": "1 punto alla coppia con la primiera più alta"
+        },
+        { "key": "scope", "label": "Scope", "help": "1 punto per ogni scopa della coppia" }
       ],
       "unit": "team",
       "winTarget": 11

@@ -774,7 +774,12 @@ function Scoreboard({
   };
 
   const reset = () => {
-    if (window.confirm('Vuoi azzerare i punti?')) setRounds([]);
+    if (window.confirm('Nuova partita? Azzererai punti e bozze. I nomi restano salvati.')) {
+      setRounds([]);
+      setCurrentRound(emptyRow(numPlayers));
+      setCurrentCategoryRound(emptyCategoryRound(numPlayers));
+      setShowErrors(false);
+    }
   };
 
   return (
@@ -945,7 +950,10 @@ function Scoreboard({
             {formCategories ? (
               formCategories.map((cat, rowIndex) => (
                 <tr key={cat.key}>
-                  <td className="score-round-label">{cat.label}</td>
+                  <td className="score-round-label">
+                    <span>{cat.label}</span>
+                    {cat.help && <small className="score-category-help">{cat.help}</small>}
+                  </td>
                   {Array.from({ length: numPlayers }).map((_, i) => (
                     <td key={i}>
                       <ScoreInput
@@ -998,12 +1006,18 @@ function Scoreboard({
         </table>
 
         <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '32px' }}>
-          <button type="button" className="chip" onClick={editing ? endEdit : reset}>
-            {editing ? 'Annulla modifica' : 'Azzera'}
+          <button
+            type="button"
+            className="chip"
+            disabled={saveFailed}
+            onClick={editing ? endEdit : reset}
+          >
+            {editing ? 'Annulla modifica' : 'Nuova partita'}
           </button>
           <button
             type="button"
             className="chip"
+            disabled={saveFailed}
             style={{ background: 'var(--ink)', color: 'var(--bg)', borderColor: 'var(--ink)' }}
             onClick={submitRound}
           >
