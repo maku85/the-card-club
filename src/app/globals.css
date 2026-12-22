@@ -351,6 +351,10 @@ a {
 }
 
 @media (max-width: 600px) {
+  .card-deckback {
+    display: none;
+  }
+
   .filters-toggle {
     display: flex;
     align-items: center;
