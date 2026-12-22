@@ -66,6 +66,16 @@ export default async function RulesPage({ params }: PageProps) {
     .filter((g): g is (typeof games)[number] => g !== undefined);
 
   const isRed = game.suit === '♥' || game.suit === '♦';
+  const preparationItems = rules
+    ? [
+        ['Mazzo e distribuzione', rules.setup],
+        ['Obiettivo', rules.object],
+        ['Varianti', rules.variants],
+      ].filter(
+        (item): item is [string, string] =>
+          typeof item[1] === 'string' && item[1].trim().length > 0,
+      )
+    : [];
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -129,6 +139,20 @@ export default async function RulesPage({ params }: PageProps) {
           </header>
 
           <TavoloVirtuale game={game} />
+
+          {preparationItems.length > 0 && (
+            <section className="sheet-preparation" aria-labelledby="sheet-preparation-title">
+              <h2 id="sheet-preparation-title">Prima di iniziare</h2>
+              <dl>
+                {preparationItems.map(([label, value]) => (
+                  <div key={label}>
+                    <dt>{label}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          )}
 
           {rules ? (
             <div
