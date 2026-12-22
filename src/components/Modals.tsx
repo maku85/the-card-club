@@ -5,6 +5,7 @@ import type React from 'react';
 import { Fragment, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { DECK_TO_TAB } from '@/lib/decks';
 import { complexityDots, fmtDuration } from '@/lib/format';
+import { supportsPlayerCount } from '@/lib/players';
 import {
   emptyRow,
   getLegacyTeamGroups,
@@ -313,13 +314,16 @@ interface CombinatoreProps {
 }
 
 export function Combinatore({ open, onClose, onPickGame, games }: CombinatoreProps) {
-  const [players, setPlayers] = useState(4);
+  const [selectedPlayers, setPlayers] = useState(4);
   const [maxMinutes, setMaxMinutes] = useState(60);
   const [maxComplexity, setMaxComplexity] = useState(2);
+  const minPlayers = games.length ? Math.min(...games.map((game) => game.players[0])) : 1;
+  const maxPlayers = games.length ? Math.max(...games.map((game) => game.players[1])) : 1;
+  const players = Math.max(minPlayers, Math.min(maxPlayers, selectedPlayers));
 
   const matches = useMemo(() => {
     return games.filter((g) => {
-      if (players < g.players[0] || players > g.players[1]) return false;
+      if (!supportsPlayerCount(g, players)) return false;
       if (g.minutes > maxMinutes) return false;
       if (g.complexity > maxComplexity) return false;
       return true;
@@ -343,12 +347,13 @@ export function Combinatore({ open, onClose, onPickGame, games }: CombinatorePro
 
       <section className="combo-controls">
         <label className="combo-row">
-          <span className="combo-label">Giocatori</span>
+          <span className="combo-label">Giocatori esatti</span>
           <div className="combo-input">
             <input
               type="range"
-              min="1"
-              max="8"
+              min={minPlayers}
+              max={maxPlayers}
+              disabled={minPlayers === maxPlayers}
               value={players}
               onChange={(e) => setPlayers(+e.target.value)}
             />

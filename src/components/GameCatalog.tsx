@@ -7,6 +7,7 @@ import { Combinatore, GlossarioModal, MazziModal, ScoreboardModal } from '@/comp
 import { useFavorites } from '@/hooks/useFavorites';
 import { DECK_TO_TAB } from '@/lib/decks';
 import { complexityDots } from '@/lib/format';
+import { supportsPlayerCount } from '@/lib/players';
 import type { Complexity, Game, GameCategory, GlossaryEntry, MazziData } from '@/types';
 
 const DECKS = ['Latini', 'Francesi', 'Tedeschi', 'Speciali'] as const;
@@ -18,12 +19,12 @@ interface Bucket<T> {
   test: (v: T) => boolean;
 }
 
-const PLAYER_BUCKETS: Bucket<[number, number]>[] = [
-  { label: 'Solitario', test: (p) => p[0] === 1 },
-  { label: '2', test: (p) => p[0] <= 2 && p[1] >= 2 },
-  { label: '3', test: (p) => p[0] <= 3 && p[1] >= 3 },
-  { label: '4', test: (p) => p[0] <= 4 && p[1] >= 4 },
-  { label: '5+', test: (p) => p[1] >= 5 },
+const PLAYER_BUCKETS = [
+  { label: 'Solitario', min: 1 },
+  { label: '2', min: 2 },
+  { label: '3', min: 3 },
+  { label: '4', min: 4 },
+  { label: '5+', min: 5, max: Infinity, srLabel: '5 o più giocatori' },
 ];
 const DURATION_BUCKETS: Bucket<number>[] = [
   { label: "< 15'", test: (m) => m <= 15 },
@@ -85,7 +86,7 @@ export function GameCatalog({ games, glossary, mazzi }: GameCatalogProps) {
       if (decks.length && !decks.includes(DECK_TO_TAB[g.deck] || g.deck)) return false;
       if (playerBucket) {
         const pb = PLAYER_BUCKETS.find((b) => b.label === playerBucket);
-        if (!pb?.test(g.players)) return false;
+        if (!pb || !supportsPlayerCount(g, pb.min, pb.max)) return false;
       }
       if (durationBucket) {
         const db = DURATION_BUCKETS.find((b) => b.label === durationBucket);
@@ -252,7 +253,7 @@ export function GameCatalog({ games, glossary, mazzi }: GameCatalogProps) {
         />
         <ChipGroup
           label="Giocatori"
-          options={PLAYER_BUCKETS.map((b) => ({ label: b.label }))}
+          options={PLAYER_BUCKETS}
           value={playerBucket}
           onChange={(v) => setPlayerBucket(v as string | null)}
         />
