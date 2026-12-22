@@ -4,7 +4,7 @@ import Image from 'next/image';
 import type React from 'react';
 import { Fragment, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { DECK_TO_TAB } from '@/lib/decks';
-import { complexityDots, fmtDuration } from '@/lib/format';
+import { complexityDots, fmtDuration, fmtPlayerCount, fmtPlayersLabel } from '@/lib/format';
 import { supportsPlayerCount } from '@/lib/players';
 import {
   emptyRow,
@@ -326,11 +326,7 @@ export function MazziModal({ open, onClose, onPickGame, games, mazzi }: MazziMod
                 >
                   <span className="mazzi-game-name">{g.name}</span>
                   <span className="mazzi-game-meta">
-                    {g.minutes < 60 ? `${g.minutes}'` : `${Math.floor(g.minutes / 60)}h`} &middot;{' '}
-                    {g.players[0] === g.players[1]
-                      ? g.players[0]
-                      : `${g.players[0]}–${g.players[1]}`}{' '}
-                    giocatori
+                    {fmtDuration(g.minutes)} · {fmtPlayersLabel(g.players)}
                   </span>
                 </button>
               ))}
@@ -425,7 +421,7 @@ export function Combinatore({ open, onClose, onPickGame, games }: CombinatorePro
       ...(alternativePlayers !== undefined
         ? [
             {
-              label: `Prova con ${alternativePlayers} giocatori`,
+              label: `Prova con ${fmtPlayerCount(alternativePlayers)}`,
               apply: () => setPlayers(alternativePlayers),
             },
           ]
@@ -672,7 +668,7 @@ function ArchivedScoreboard({
 
   return (
     <details>
-      <summary>Partita precedente · {state.numPlayers} giocatori</summary>
+      <summary>Partita precedente · {fmtPlayerCount(state.numPlayers)}</summary>
       <p>Il numero di giocatori di questa partita salvata non è previsto dalle regole attuali.</p>
       <table aria-label="Punti della partita precedente">
         <thead>
@@ -939,10 +935,10 @@ function Scoreboard({
         <h2 className="sheet-title">Segnapunti</h2>
         {teamMode ? (
           <p className="sheet-tagline">
-            {game?.players[0]} giocatori in 2 coppie · Traguardo {winTarget} punti
+            {game && fmtPlayerCount(game.players[0])} in 2 coppie · Traguardo {winTarget} punti
           </p>
         ) : playerCounts.length === 1 ? (
-          <p className="sheet-tagline">{numPlayers} giocatori</p>
+          <p className="sheet-tagline">{fmtPlayerCount(numPlayers)}</p>
         ) : (
           <div className="mazzi-tabs">
             {playerCounts.map((n) => (
@@ -954,7 +950,7 @@ function Scoreboard({
                 className={`mazzi-tab ${numPlayers === n ? 'is-active' : ''}`}
                 onClick={() => changePlayerCount(n)}
               >
-                {n} Giocatori
+                {fmtPlayerCount(n)}
               </button>
             ))}
           </div>
@@ -1008,7 +1004,7 @@ function Scoreboard({
             numPlayers > 2 ? 'score-table-scroll' : 'score-table-scroll score-table-compact'
           }
           role="region"
-          aria-label={`Tabella punteggi per ${numPlayers} giocatori`}
+          aria-label={`Tabella punteggi per ${fmtPlayerCount(numPlayers)}`}
           tabIndex={0}
         >
           <table
