@@ -2334,6 +2334,7 @@ a {
 }
 
 .mazzi-classic-tag {
+  display: inline-block;
   background: color-mix(in oklch, var(--bg-soft) 40%, transparent);
   border: 1px solid var(--rule);
   color: var(--ink);
@@ -2345,9 +2346,14 @@ a {
   transition: all 0.15s ease;
 }
 
-.mazzi-classic-tag:hover {
+button.mazzi-classic-tag:hover {
   border-color: var(--ink-soft);
   background: var(--bg-soft);
+}
+
+button.mazzi-classic-tag:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
 }
 
 @media (max-width: 600px) {

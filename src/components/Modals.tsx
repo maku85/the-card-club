@@ -22,6 +22,7 @@ import {
   saveScoreboard,
   validateScoreRound,
 } from '@/lib/scoreboard';
+import { normalizeSearchText } from '@/lib/search';
 import type { Game, GlossaryEntry, MazziData, ScoreCategory } from '@/types';
 import { BastoniIcon, CoppeIcon, DenariIcon, SpadeIcon } from './SuitIcon';
 
@@ -30,6 +31,13 @@ const ITALIAN_SUIT_LABELS: Record<string, string> = {
   denari: 'Denari',
   bastoni: 'Bastoni',
   spade: 'Spade',
+  '♥': 'Cuori',
+  '♦': 'Quadri',
+  '♠': 'Picche',
+  '♣': 'Fiori',
+  '🔔': 'Campanelli',
+  '🍂': 'Foglie',
+  '🌰': 'Ghiande',
 };
 const ITALIAN_SUIT_COMPS: Record<string, React.ComponentType<{ size?: number }>> = {
   coppe: CoppeIcon,
@@ -174,6 +182,12 @@ export function MazziModal({ open, onClose, onPickGame, games, mazzi }: MazziMod
   const [tab, setTab] = useState('Latini');
   const m = mazzi[tab];
   const linkedGames = games.filter((g) => DECK_TO_TAB[g.deck] === tab);
+  const classicGamesByName = new Map<string, Game>();
+  for (const game of linkedGames) {
+    for (const name of [game.name, ...(game.aliases ?? [])]) {
+      classicGamesByName.set(normalizeSearchText(name), game);
+    }
+  }
 
   return (
     <Modal open={open} onClose={onClose} size="lg" label="Mazzi">
@@ -246,11 +260,26 @@ export function MazziModal({ open, onClose, onPickGame, games, mazzi }: MazziMod
           <div className="mazzi-classics">
             <h3>Grandi Classici Storici</h3>
             <div className="mazzi-classics-list">
-              {m.classicGames.map((cg) => (
-                <span className="mazzi-classic-tag" key={cg}>
-                  {cg}
-                </span>
-              ))}
+              {m.classicGames.map((classicName) => {
+                const game = classicGamesByName.get(normalizeSearchText(classicName));
+                return game ? (
+                  <button
+                    type="button"
+                    className="mazzi-classic-tag"
+                    key={classicName}
+                    onClick={() => {
+                      onClose();
+                      onPickGame(game);
+                    }}
+                  >
+                    {classicName}
+                  </button>
+                ) : (
+                  <span className="mazzi-classic-tag" key={classicName}>
+                    {classicName}
+                  </span>
+                );
+              })}
             </div>
           </div>
         )}
