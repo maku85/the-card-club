@@ -1,0 +1,6 @@
+overrides:
+  # Build-time dependencies pinned by next-pwa 10.2.9, the latest release. Remove when next-pwa is replaced or updated.
+  # GHSA-rfgr-cjwv-66j6: next-pwa pins semver 7.6.3.
+  '@ducanh2912/next-pwa>semver': ^7.8.6
+  # GHSA-5c6j-r48x-rmvq, GHSA-qj8w-gfj5-8c6v, GHSA-m5mm-p8h7-m29v: workbox-build uses @rollup/plugin-terser 0.4, which needs ^6.
+  '@rollup/plugin-terser>serialize-javascript': ^7.1.3
